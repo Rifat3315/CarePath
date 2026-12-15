@@ -1,0 +1,13 @@
+{% load ui %}
+{% if messages %}
+<div class="messages-wrap">
+  <div class="container pt-3">
+    {% for m in messages %}
+    <div class="alert alert-{% if m.tags == 'error' %}danger{% else %}{{ m.tags }}{% endif %} alert-dismissible fade show {% if m.tags == 'success' %}auto-dismiss{% endif %}" role="alert">
+      {{ m }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="{% t 'Close' %}"></button>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% else %}<div class="messages-wrap"><div class="container"></div></div>{% endif %}

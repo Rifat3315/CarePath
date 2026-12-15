@@ -1,0 +1,310 @@
+name,facility_type,division,district,upazila,address,phone,latitude,longitude,emergency,specialties,dghs_code,website,is_demo
+Paramount Hospital And Diagnostic Center,private,Dhaka,Dhaka,Adabor,"Shyamoli, Adabor",,23.76646,90.34806,no,general-medicine,,,no
+Vard Eye Hospital,specialised,Dhaka,Dhaka,Adabor,"Adabar, Adabor",,23.77136,90.35483,no,ophthalmology,,,no
+Wellcare Hospital Limited,private,Dhaka,Dhaka,Adabor,"Mirpur 11, Adabor",,23.76997,90.35523,no,general-medicine,,,no
+Famous Specialized Hospital,private,Dhaka,Dhaka,Aftabnagar,"Banasree, Aftabnagar",,23.76202,90.44345,no,general-medicine,,,no
+Yamagata-Dhaka Friendship Hospital,private,Dhaka,Dhaka,Aftabnagar,Aftabnagar,,23.76137,90.44412,no,general-medicine,,,no
+Bangladesh Probin Hospital,private,Dhaka,Dhaka,Agargaon,Agargaon,,23.77830,90.37670,no,general-medicine,,,no
+Lions Eye Hospital,specialised,Dhaka,Dhaka,Agargaon,Agargaon,,23.77948,90.37941,no,ophthalmology,,,no
+Ashkona Medical Center,clinic,Dhaka,Dhaka,Airport,"Dokkhin Khan, Airport",,23.85482,90.41545,no,general-medicine,,,no
+Makkah Eye Hospital,specialised,Dhaka,Dhaka,Airport,Airport,,23.85605,90.40309,no,ophthalmology,,,no
+Millennium Orthopaedic Hospital,specialised,Dhaka,Dhaka,Airport,Airport,,23.86153,90.40047,yes,orthopedics,,,no
+Uttara Central Hospital,private,Dhaka,Dhaka,Airport,Airport,,23.85756,90.40218,no,general-medicine,,,no
+AIMS Hospital,private,Dhaka,Dhaka,Badda,"Gulshan, Badda",,23.77338,90.42586,no,general-medicine,,,no
+AMZ Hospital,private,Dhaka,Dhaka,Badda,"Gulshan, Badda",,23.78430,90.42599,no,general-medicine,,,no
+Al Sami Hospital,private,Dhaka,Dhaka,Badda,"Gulshan, Badda",,23.78038,90.42612,no,general-medicine,,,no
+Badda General Hospital,private,Dhaka,Dhaka,Badda,"Gulshan, Badda",,23.78448,90.42567,no,general-medicine,,,no
+Advance Hospital Ltd.,private,Dhaka,Dhaka,Banasree,"Meradia, Banasree",,23.76255,90.43663,no,general-medicine,,,no
+Farazy Hospital,private,Dhaka,Dhaka,Banasree,Banasree,,23.76254,90.43617,yes,general-medicine;general-surgery;cardiology;pulmonology;gastroenterology;neurology;endocrinology;ent;orthopedics;dermatology;urology;ophthalmology;pediatrics;gynecology,,,no
+Ahmed Specialized Hospital,private,Dhaka,Dhaka,Bangshal,"Bongshal, Bangshal",,23.72368,90.40097,no,general-medicine,,,no
+Dhaka Mohanagar General Hospital,private,Dhaka,Dhaka,Bangshal,"Tanti bazar, Bangshal",,23.71408,90.40514,no,general-medicine,,,no
+Evercare Hospital Dhaka,private,Dhaka,Dhaka,Baridhara,"Solmaid, Baridhara",,23.81025,90.43120,yes,general-medicine;general-surgery;cardiology;pulmonology;gastroenterology;neurology;endocrinology;ent;orthopedics;dermatology;urology;ophthalmology;pediatrics;gynecology;oncology,,,no
+United Hospital,private,Dhaka,Dhaka,Baridhara,"Gulshan, Baridhara",,23.80483,90.41562,yes,general-medicine;general-surgery;cardiology;pulmonology;gastroenterology;neurology;endocrinology;ent;orthopedics;dermatology;urology;ophthalmology;pediatrics;gynecology;oncology,,https://www.uhlbd.com/,no
+Ashiyan Medical College Hospital,medical_college,Dhaka,Dhaka,Bashundhara,"Borua, Bashundhara",+8801713895345,23.83512,90.45356,yes,general-medicine;general-surgery;cardiology;pulmonology;gastroenterology;neurology;endocrinology;ent;orthopedics;dermatology;urology;ophthalmology;pediatrics;gynecology,,,no
+Combined Military Hospital (CMH),district,Dhaka,Dhaka,Cantonment,"Dhaka Cantonment, Cantonment",,23.81433,90.39809,yes,general-medicine;general-surgery;cardiology;pulmonology;gastroenterology;neurology;endocrinology;ent;orthopedics;dermatology;urology;ophthalmology;pediatrics;gynecology,,,no
+Ecb specialized Eye hospital,specialised,Dhaka,Dhaka,Cantonment,"Manikdi, Cantonment",+8801300744413,23.82204,90.39302,no,ophthalmology,,,no
+Kurmitola General Hospital,district,Dhaka,Dhaka,Cantonment,"Joar Sahara, Cantonment",,23.81926,90.40978,yes,general-medicine;general-surgery;cardiology;pulmonology;gastroenterology;neurology;endocrinology;ent;orthopedics;dermatology;urology;ophthalmology;pediatrics;gynecology,,,no
+Surovi maternity general hospital,specialised,Dhaka,Dhaka,Cantonment,"Manikdi, Cantonment",01726427758,23.82854,90.39209,no,gynecology;pediatrics,,,no
+Arafat General Hospital,private,Dhaka,Dhaka,Chawkbazar,"Bokshibazar, Chawkbazar",,23.72433,90.39910,no,general-medicine,,,no
+Burn & Plastic Surgery Unit,specialised,Dhaka,Dhaka,Chawkbazar,"Bokshibazar, Chawkbazar",,23.72466,90.39949,yes,general-surgery,,,no
+Chowdhury General Hospital,private,Dhaka,Dhaka,Chawkbazar,"Bokshibazar, Chawkbazar",,23.72328,90.40037,no,general-medicine,,,no
+Dhaka Medical College Hospital,medical_college,Dhaka,Dhaka,Chawkbazar,"Bokshibazar, Chawkbazar",,23.72618,90.39765,yes,general-medicine;general-surgery;cardiology;pulmonology;gastroenterology;neurology;endocrinology;ent;orthopedics;dermatology;urology;ophthalmology;pediatrics;gynecology;oncology,,,no
+Diabetic Hospital,specialised,Dhaka,Dhaka,Chawkbazar,"Bokshibazar, Chawkbazar",,23.72196,90.39903,yes,endocrinology;general-medicine;cardiology;ophthalmology;urology,,,no
+Royal Care & Surgical Hospital,private,Dhaka,Dhaka,Chawkbazar,"Bokshibazar, Chawkbazar",,23.72355,90.39980,no,general-medicine,,,no
+Asia General Hospital,private,Dhaka,Gazipur,Cherag Ali,Cherag Ali,,23.91064,90.39798,no,general-medicine,,,no
+Dhaka Imperial Hospital,private,Dhaka,Gazipur,Cherag Ali,Cherag Ali,,23.91372,90.39542,no,general-medicine,,,no
+Shaheed Ahsan Ullah Master General Hospital,private,Dhaka,Gazipur,Cherag Ali,Cherag Ali,,23.89349,90.40218,no,general-medicine,,,no
+"Sheba Susrusha Hospital, Seba Hospital",private,Dhaka,Gazipur,Cherag Ali,Cherag Ali,,23.89343,90.40328,no,general-medicine,,,no
+Tongi Central Hospital,private,Dhaka,Gazipur,Cherag Ali,Cherag Ali,,23.91356,90.39603,no,general-medicine,,,no
+Tongi Gonosastho Hospital,clinic,Dhaka,Gazipur,Cherag Ali,Cherag Ali,,23.88435,90.39648,no,general-medicine,,,no
+KC Hospital,private,Dhaka,Dhaka,Dakshinkhan,"Dokkhin Khan, Dakshinkhan",,23.86070,90.42296,no,general-medicine,,,no
+Uttar Khan General Hospitl,private,Dhaka,Dhaka,Dakshinkhan,"Dokkhin Khan, Dakshinkhan",,23.86869,90.42610,no,general-medicine,,,no
+Aichi Hospital,private,Dhaka,Dhaka,Demra,"Trimohani, Demra",,23.74100,90.47849,no,general-medicine,,,no
+Al-Noor Eye Hospital,specialised,Dhaka,Dhaka,Dhanmondi,"Lalmatia, Dhanmondi",,23.75380,90.36572,no,ophthalmology,,,no
+Bangladesh ENT Hospital,specialised,Dhaka,Dhaka,Dhanmondi,"Sobhanbag, Dhanmondi",,23.75554,90.37620,no,ent,,,no
+Bangladesh Eye Care Hospital,specialised,Dhaka,Dhaka,Dhanmondi,"Jigatola, Dhanmondi",,23.73896,90.37447,no,ophthalmology,,,no
+Bangladesh Eye Hospital,specialised,Dhaka,Dhaka,Dhanmondi,"Jigatola, Dhanmondi",,23.75175,90.36737,no,ophthalmology,,,no
+Bangladesh Medical College Hospital,medical_college,Dhaka,Dhaka,Dhanmondi,Dhanmondi,,23.75019,90.36975,yes,general-medicine;general-surgery;cardiology;pulmonology;gastroenterology;neurology;endocrinology;ent;orthopedics;dermatology;urology;ophthalmology;pediatrics;gynecology,,,no
+City Hospital,private,Dhaka,Dhaka,Dhanmondi,"Lalmatia, Dhanmondi",,23.75394,90.36551,yes,general-medicine,,,no
+Deen Mohd Eye Hospital & Research Centre,specialised,Dhaka,Dhaka,Dhanmondi,"Sobhanbag, Dhanmondi",+8801731185782,23.75544,90.37610,no,ophthalmology,,,no
+Eden Multicare Hospital,private,Dhaka,Dhaka,Dhanmondi,"Jigatola, Dhanmondi",,23.74719,90.37044,yes,general-medicine,,,no
+Euro Bangla Heart Hospital,specialised,Dhaka,Dhaka,Dhanmondi,"Lalmatia, Dhanmondi",,23.75359,90.36733,yes,cardiology,,,no
+Government Remeta Employee Hospital,private,Dhaka,Dhaka,Dhanmondi,"Jigatola, Dhanmondi",,23.74065,90.37425,no,general-medicine,,,no
+"Ibn Sina Hospital, Dhanmondi",private,Dhaka,Dhaka,Dhanmondi,"Lalmatia, Dhanmondi",,23.75153,90.36898,yes,general-medicine;general-surgery;cardiology;pulmonology;gastroenterology;neurology;endocrinology;ent;orthopedics;dermatology;urology;ophthalmology;pediatrics;gynecology,,,no
+Japan Bangladesh Friendship Hospital,private,Dhaka,Dhaka,Dhanmondi,"Jigatola, Dhanmondi",,23.73950,90.37506,yes,general-medicine;general-surgery;cardiology;pulmonology;gastroenterology;neurology;endocrinology;ent;orthopedics;dermatology;urology;ophthalmology;pediatrics;gynecology,,,no
+Laster Medical Center,clinic,Dhaka,Dhaka,Dhanmondi,"Jigatola, Dhanmondi",,23.73811,90.37703,no,general-medicine,,,no
+Liver Gastric Colorectal Specialized Hospital,specialised,Dhaka,Dhaka,Dhanmondi,"Jigatola, Dhanmondi",,23.74205,90.37378,no,gastroenterology,,,no
+Mother Care Hospital (Pvt) Ltd.,specialised,Dhaka,Dhaka,Dhanmondi,"Lalmatia, Dhanmondi",,23.75683,90.37458,no,gynecology;pediatrics,,,no
+Naz-E-Noor Hospital,private,Dhaka,Dhaka,Dhanmondi,"Jigatola, Dhanmondi",,23.74585,90.37034,no,general-medicine,,,no
+Neonatal-Paediatric and General Hospital,specialised,Dhaka,Dhaka,Dhanmondi,"Lalmatia, Dhanmondi",,23.75542,90.36750,yes,pediatrics;general-medicine,,,no
+Northern International Medical College & Hospital,medical_college,Dhaka,Dhaka,Dhanmondi,Dhanmondi,,23.74419,90.37202,yes,general-medicine;general-surgery;cardiology;pulmonology;gastroenterology;neurology;endocrinology;ent;orthopedics;dermatology;urology;ophthalmology;pediatrics;gynecology,,,no
+Northern Medical College & Hospital,medical_college,Dhaka,Dhaka,Dhanmondi,"Jigatola, Dhanmondi",,23.74470,90.37116,yes,general-medicine;general-surgery;cardiology;pulmonology;gastroenterology;neurology;endocrinology;ent;orthopedics;dermatology;urology;ophthalmology;pediatrics;gynecology,,,no
+Oboshorprapto Govt. Employees Hospital,private,Dhaka,Dhaka,Dhanmondi,"Jigatola, Dhanmondi",+880222240144,23.74157,90.37336,no,general-medicine,,,no
+Prime Bank Eye Hospitals,specialised,Dhaka,Dhaka,Dhanmondi,"Jigatola, Dhanmondi",,23.74425,90.37232,no,ophthalmology,,,no
+Rainbow Heart Limited,specialised,Dhaka,Dhaka,Dhanmondi,Dhanmondi,,23.75003,90.36870,yes,cardiology,,,no
+Urban Primary Health Care Center,clinic,Dhaka,Dhaka,Dhanmondi,"Rayer Bazar, Dhanmondi",,23.74547,90.36254,no,general-medicine,,,no
+Women and Children's General Hospital,specialised,Dhaka,Dhaka,Dhanmondi,Dhanmondi,,23.74568,90.37210,yes,pediatrics;general-medicine,,,no
+Al Razi Hospital Complex,private,Dhaka,Dhaka,Farmgate,"Tejgaon, Farmgate",,23.75914,90.39016,yes,general-medicine;general-surgery;cardiology;pulmonology;gastroenterology;neurology;endocrinology;ent;orthopedics;dermatology;urology;ophthalmology;pediatrics;gynecology,,,no
+Brain and Mind Hospital,specialised,Dhaka,Dhaka,Farmgate,"Tejgaon, Farmgate",,23.76072,90.38927,yes,neurology,,,no
+Ispahani Islamia Eye Institute and Hospital,specialised,Dhaka,Dhaka,Farmgate,"Rajabazar, Farmgate",,23.75846,90.38501,no,ophthalmology,,,no
+Al Ihsan Hospital,private,Dhaka,Gazipur,Gazipura,Gazipura,,23.91775,90.39358,no,general-medicine,,,no
+Lab Aid Hospital,private,Dhaka,Dhaka,Gulshan,Gulshan,,23.79409,90.41282,yes,general-medicine;general-surgery;cardiology;pulmonology;gastroenterology;neurology;endocrinology;ent;orthopedics;dermatology;urology;ophthalmology;pediatrics;gynecology,,,no
+NHN Gulshan Shasthoseba Kendra,clinic,Dhaka,Dhaka,Gulshan,Gulshan,01762-093815,23.79008,90.41974,no,general-medicine,,https://nhn-dab.org.bd/,no
+Z.H. Sikder W.M.C. General and Cardiac Hospital,specialised,Dhaka,Dhaka,Gulshan,Gulshan,,23.79146,90.42011,yes,cardiology,,,no
+Ati Bazar Central Hospital,private,Dhaka,Dhaka,Hazaribagh,"Char Washpur, Hazaribagh",,23.73030,90.33332,no,general-medicine,,,no
+Bangladesh Eye trust Hospital,specialised,Dhaka,Dhaka,Hazaribagh,"Rayer Bazar, Hazaribagh",,23.74379,90.36025,no,ophthalmology,,,no
+Bresba Medical Services LTD.,private,Dhaka,Dhaka,Hazaribagh,"Char Washpur, Hazaribagh",,23.72995,90.33406,no,general-medicine,,,no
+Life & Care Hospital,private,Dhaka,Dhaka,Hazaribagh,Hazaribagh,,23.73027,90.35786,no,general-medicine,,,no
+Nogor Shasto kendro,clinic,Dhaka,Dhaka,Hazaribagh,Hazaribagh,,23.73080,90.36730,no,general-medicine,,,no
+Sikder Medical College Hospital,medical_college,Dhaka,Dhaka,Hazaribagh,"Rayer Bazar, Hazaribagh",,23.74094,90.35875,yes,general-medicine;general-surgery;cardiology;pulmonology;gastroenterology;neurology;endocrinology;ent;orthopedics;dermatology;urology;ophthalmology;pediatrics;gynecology,,,no
+Al Bayt Hospital,private,Dhaka,Dhaka,Jatrabari,"Dholairpar, Jatrabari",,23.70533,90.43454,no,general-medicine,,,no
+Al-Hakim eye hospital and Phaco Center,specialised,Dhaka,Dhaka,Jatrabari,"Dholairpar, Jatrabari",,23.70701,90.43451,no,ophthalmology,,,no
+Al-Karim General Hospital limited,private,Dhaka,Dhaka,Jatrabari,"Saydabad, Jatrabari",,23.71319,90.43062,no,general-medicine,,,no
+Asia Digital Eye Hospital,specialised,Dhaka,Dhaka,Jatrabari,"Dholairpar, Jatrabari",,23.70386,90.43485,no,ophthalmology,,,no
+Medi Bangla General Hospital,private,Dhaka,Dhaka,Jatrabari,"Dayaganj, Jatrabari",,23.70567,90.43233,no,general-medicine,,,no
+Prof. Dr. T. Islam Shamim Eye Hospital,specialised,Dhaka,Dhaka,Jatrabari,"Dayaganj, Jatrabari",,23.71006,90.42574,no,ophthalmology,,,no
+Safa Marwa Hospital Jatrabari,private,Dhaka,Dhaka,Jatrabari,Jatrabari,,23.71080,90.43384,no,general-medicine,,,no
+Ekuria General Hospital,private,Dhaka,Dhaka,Kadamtali,"Ekuria, Kadamtali",,23.68234,90.41785,no,general-medicine,,,no
+Hasnabad Specialized Hospital and Lab Limited,private,Dhaka,Dhaka,Kadamtali,"Ekuria, Kadamtali",,23.68360,90.42373,no,general-medicine,,,no
+Combined Care Hospital LTD,private,Dhaka,Dhaka,Kafrul,Kafrul,,23.79116,90.38764,no,general-medicine,,,no
+Green Specialized Hospital (Pvt. Ltd.),private,Dhaka,Dhaka,Kafrul,"Agargaon, Kafrul",,23.78694,90.37748,no,general-medicine,,,no
+Marks Hospital,private,Dhaka,Dhaka,Kafrul,"Ibrahimpur, Kafrul",,23.79897,90.38651,no,general-medicine,,,no
+Anwar Khan Modern Medical College Hospital,medical_college,Dhaka,Dhaka,Kalabagan,"Kolabagan, Kalabagan",+88028614927,23.74530,90.38197,yes,general-medicine;general-surgery;cardiology;pulmonology;gastroenterology;neurology;endocrinology;ent;orthopedics;dermatology;urology;ophthalmology;pediatrics;gynecology,,,no
+Central Hospital Limited,private,Dhaka,Dhaka,Kalabagan,"Kolabagan, Kalabagan",+88029660015,23.74333,90.38418,yes,general-medicine;general-surgery;cardiology;pulmonology;gastroenterology;neurology;endocrinology;ent;orthopedics;dermatology;urology;ophthalmology;pediatrics;gynecology,,,no
+Gonoshastha Nagar Hospital,private,Dhaka,Dhaka,Kalabagan,"Kolabagan, Kalabagan",+8801716-838078,23.74348,90.38258,yes,general-medicine,,,no
+Green Life Medical College Hospital,medical_college,Dhaka,Dhaka,Kalabagan,"Panthopath, Kalabagan",+88029612345,23.74614,90.38549,yes,general-medicine;general-surgery;cardiology;pulmonology;gastroenterology;neurology;endocrinology;ent;orthopedics;dermatology;urology;ophthalmology;pediatrics;gynecology,,https://www.greenlife.edu.bd/,no
+Harun Eye Foundation Hospital,specialised,Dhaka,Dhaka,Kalabagan,"Kolabagan, Kalabagan",,23.74316,90.38272,no,ophthalmology,,,no
+Lab Aid Cardiac Hospital,specialised,Dhaka,Dhaka,Kalabagan,"Bosila, Kalabagan",+8809666-710606,23.74161,90.38331,yes,cardiology,,,no
+Labaid Cancer Hospital,specialised,Dhaka,Dhaka,Kalabagan,"Panthopath, Kalabagan",,23.74565,90.38535,no,oncology,,,no
+Labaid Specialized Hospital,private,Dhaka,Dhaka,Kalabagan,"Lalmatia, Kalabagan",,23.74199,90.38304,yes,general-medicine;general-surgery;cardiology;pulmonology;gastroenterology;neurology;endocrinology;ent;orthopedics;dermatology;urology;ophthalmology;pediatrics;gynecology,,,no
+Popular Medical College Hospital,medical_college,Dhaka,Dhaka,Kalabagan,"Jigatola, Kalabagan",,23.73921,90.38245,yes,general-medicine;general-surgery;cardiology;pulmonology;gastroenterology;neurology;endocrinology;ent;orthopedics;dermatology;urology;ophthalmology;pediatrics;gynecology,,,no
+Reliance General & Renal Hospital,specialised,Dhaka,Dhaka,Kalabagan,"Kathalbagan, Kalabagan",,23.74582,90.38634,no,urology;general-medicine,,,no
+Unico Hospitals PLC,private,Dhaka,Dhaka,Kalabagan,"Panthopath, Kalabagan",,23.74429,90.38496,no,general-medicine,,,no
+Vision Eye Hospital,specialised,Dhaka,Dhaka,Kalabagan,"Panthopath, Kalabagan",,23.74713,90.38559,no,ophthalmology,,https://www.visioneyebd.org/,no
+B.I.H.S General Hospital,private,Dhaka,Dhaka,Kallyanpur,"Tolarbag, Kallyanpur",,23.78227,90.35272,no,general-medicine,,,no
+Bangladesh Institute of Dermatology STD And AIDS,specialised,Dhaka,Dhaka,Kallyanpur,"Tolarbag, Kallyanpur",,23.78405,90.35186,no,dermatology,,,no
+Bangladesh Spine And Orthopaedic Hospital -BSOH,specialised,Dhaka,Dhaka,Kallyanpur,"Gabtali, Kallyanpur",,23.77807,90.36045,yes,orthopedics,,,no
+Delta Hospital,private,Dhaka,Dhaka,Kallyanpur,"Tolarbag, Kallyanpur",,23.78817,90.35355,yes,general-medicine;general-surgery;cardiology;pulmonology;gastroenterology;neurology;endocrinology;ent;orthopedics;dermatology;urology;ophthalmology;pediatrics;gynecology;oncology,,,no
+Fatema Ma o Shishu General Hospital,specialised,Dhaka,Dhaka,Kallyanpur,"Pirerbag, Kallyanpur",,23.78496,90.36737,yes,pediatrics;general-medicine,,,no
+Ibn Sina Medical College Hospital,medical_college,Dhaka,Dhaka,Kallyanpur,Kallyanpur,,23.77816,90.36209,yes,general-medicine;general-surgery;cardiology;pulmonology;gastroenterology;neurology;endocrinology;ent;orthopedics;dermatology;urology;ophthalmology;pediatrics;gynecology,,,no
+Lalmatia Shishu Hospital,specialised,Dhaka,Dhaka,Kallyanpur,Kallyanpur,,23.78056,90.35923,yes,pediatrics;general-medicine,,,no
+Medihome Hospital,private,Dhaka,Dhaka,Kallyanpur,"Pirerbag, Kallyanpur",,23.79111,90.36605,no,general-medicine,,,no
+Mononiramoy Psychiatric Hospital,specialised,Dhaka,Dhaka,Kallyanpur,"Gabtali, Kallyanpur",,23.77818,90.36021,no,psychiatry,,,no
+National Heart Foundation Hospital,specialised,Dhaka,Dhaka,Kallyanpur,"Tolarbag, Kallyanpur",,23.78852,90.35367,yes,cardiology,,,no
+Noble Care Hospital,private,Dhaka,Dhaka,Kallyanpur,"Shyamoli, Kallyanpur",,23.78246,90.36865,no,general-medicine,,,no
+Al-Ahsan Diagnostic Hospital,private,Dhaka,Dhaka,Kamrangirchar,"Kamrangirchor, Kamrangirchar",,23.71840,90.37274,no,general-medicine,,,no
+Aleya Islam General Hospital,private,Dhaka,Dhaka,Kamrangirchar,"Kamrangirchor, Kamrangirchar",,23.71717,90.37200,no,general-medicine,,,no
+Kamrangirchar Govt. Hospital,private,Dhaka,Dhaka,Kamrangirchar,"Nawabganj, Kamrangirchar",,23.71774,90.37704,no,general-medicine,,,no
+Puspit Nursing Home,clinic,Dhaka,Dhaka,Kamrangirchar,"Kamrangirchor, Kamrangirchar",,23.71240,90.37229,no,general-medicine,,,no
+Riverside Hospital,private,Dhaka,Dhaka,Kamrangirchar,"Kamrangirchor, Kamrangirchar",,23.71003,90.36751,no,general-medicine,,,no
+Padma General Hospital,private,Dhaka,Dhaka,Kawran Bazar,"Kathalbagan, Kawran Bazar",,23.74732,90.39250,no,general-medicine,,,no
+Jahanara general hospital,private,Dhaka,Dhaka,Keraniganj,"South Town, Keraniganj",,23.66052,90.36394,no,general-medicine,,,no
+Malancha Govt. Hospital,private,Dhaka,Dhaka,Keraniganj,Keraniganj,,23.70624,90.34730,no,general-medicine,,,no
+Salam Bangladesh Hospital,private,Dhaka,Dhaka,Keraniganj,Keraniganj,,23.72969,90.27969,no,general-medicine,,,no
+Shodesh General Hospital,private,Dhaka,Dhaka,Keraniganj,"South Town, Keraniganj",,23.66023,90.36254,no,general-medicine,,,no
+Upazila Health Complex,private,Dhaka,Dhaka,Keraniganj,"Modhu City, Keraniganj",,23.72918,90.32343,no,general-medicine,,,no
+Belvue Hospital,private,Dhaka,Dhaka,Khilgaon,"Shahjahanpur, Khilgaon",,23.74498,90.42662,no,general-medicine,,,no
+Hikmah Eye Hospital,specialised,Dhaka,Dhaka,Khilgaon,Khilgaon,,23.74874,90.42236,no,ophthalmology,,,no
+Khidmah Eye Hospital,specialised,Dhaka,Dhaka,Khilgaon,Khilgaon,,23.74908,90.42093,no,ophthalmology,,,no
+Monowara Hospital,private,Dhaka,Dhaka,Khilgaon,"Shahjahanpur, Khilgaon",,23.74496,90.42661,no,general-medicine,,,no
+Royal Aid Hospital Ltd,private,Dhaka,Dhaka,Khilgaon,Khilgaon,,23.74703,90.42691,no,general-medicine,,,no
+Al arafat hospital,private,Dhaka,Dhaka,Kotwali,"Babu bazar, Kotwali",,23.71210,90.40131,no,general-medicine,,,no
+Al-Baraka Model Hospital,private,Dhaka,Dhaka,Kotwali,"Zinzira, Kotwali",,23.70232,90.39719,no,general-medicine,,,no
+Bardem Hospital Keraniganj Branch,private,Dhaka,Dhaka,Kotwali,"Zinzira, Kotwali",,23.70713,90.40092,no,general-medicine,,,no
+Din Hospital,private,Dhaka,Dhaka,Kotwali,"Zinzira, Kotwali",,23.70001,90.39721,no,general-medicine,,,no
+Jhilmil Hospital,private,Dhaka,Dhaka,Kotwali,"Nazirabag, Kotwali",,23.69418,90.39893,no,general-medicine,,,no
+Meghna General Hospital,private,Dhaka,Dhaka,Kotwali,"Babu bazar, Kotwali",,23.71138,90.40384,no,general-medicine,,,no
+Porichorja Digital Hospital,private,Dhaka,Dhaka,Kotwali,"Nazirabag, Kotwali",,23.69599,90.39889,no,general-medicine,,,no
+Sir Salimullah Medical College Mitford Hospital,medical_college,Dhaka,Dhaka,Kotwali,"Armanitola, Kotwali",,23.71122,90.40105,yes,general-medicine;general-surgery;cardiology;pulmonology;gastroenterology;neurology;endocrinology;ent;orthopedics;dermatology;urology;ophthalmology;pediatrics;gynecology,,,no
+Azimpur Maternity Hospital,specialised,Dhaka,Dhaka,Lalbagh,"Azimpur, Lalbagh",,23.72464,90.38783,no,gynecology;pediatrics,,,no
+Manobic Heath Center,private,Dhaka,Dhaka,Lalbagh,"Lalbag, Lalbagh",,23.71556,90.38082,no,general-medicine,,,no
+Bangladesh Eye Hospital,specialised,Dhaka,Dhaka,Malibagh,Malibagh,,23.74458,90.41397,no,ophthalmology,,,no
+Lab Aid Hospital Limited,private,Dhaka,Dhaka,Malibagh,"Noyatola, Malibagh",,23.75376,90.41528,yes,general-medicine;general-surgery;cardiology;pulmonology;gastroenterology;neurology;endocrinology;ent;orthopedics;dermatology;urology;ophthalmology;pediatrics;gynecology,,,no
+Saphena General Hospital,private,Dhaka,Dhaka,Malibagh,Malibagh,+8801711560347,23.74822,90.41238,no,general-medicine,,,no
+Urban Health Center,clinic,Dhaka,Dhaka,Malibagh,"Khilgaon, Malibagh",,23.74857,90.41794,no,general-medicine,,,no
+Aalok Healthcare,clinic,Dhaka,Dhaka,Mirpur,Mirpur,,23.80905,90.36746,no,general-medicine,,,no
+Ahsania Mission Cancer Hospital (Mirpur),specialised,Dhaka,Dhaka,Mirpur,"Senpara Porbota, Mirpur",+88029008919,23.80365,90.37733,yes,oncology;general-medicine;general-surgery,,,no
+Al-Helal Hospital,private,Dhaka,Dhaka,Mirpur,"Kazipara, Mirpur",,23.80276,90.37064,no,general-medicine,,,no
+Dr. Azmal Hospital,private,Dhaka,Dhaka,Mirpur,Mirpur,,23.80898,90.36723,no,general-medicine,,,no
+FSCD Burn Unite Hospital,specialised,Dhaka,Dhaka,Mirpur,Mirpur,,23.80801,90.36786,yes,general-surgery,,,no
+Medinova Hospital,private,Dhaka,Dhaka,Mirpur,"Senpara Porbota, Mirpur",,23.80655,90.36745,no,general-medicine,,,no
+Mirpur Eye Hospital,specialised,Dhaka,Dhaka,Mirpur,Mirpur,,23.80932,90.36820,no,ophthalmology,,,no
+"National Healthcare Network, Ibrahim General Hospital",clinic,Dhaka,Dhaka,Mirpur,"Senpara Porbota, Mirpur",,23.80647,90.36723,no,general-medicine,,,no
+Novo Health Care,clinic,Dhaka,Dhaka,Mirpur,Mirpur,,23.81464,90.36631,no,general-medicine,,,no
+Save on Healthcare,clinic,Dhaka,Dhaka,Mirpur,"Senpara Porbota, Mirpur",,23.80676,90.37127,no,general-medicine,,,no
+Tara Medical Centre,clinic,Dhaka,Dhaka,Mirpur,Mirpur,+8801924521356,23.81519,90.37135,no,general-medicine,,,no
+Abeer General Hospital,private,Dhaka,Dhaka,Mogbazar,"Kawran Bazar, Mogbazar",,23.74803,90.39882,no,general-medicine,,,no
+Ad-din Women's Medical College Hospital,medical_college,Dhaka,Dhaka,Mogbazar,Mogbazar,,23.74850,90.40507,yes,general-medicine;general-surgery;cardiology;pulmonology;gastroenterology;neurology;endocrinology;ent;orthopedics;dermatology;urology;ophthalmology;pediatrics;gynecology,,,no
+Health Fair Bangladesh,private,Dhaka,Dhaka,Mogbazar,"Noyatola, Mogbazar",,23.74935,90.40821,no,general-medicine,,,no
+Holy Family Red Crescent Medical College and Hospital,medical_college,Dhaka,Dhaka,Mogbazar,Mogbazar,,23.74660,90.40273,yes,general-medicine;general-surgery;cardiology;pulmonology;gastroenterology;neurology;endocrinology;ent;orthopedics;dermatology;urology;ophthalmology;pediatrics;gynecology,,,no
+Memory Medical Centre,clinic,Dhaka,Dhaka,Mogbazar,"Kawran Bazar, Mogbazar",,23.74775,90.39998,no,general-medicine,,,no
+Monowara Hospital,private,Dhaka,Dhaka,Mogbazar,"Shiddheswari, Mogbazar",,23.74327,90.40775,no,general-medicine,,,no
+Nagor Health Care,clinic,Dhaka,Dhaka,Mogbazar,Mogbazar,,23.75347,90.40784,no,general-medicine,,,no
+Nari Maitree,private,Dhaka,Dhaka,Mogbazar,Mogbazar,,23.75123,90.40486,no,general-medicine,,,no
+S.P.R.C & Neurology Hospital,specialised,Dhaka,Dhaka,Mogbazar,Mogbazar,+88029339089,23.74750,90.40107,yes,neurology,,,no
+Ayesha Memorial Hospital,private,Dhaka,Dhaka,Mohakhali,"Nakhalpara, Mohakhali",,23.77499,90.39519,no,general-medicine,,,no
+Life Care,private,Dhaka,Dhaka,Mohakhali,"Gulshan, Mohakhali",,23.78055,90.41011,no,general-medicine,,,no
+National Center for Hearing and Speech for Children (SAHIC),specialised,Dhaka,Dhaka,Mohakhali,"Gulshan, Mohakhali",,23.77735,90.39960,yes,pediatrics;general-medicine,,,no
+National Institute of Cancer Research & Hospital (NICRH),specialised,Dhaka,Dhaka,Mohakhali,Mohakhali,,23.77833,90.40917,yes,oncology,,https://nicrh.gov.bd/,no
+National Institute of Diseases of the Chest and Hospital,specialised,Dhaka,Dhaka,Mohakhali,"Gulshan, Mohakhali",,23.77574,90.40942,yes,pulmonology,,,no
+Songkramok Badhi Hospital,private,Dhaka,Dhaka,Mohakhali,"Gulshan, Mohakhali",,23.77404,90.40523,no,general-medicine,,,no
+TB Hospital,specialised,Dhaka,Dhaka,Mohakhali,"Gulshan, Mohakhali",,23.77392,90.40991,yes,pulmonology,,,no
+Universal Medical College Hospital,medical_college,Dhaka,Dhaka,Mohakhali,"Gulshan, Mohakhali",,23.77663,90.39539,yes,general-medicine;general-surgery;cardiology;pulmonology;gastroenterology;neurology;endocrinology;ent;orthopedics;dermatology;urology;ophthalmology;pediatrics;gynecology,,,no
+Aitam Metarnity and General Hospital,specialised,Dhaka,Dhaka,Mohammadpur,"Adabar, Mohammadpur",,23.76952,90.35806,no,gynecology;pediatrics,,,no
+Al Noor Eye Hospital ( Permanent Building ),specialised,Dhaka,Dhaka,Mohammadpur,"Lalmatia, Mohammadpur",,23.75204,90.35804,no,ophthalmology,,,no
+Bangladesh Eye care and Faco Center,specialised,Dhaka,Dhaka,Mohammadpur,"Adabar, Mohammadpur",,23.76912,90.35885,no,ophthalmology,,,no
+Mohammadpur Swasthoseba Kendra,clinic,Dhaka,Dhaka,Mohammadpur,"Lalmatia, Mohammadpur",,23.76325,90.36158,no,general-medicine,,,no
+Nagar Sastho Kendro,clinic,Dhaka,Dhaka,Mohammadpur,"Lalmatia, Mohammadpur",,23.76075,90.36330,no,general-medicine,,,no
+SP Hospital,private,Dhaka,Dhaka,Mohammadpur,"Shyamoli, Mohammadpur",,23.76661,90.35848,no,general-medicine,,,no
+SP Hospital and Diagonostic center,private,Dhaka,Dhaka,Mohammadpur,"Shyamoli, Mohammadpur",,23.76677,90.35829,no,general-medicine,,,no
+"Islami Bank Hospital, Motijheel",private,Dhaka,Dhaka,Motijheel,"Kamalapur, Motijheel",,23.73800,90.42235,yes,general-medicine;general-surgery;cardiology;pulmonology;gastroenterology;neurology;endocrinology;ent;orthopedics;dermatology;urology;ophthalmology;pediatrics;gynecology,,,no
+Pan pacific Hospital,private,Dhaka,Dhaka,Motijheel,"Kamalapur, Motijheel",,23.73805,90.42226,no,general-medicine,,,no
+Railway General Hospital,private,Dhaka,Dhaka,Motijheel,"Kamalapur, Motijheel",,23.73640,90.42359,no,general-medicine,,,no
+T&T Colony Clinic,clinic,Dhaka,Dhaka,Motijheel,Motijheel,,23.73489,90.41920,no,general-medicine,,,no
+Al -Falah Genarel Hospital & Diagnostic Center,private,Dhaka,Dhaka,Mugda,"Golapbag, Mugda",,23.72194,90.42895,no,general-medicine,,,no
+Friends Care Hospital Ltd,private,Dhaka,Dhaka,Mugda,"Golapbag, Mugda",,23.73061,90.42879,no,general-medicine,,,no
+Mugda Medical College & Hospital,medical_college,Dhaka,Dhaka,Mugda,Mugda,,23.73237,90.43004,yes,general-medicine;general-surgery;cardiology;pulmonology;gastroenterology;neurology;endocrinology;ent;orthopedics;dermatology;urology;ophthalmology;pediatrics;gynecology,,,no
+Rowshan Ara Hospital,private,Dhaka,Dhaka,Mugda,Mugda,,23.72925,90.43054,no,general-medicine,,,no
+General Medical Hospital,private,Dhaka,Dhaka,New Market,"Shahbag, New Market",,23.73840,90.38772,no,general-medicine,,,no
+Sandhani Eye Hospital,specialised,Dhaka,Dhaka,New Market,"Shahbag, New Market",,23.73456,90.38646,no,ophthalmology,,,no
+CPC,private,Dhaka,Dhaka,Pallabi,"Mirpur Cantonment, Pallabi",,23.84031,90.35716,no,general-medicine,,,no
+Delta Health Care,clinic,Dhaka,Dhaka,Pallabi,"Mirpur, Pallabi",,23.81647,90.36578,no,general-medicine,,,no
+Eye hospital,specialised,Dhaka,Dhaka,Pallabi,"Mirpur 11, Pallabi",,23.81665,90.36746,no,ophthalmology,,,no
+Islami Bank Hospital,private,Dhaka,Dhaka,Pallabi,"Mirpur, Pallabi",,23.81879,90.36513,yes,general-medicine;general-surgery;cardiology;pulmonology;gastroenterology;neurology;endocrinology;ent;orthopedics;dermatology;urology;ophthalmology;pediatrics;gynecology,,,no
+Ma o Shishu Hospital,specialised,Dhaka,Dhaka,Pallabi,"Mirpur, Pallabi",,23.82269,90.37618,yes,pediatrics;general-medicine,,,no
+Mirpur general hospital,private,Dhaka,Dhaka,Pallabi,Pallabi,01616169848,23.82077,90.36730,no,general-medicine,,,no
+Unique Pain & Paralysis Centre,specialised,Dhaka,Dhaka,Pallabi,"Mirpur, Pallabi",+8801768377442,23.81829,90.36578,yes,orthopedics,,https://www.uppc-bd.org,no
+BIRDEM General Hospital 2,specialised,Dhaka,Dhaka,Paltan,"Segunbagicha, Paltan",,23.73171,90.40611,yes,endocrinology;general-medicine;cardiology;ophthalmology;urology,,,no
+Haji Shakhawat Anwara Eye Hospital,specialised,Dhaka,Dhaka,Paltan,"Segunbagicha, Paltan",,23.73644,90.40861,no,ophthalmology,,,no
+Islami Bank Central Hospital,private,Dhaka,Dhaka,Paltan,"Segunbagicha, Paltan",,23.73757,90.40982,yes,general-medicine;general-surgery;cardiology;pulmonology;gastroenterology;neurology;endocrinology;ent;orthopedics;dermatology;urology;ophthalmology;pediatrics;gynecology,,,no
+BRB Hospital,private,Dhaka,Dhaka,Panthapath,"Panthopath, Panthapath",10647,23.75187,90.38575,yes,general-medicine;general-surgery;cardiology;pulmonology;gastroenterology;neurology;endocrinology;ent;orthopedics;dermatology;urology;ophthalmology;pediatrics;gynecology,,https://brbhospital.com,no
+Comfort Hospital / Comfort Diagnostic Center,private,Dhaka,Dhaka,Panthapath,"Panthopath, Panthapath",+88 02 8124990,23.74920,90.38623,yes,general-medicine,,http://www.comfortbd.com/,no
+Platinum Hospital Limited,private,Dhaka,Dhaka,Panthapath,"Panthopath, Panthapath",,23.75039,90.38875,no,general-medicine,,,no
+Retina Glaucoma Center & Superspecialty Eye Hospital,specialised,Dhaka,Dhaka,Panthapath,"Panthopath, Panthapath",,23.75175,90.38615,no,ophthalmology,,,no
+SIBL Foundation Hospital,private,Dhaka,Dhaka,Panthapath,"Panthopath, Panthapath",,23.75068,90.38720,no,general-medicine,,,no
+Samorita Hospital,private,Dhaka,Dhaka,Panthapath,"Panthopath, Panthapath",,23.75239,90.38533,no,general-medicine,,,no
+Shomrita Pvt Hospital,private,Dhaka,Dhaka,Panthapath,"Panthopath, Panthapath",,23.75249,90.38540,no,general-medicine,,,no
+Square Hospital,private,Dhaka,Dhaka,Panthapath,Panthapath,+8809610010616,23.75303,90.38171,yes,general-medicine;general-surgery;cardiology;pulmonology;gastroenterology;neurology;endocrinology;ent;orthopedics;dermatology;urology;ophthalmology;pediatrics;gynecology;oncology,,http://www.squarehospital.com/,no
+Unihealth Specialised Hospital,private,Dhaka,Dhaka,Panthapath,"Panthopath, Panthapath",,23.75034,90.38709,no,general-medicine,,,no
+SKN Health services,private,Dhaka,Dhaka,Ramna,"Segunbagicha, Ramna",,23.73748,90.40757,no,general-medicine,,,no
+Better Life Hospital,private,Dhaka,Dhaka,Rampura,"Noyatola, Rampura",09678786787,23.75904,90.41832,no,general-medicine,,https://blhlbd.com,no
+Birulia sub health centre,clinic,Dhaka,Dhaka,Rupnagar,"Ashulia Model Town, Rupnagar",,23.85797,90.32026,no,general-medicine,,,no
+Ruonagar Central Hospital and Diagnoatics Center,private,Dhaka,Dhaka,Rupnagar,"Pallabi, Rupnagar",,23.81706,90.35611,no,general-medicine,,,no
+Shishu Niramoy,specialised,Dhaka,Dhaka,Rupnagar,"Pallabi, Rupnagar",,23.82281,90.35763,yes,pediatrics;general-medicine,,,no
+Central Basabo General Hospital,private,Dhaka,Dhaka,Sabujbagh,"Bashabo, Sabujbagh",+8801960700603,23.74082,90.43456,no,general-medicine,,,no
+New Anamika Hospital And Diagnostic Centre,private,Dhaka,Dhaka,Sabujbagh,"Bashabo, Sabujbagh",,23.74034,90.43399,no,general-medicine,,,no
+CRP (Centre for the Rehabilitation of the Paralysed),specialised,Dhaka,Dhaka,Savar,"Dokkhinpara, Savar",,23.85625,90.26591,yes,orthopedics,,,no
+Enam Medical College and hospital,medical_college,Dhaka,Dhaka,Savar,"Dokkhinpara, Savar",,23.83741,90.25299,yes,general-medicine;general-surgery;cardiology;pulmonology;gastroenterology;neurology;endocrinology;ent;orthopedics;dermatology;urology;ophthalmology;pediatrics;gynecology,,,no
+Hemayetpur Eye Hospital,specialised,Dhaka,Dhaka,Savar,"Hemayetpur, Savar",,23.79338,90.27466,no,ophthalmology,,,no
+Hemayetpur General Hospital,private,Dhaka,Dhaka,Savar,"Hemayetpur, Savar",,23.79209,90.25793,no,general-medicine,,,no
+Ibrahim General Hospital,private,Dhaka,Dhaka,Savar,"Bank Town, Savar",,23.86046,90.26459,no,general-medicine,,,no
+Islamia Digital Lab And Hospital,private,Dhaka,Dhaka,Savar,"Bank Town, Savar",,23.84372,90.25684,no,general-medicine,,,no
+Jamal Clinic Hamayetpur,clinic,Dhaka,Dhaka,Savar,"Hemayetpur, Savar",,23.79309,90.26896,no,general-medicine,,,no
+Life Care Specialized Hospital,private,Dhaka,Dhaka,Savar,"Bank Town, Savar",,23.85553,90.26048,no,general-medicine,,,no
+Mayer Hasi General Hospital and Diagnostic Center,private,Dhaka,Dhaka,Savar,"Ashulia Model Town, Savar",,23.86981,90.31208,no,general-medicine,,,no
+Monami Hospital,private,Dhaka,Dhaka,Savar,"Bank Town, Savar",,23.83614,90.26070,no,general-medicine,,,no
+Polash Hospital And Diagnosis,private,Dhaka,Dhaka,Savar,"Bank Town, Savar",,23.84033,90.25777,no,general-medicine,,,no
+Prime Hospital,private,Dhaka,Dhaka,Savar,"Dokkhinpara, Savar",,23.83916,90.25519,no,general-medicine,,,no
+Ruposi Bangla Hospital,private,Dhaka,Dhaka,Savar,"Bank Town, Savar",,23.83672,90.25893,no,general-medicine,,,no
+Savar Diabetic,specialised,Dhaka,Dhaka,Savar,"Dokkhinpara, Savar",,23.83947,90.25756,yes,endocrinology;general-medicine;cardiology;ophthalmology;urology,,,no
+Savar Sonali Hospital,private,Dhaka,Dhaka,Savar,"Bank Town, Savar",,23.84139,90.25819,no,general-medicine,,,no
+Savar United Hospital,private,Dhaka,Dhaka,Savar,"Bank Town, Savar",,23.83546,90.25904,no,general-medicine,,,no
+Sima General Haspatal,private,Dhaka,Dhaka,Savar,"Bank Town, Savar",,23.83636,90.25894,no,general-medicine,,,no
+TB Medicine Savar,private,Dhaka,Dhaka,Savar,"Hemayetpur, Savar",,23.79265,90.27256,no,general-medicine,,,no
+Alok Healthcare,clinic,Dhaka,Dhaka,Shah Ali,"Tolarbag, Shah Ali",,23.79434,90.35334,no,general-medicine,,,no
+Aminbazar union Health Center,clinic,Dhaka,Dhaka,Shah Ali,Shah Ali,,23.78786,90.32799,no,general-medicine,,,no
+B.M. Hospital,private,Dhaka,Dhaka,Shah Ali,"Shah Ali Bagh, Shah Ali",,23.79759,90.35410,no,general-medicine,,,no
+Bangladesh Eye Hospital,specialised,Dhaka,Dhaka,Shah Ali,"Shah Ali Bagh, Shah Ali",,23.80149,90.35441,no,ophthalmology,,,no
+Bushra Clinic,clinic,Dhaka,Dhaka,Shah Ali,"Shah Ali Bagh, Shah Ali",,23.79935,90.35549,no,general-medicine,,,no
+Dr. A R Khan Hospital,private,Dhaka,Dhaka,Shah Ali,"Gabtali, Shah Ali",,23.78909,90.34137,no,general-medicine,,,no
+Kanchonpuri Hospital,private,Dhaka,Dhaka,Shah Ali,Shah Ali,,23.78891,90.32707,no,general-medicine,,,no
+Newton maternity clinic,specialised,Dhaka,Dhaka,Shah Ali,"Shah Ali Bagh, Shah Ali",,23.79955,90.35257,no,gynecology;pediatrics,,,no
+SPBK Hospital And Diagnostic Center,private,Dhaka,Dhaka,Shah Ali,Shah Ali,,23.78811,90.32731,no,general-medicine,,,no
+SuperCare Hospital And Trauma Center,specialised,Dhaka,Dhaka,Shah Ali,"Shah Ali Bagh, Shah Ali",,23.79925,90.35480,yes,orthopedics,,,no
+Zakia memorial Hospital LTD,private,Dhaka,Dhaka,Shah Ali,"Shah Ali Bagh, Shah Ali",,23.79923,90.35516,no,general-medicine,,,no
+BIRDEM General Hospital,specialised,Dhaka,Dhaka,Shahbag,Shahbag,,23.73913,90.39644,yes,endocrinology;general-medicine;cardiology;ophthalmology;urology,,,no
+Bangladesh Medical University Hospital (BSMMU / PG Hospital),medical_college,Dhaka,Dhaka,Shahbag,Shahbag,,23.73912,90.39555,yes,general-medicine;general-surgery;cardiology;pulmonology;gastroenterology;neurology;endocrinology;ent;orthopedics;dermatology;urology;ophthalmology;pediatrics;gynecology;oncology,,,no
+Module General Hospital,private,Dhaka,Dhaka,Shahbag,Shahbag,,23.74150,90.39311,no,general-medicine,,,no
+AL-Barakah General Hospital,private,Dhaka,Dhaka,Shantinagar,"Malibagh, Shantinagar",,23.74103,90.41868,yes,general-medicine,,,no
+Aurora Specialized Hospital Ltd.,private,Dhaka,Dhaka,Shantinagar,"Shiddheswari, Shantinagar",,23.73932,90.41051,no,general-medicine,,,no
+BNK Hospital Limited,private,Dhaka,Dhaka,Shantinagar,"Rajarbag, Shantinagar",,23.74352,90.41608,no,general-medicine,,,no
+Proshanti Hospital Limited,private,Dhaka,Dhaka,Shantinagar,"Malibagh, Shantinagar",,23.74360,90.41534,no,general-medicine,,,no
+The Barakah General Hospital Limited,private,Dhaka,Dhaka,Shantinagar,"Kamalapur, Shantinagar",,23.74083,90.41926,no,general-medicine,,,no
+National Center For Prevention Of Rheumatic Heart Diseases,specialised,Dhaka,Dhaka,Sher-e-Bangla Nagar,Sher-e-Bangla Nagar,,23.76836,90.37075,yes,cardiology,,,no
+Shaheed Suhrawardy Medical College Hospital,medical_college,Dhaka,Dhaka,Sher-e-Bangla Nagar,"Shyamoli, Sher-e-Bangla Nagar",,23.76875,90.36952,yes,general-medicine;general-surgery;cardiology;pulmonology;gastroenterology;neurology;endocrinology;ent;orthopedics;dermatology;urology;ophthalmology;pediatrics;gynecology,,,no
+250 bedded Tuberculosis Hospital,specialised,Dhaka,Dhaka,Shyamoli,Shyamoli,+880 19 699 10200,23.77419,90.36817,yes,pulmonology,,http://tbhsd.gov.bd/,no
+Al Markajul Islami Hospital,private,Dhaka,Dhaka,Shyamoli,Shyamoli,,23.77087,90.36668,no,general-medicine,,,no
+Ashiq spelalista Hospital,private,Dhaka,Dhaka,Shyamoli,Shyamoli,,23.77293,90.36705,no,general-medicine,,,no
+Bangladesh Shishu Hospital And Institute,specialised,Dhaka,Dhaka,Shyamoli,Shyamoli,,23.77288,90.36933,yes,pediatrics;general-medicine,,,no
+Bangladesh Specialized Hospital,private,Dhaka,Dhaka,Shyamoli,Shyamoli,,23.77647,90.36284,yes,general-medicine;general-surgery;cardiology;pulmonology;gastroenterology;neurology;endocrinology;ent;orthopedics;dermatology;urology;ophthalmology;pediatrics;gynecology,,,no
+Bangladesh Trauma Specialized Hospital,specialised,Dhaka,Dhaka,Shyamoli,Shyamoli,,23.76960,90.36763,yes,orthopedics,,,no
+Care Medical College Hospital Ltd,medical_college,Dhaka,Dhaka,Shyamoli,Shyamoli,,23.76890,90.36869,yes,general-medicine;general-surgery;cardiology;pulmonology;gastroenterology;neurology;endocrinology;ent;orthopedics;dermatology;urology;ophthalmology;pediatrics;gynecology,,,no
+Center For Kidney Disease & Urology Hospital,specialised,Dhaka,Dhaka,Shyamoli,Shyamoli,,23.77708,90.36486,no,urology;general-medicine,,,no
+DPRC Hospital & Diagnostic Lab,private,Dhaka,Dhaka,Shyamoli,Shyamoli,,23.77459,90.36383,no,general-medicine,,,no
+Dhaka Central International Medical College & Hospital (Building 02),medical_college,Dhaka,Dhaka,Shyamoli,Shyamoli,+8809610910651,23.77392,90.36180,yes,general-medicine;general-surgery;cardiology;pulmonology;gastroenterology;neurology;endocrinology;ent;orthopedics;dermatology;urology;ophthalmology;pediatrics;gynecology,,https://dcimch.com/,no
+Dhaka General Hospital,private,Dhaka,Dhaka,Shyamoli,Shyamoli,,23.76757,90.36735,no,general-medicine,,,no
+Dhaka Pediatric Hospital,specialised,Dhaka,Dhaka,Shyamoli,Shyamoli,,23.77301,90.36843,yes,pediatrics;general-medicine,,,no
+Dhaka Trauma Center And Specialised Orthopedic Hospital,specialised,Dhaka,Dhaka,Shyamoli,Shyamoli,,23.77376,90.36627,yes,orthopedics,,,no
+Islamia Mental Hospital,specialised,Dhaka,Dhaka,Shyamoli,Shyamoli,,23.77227,90.36676,no,psychiatry,,,no
+Monira General Hospitl,private,Dhaka,Dhaka,Shyamoli,Shyamoli,,23.77928,90.36821,no,general-medicine,,,no
+National Institute of Cardiovascular Diseases,specialised,Dhaka,Dhaka,Shyamoli,"Sher-E-Bangla Nagar, Shyamoli",,23.77037,90.36943,yes,cardiology,,,no
+National Institute of Kidney Diseases & Urology,specialised,Dhaka,Dhaka,Shyamoli,"Sher-E-Bangla Nagar, Shyamoli",,23.77156,90.36865,no,urology;general-medicine,,,no
+National Institute of Mental Health and Hospital,specialised,Dhaka,Dhaka,Shyamoli,"Sher-E-Bangla Nagar, Shyamoli",,23.77230,90.36830,no,psychiatry,,,no
+National Institute of Neurosciences & Hospital,specialised,Dhaka,Dhaka,Shyamoli,"Sher-E-Bangla Nagar, Shyamoli",,23.77616,90.37102,yes,neurology,,,no
+National Institute of Ophthalmology & Hospital (NIOH),specialised,Dhaka,Dhaka,Shyamoli,Shyamoli,,23.77464,90.36947,no,ophthalmology,,,no
+National Institute of Traumatology and Orthopaedic Rehabilitation,specialised,Dhaka,Dhaka,Shyamoli,Shyamoli,,23.77313,90.36947,yes,orthopedics,,,no
+Remedy Care Hospital Limited,private,Dhaka,Dhaka,Shyamoli,Shyamoli,,23.76844,90.36864,no,general-medicine,,,no
+Shamoly Eye Hospital,specialised,Dhaka,Dhaka,Shyamoli,Shyamoli,,23.77364,90.36202,no,ophthalmology,,,no
+Shefa General Hospital & Diagnostic Centre,private,Dhaka,Dhaka,Shyamoli,Shyamoli,,23.77270,90.36480,no,general-medicine,,,no
+The ENT And Head-Neck Cancer Hospital And Institute,specialised,Dhaka,Dhaka,Shyamoli,"Agargaon, Shyamoli",,23.77601,90.36869,no,oncology;ent,,,no
+Ad-din Barrister Rafiq-ul-haque Hospital,private,Dhaka,Dhaka,Shyampur,"Jurain, Shyampur",,23.69513,90.43274,no,general-medicine,,,no
+Deshbangla Hospital and Diagnostic Centre,private,Dhaka,Dhaka,Shyampur,"Donia, Shyampur",,23.70257,90.44886,no,general-medicine,,,no
+Genome Hospital,private,Dhaka,Dhaka,Shyampur,"Dholairpar, Shyampur",,23.69367,90.43533,no,general-medicine,,,no
+Salman Hospital and Diagnosis center,private,Dhaka,Dhaka,Shyampur,"Sheikhdi, Shyampur",,23.70435,90.44626,no,general-medicine,,,no
+Asgar Ali Hospital,private,Dhaka,Dhaka,Sutrapur,"Dayaganj, Sutrapur",,23.70789,90.42356,yes,general-medicine;general-surgery;cardiology;pulmonology;gastroenterology;neurology;endocrinology;ent;orthopedics;dermatology;urology;ophthalmology;pediatrics;gynecology,,,no
+Capital General Hospital,private,Dhaka,Dhaka,Sutrapur,"Farashganj, Sutrapur",,23.70239,90.41911,no,general-medicine,,,no
+Maula Buksh Sardar Datobbo Chokkhu Hospital,specialised,Dhaka,Dhaka,Sutrapur,"Farashganj, Sutrapur",,23.70343,90.41529,no,ophthalmology,,,no
+Millennium Specialized Hospital Ltd,private,Dhaka,Dhaka,Sutrapur,"Farashganj, Sutrapur",,23.70253,90.41752,yes,general-medicine,,,no
+National Hospital,private,Dhaka,Dhaka,Sutrapur,"Nawabpur, Sutrapur",,23.71065,90.41192,no,general-medicine,,,no
+Impulse Hospital,private,Dhaka,Dhaka,Tejgaon,"Nakhalpara, Tejgaon",,23.76784,90.39882,no,general-medicine,,,no
+M H Samorita Hospital and Medical College,medical_college,Dhaka,Dhaka,Tejgaon,"Tejgaon Industrial Area, Tejgaon",,23.76297,90.40318,yes,general-medicine;general-surgery;cardiology;pulmonology;gastroenterology;neurology;endocrinology;ent;orthopedics;dermatology;urology;ophthalmology;pediatrics;gynecology,,,no
+East West Medical College and Hospital,medical_college,Dhaka,Dhaka,Turag,"Bhatulia, Turag",,23.89418,90.37665,yes,general-medicine;general-surgery;cardiology;pulmonology;gastroenterology;neurology;endocrinology;ent;orthopedics;dermatology;urology;ophthalmology;pediatrics;gynecology,,,no
+PMK Hospital And Diagnostic Centre,private,Dhaka,Dhaka,Turag,"Ashulia, Turag",,23.91395,90.31716,no,general-medicine,,,no
+Remedy General Hospital,private,Dhaka,Dhaka,Turag,"Ashulia, Turag",,23.89417,90.33265,no,general-medicine,,,no
+Ahsania Mission Cancer & General Hospital (Uttara),specialised,Dhaka,Dhaka,Uttara,Uttara,,23.88736,90.39092,yes,oncology;general-medicine;general-surgery,,,no
+American SuperSpecialty Hospital,private,Dhaka,Dhaka,Uttara,Uttara,+880 2 8932345,23.87049,90.40355,yes,general-medicine;general-surgery;cardiology;pulmonology;gastroenterology;neurology;endocrinology;ent;orthopedics;dermatology;urology;ophthalmology;pediatrics;gynecology,,,no
+Ark Hospital,private,Dhaka,Dhaka,Uttara,"Azampur, Uttara",,23.86835,90.41372,no,general-medicine,,,no
+Atlas Hospital Ltd.,private,Dhaka,Dhaka,Uttara,"Bhatulia, Uttara",,23.89200,90.38771,no,general-medicine,,,no
+GUK Eye Hospital,specialised,Dhaka,Dhaka,Uttara,Uttara,,23.87369,90.38834,no,ophthalmology,,https://gukeyehospital.org/,no
+Kuwait Bangladesh Friendship Government Hospital,district,Dhaka,Dhaka,Uttara,Uttara,,23.87097,90.40358,yes,general-medicine;general-surgery;cardiology;pulmonology;gastroenterology;neurology;endocrinology;ent;orthopedics;dermatology;urology;ophthalmology;pediatrics;gynecology,,,no
+Lubana General Hospital & Uttara Cardiac Center,specialised,Dhaka,Dhaka,Uttara,Uttara,0255085972,23.87033,90.39068,yes,cardiology,,https://www.lubanahospital.com/,no
+RMC Hospital,private,Dhaka,Dhaka,Uttara,Uttara,,23.86983,90.39979,no,general-medicine,,,no
+Shaheed Monsur Ali medical college and hospital,medical_college,Dhaka,Dhaka,Uttara,Uttara,09643100300,23.87894,90.39266,yes,general-medicine;general-surgery;cardiology;pulmonology;gastroenterology;neurology;endocrinology;ent;orthopedics;dermatology;urology;ophthalmology;pediatrics;gynecology,,http://www.smamedicalcollege-bd.com,no
+Uttara Adhunik Medical College Hospital,medical_college,Dhaka,Dhaka,Uttara,Uttara,+88028911600,23.87480,90.39673,yes,general-medicine;general-surgery;cardiology;pulmonology;gastroenterology;neurology;endocrinology;ent;orthopedics;dermatology;urology;ophthalmology;pediatrics;gynecology,,,no
+Uttara Community Hospital,private,Dhaka,Dhaka,Uttara,Uttara,+88028951475,23.86916,90.40411,no,general-medicine,,,no
+Uttara Cresent Hospital,private,Dhaka,Dhaka,Uttara,Uttara,,23.86686,90.39551,no,general-medicine,,,no
+Uttara General Hospital,private,Dhaka,Dhaka,Uttara,"Bhatulia, Uttara",,23.88534,90.39006,no,general-medicine,,,no
+Uttara Lake View Specialized Hospital (Pvt.) LTD,private,Dhaka,Dhaka,Uttara,Uttara,,23.87844,90.39405,no,general-medicine,,,no
+Bardem Hospital,private,Dhaka,Dhaka,Wari,Wari,,23.71600,90.41638,no,general-medicine,,,no
+Monowara Orthopedic and General Hospital,specialised,Dhaka,Dhaka,Wari,"Golapbag, Wari",,23.71983,90.42889,yes,orthopedics,,,no
+Nibedita General Hospital,private,Dhaka,Dhaka,Wari,Wari,,23.71794,90.41599,yes,general-medicine,,,no

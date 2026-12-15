@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block title %}{{ product|loc:'name' }}{% endblock %}
+{% block content %}
+<div class="container page-head">
+  <nav class="small"><a href="{% url 'catalog:list' %}">{% t "Shop" %}</a> / <a href="{% url 'catalog:list' %}?category={{ product.category.slug }}">{{ product.category|loc:'name' }}</a></nav>
+</div>
+<div class="container">
+  <div class="row g-4 g-lg-5">
+    <div class="col-md-5">
+      {% if product.image %}<img class="media rounded-3 border" src="{{ product.image.url }}" alt="{{ product|loc:'name' }}">
+      {% else %}<img class="media rounded-3 border" src="{% photo product|product_photo 900 675 %}" alt="{{ product|loc:'name' }}">{% endif %}
+    </div>
+    <div class="col-md-7">
+      <h1 class="mb-1">{{ product|loc:'name' }}</h1>
+      <div class="mb-3 text-secondary small">
+        {% if rating %}<i class="bi bi-star-fill" aria-hidden="true"></i> {{ rating|floatformat:1|num }} · {% t "{n} reviews" n=reviews|length %}{% else %}{% t "No reviews yet" %}{% endif %}
+        {% if not product.is_vegetarian %} · {% t "Non-vegetarian" %}{% endif %}
+      </div>
+      <div class="h3 mb-3">{{ product.price|taka }} <span class="fs-6 text-secondary fw-normal">{{ product.get_unit_display|t }}</span></div>
+      {% for w in warnings %}<div class="alert alert-warning py-2 small">{{ w|t }}</div>{% endfor %}
+      <p>{{ product|loc:'description' }}</p>
+      {% if product.nutrition_note %}<p class="small text-secondary">{{ product|loc:'nutrition_note' }}</p>{% endif %}
+      <div class="d-flex flex-wrap gap-1 mb-4">
+        {% for tg in product.tags.all %}<a href="{% url 'catalog:list' %}?tag={{ tg.slug }}" class="tag">{{ tg|loc:'name' }}</a>{% endfor %}
+        {% for a in product.allergens.all %}<span class="tag tag-warn">{% t "Contains" %}: {{ a.name|t }}</span>{% endfor %}
+      </div>
+      {% if product.in_stock %}
+      <form method="post" action="{% url 'orders:cart_add' product.pk %}" class="d-flex gap-2 align-items-center mb-2">
+        {% csrf_token %}
+        <input type="number" name="quantity" value="1" min="1" max="{{ product.stock }}" class="form-control" style="width:100px" aria-label="{% t 'Quantity' %}">
+        <button class="btn btn-brand px-4" type="submit">{% t "Add to cart" %}</button>
+      </form>
+      <div class="small text-secondary">{% t "{n} in stock" n=product.stock %}</div>
+      {% else %}<div class="alert alert-secondary">{% t "Out of stock right now." %}</div>{% endif %}
+      <p class="disclaimer mt-4">{% t "Food supports health but does not treat illness. If you are unwell, please see a doctor." %}</p>
+    </div>
+  </div>
+
+  {% if together %}
+  <section class="mt-5">
+    <h2 class="section-title mb-3">{% t "Customers also bought" %}</h2>
+    <div class="row g-3">{% for p in together %}<div class="col-6 col-md-3">{% include "partials/_product_card.html" with p=p rec="together" %}</div>{% endfor %}</div>
+  </section>
+  {% endif %}
+
+  {% if similar %}
+  <section class="mt-5">
+    <h2 class="section-title mb-3">{% t "Similar items" %}</h2>
+    <div class="row g-3">{% for p in similar %}<div class="col-6 col-md-3">{% include "partials/_product_card.html" with p=p rec="similar" %}</div>{% endfor %}</div>
+  </section>
+  {% endif %}
+
+  <section class="mt-5">
+    <h2 class="section-title mb-3">{% t "Reviews" %}</h2>
+    <div class="row g-4">
+      <div class="col-lg-7">
+        {% for r in reviews %}
+        <div class="card-x p-3 mb-2">
+          <div class="d-flex justify-content-between"><strong>{{ r.user.first_name_display }}</strong><span class="small text-secondary">{{ r.rating|num }}/{{ 5|num }}</span></div>
+          {% if r.comment %}<p class="mb-0 small mt-1">{{ r.comment }}</p>{% endif %}
+        </div>
+        {% empty %}<p class="text-secondary">{% t "No reviews yet" %}.</p>{% endfor %}
+      </div>
+      <div class="col-lg-5">
+        {% if can_review %}
+        <div class="card-x pad">
+          <h3 class="h6">{% if my_review %}{% t "Update your review" %}{% else %}{% t "Write a review" %}{% endif %}</h3>
+          <form method="post" action="{% url 'catalog:review' product.slug %}">
+            {% csrf_token %}
+            {% with form=review_form %}{% include "partials/_form_fields.html" %}{% endwith %}
+            <button class="btn btn-brand btn-sm" type="submit">{% t "Submit" %}</button>
+          </form>
+        </div>
+        {% elif user.is_authenticated %}
+        <p class="small text-secondary">{% t "You can review a product after it has been delivered to you." %}</p>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}

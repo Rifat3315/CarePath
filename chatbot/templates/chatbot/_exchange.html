@@ -1,0 +1,2 @@
+{% if message %}<div class="msg msg-user">{{ message }}</div>{% endif %}
+{% include "chatbot/_bot_msg.html" with text=reply.text kind=reply.kind sources=reply.sources %}

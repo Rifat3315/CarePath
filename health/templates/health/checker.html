@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block title %}{% t "Symptom checker" %}{% endblock %}
+{% block body_class %}has-check-bar{% endblock %}
+{% block content %}
+<div class="page-banner" style="{% photo_bg 'checker' %}"><div class="container">
+  <h1>{% t "How are you feeling?" %}</h1>
+  <p>{% t "Choose your symptoms or describe them. We show how urgent it may be and which specialist to see. We never suggest medicine." %}</p>
+</div></div>
+<div class="container">
+  <form method="post" id="checker-form" class="row g-4">
+    {% csrf_token %}
+    <div class="col-lg-8">
+      <div class="card-x pad mb-4">
+        <div class="step-title"><span class="n">{{ 1|num }}</span><h2 class="h5 mb-0">{% t "Common symptoms" %}</h2></div>
+        <div class="symptom-grid">
+          {% for s in popular %}
+          <label class="symptom-toggle"><input type="checkbox" name="symptoms" value="{{ s.slug }}" data-label="{{ s|loc:'name' }}"><span>{{ s|loc:'name' }}</span></label>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="card-x pad mb-4">
+        <div class="step-title"><span class="n">{{ 2|num }}</span><h2 class="h5 mb-0">{% t "Search all symptoms" %}</h2></div>
+        <input id="symptom-search" type="search" class="form-control mb-3" placeholder="{% t 'Search, e.g. rash, cough, কাশি' %}" aria-label="{% t 'Search symptoms' %}">
+        <div id="all-symptoms" class="symptom-grid symptom-scroll">
+          {% for s in symptoms %}
+          <label class="symptom-toggle {% if s.is_red_flag %}red-flag{% endif %}" data-search="{{ s.name|lower }} {{ s.name_bn }} {{ s.keywords|lower }}">
+            <input type="checkbox" name="symptoms" value="{{ s.slug }}" data-label="{{ s|loc:'name' }}"><span>{% if s.is_red_flag %}<i class="danger-dot" aria-hidden="true"></i>{% endif %}{{ s|loc:'name' }}</span>
+          </label>
+          {% endfor %}
+        </div>
+        <p class="small text-secondary mt-3 mb-0"><i class="danger-dot" aria-hidden="true"></i> {% t "Red dot = danger sign. Choosing one shows an emergency alert." %}</p>
+      </div>
+
+      <div class="card-x pad">
+        <div class="step-title"><span class="n">{{ 3|num }}</span><h2 class="h5 mb-0">{% t "Or describe it in your own words" %} <span class="text-secondary fw-normal small">({% t "optional" %})</span></h2></div>
+        <textarea name="free_text" id="free-text" class="form-control" rows="3" maxlength="500" placeholder="{% t 'e.g. fever for 3 days with headache and pain behind the eyes' %}">{{ free_text }}</textarea>
+        <div class="form-text">{% t "You can write in English, Bangla or Banglish." %}</div>
+      </div>
+    </div>
+
+    <div class="col-lg-4">
+      <div class="card-x pad check-panel">
+        <div class="small-label mb-1">{% t "Your symptoms" %}</div>
+        <div class="d-flex align-items-baseline gap-2 mb-2"><span class="count" id="selected-count">{{ 0|num }}</span><span class="text-secondary">{% t "selected" %}</span></div>
+        <div id="selected-list" class="selected-list mb-3"><span class="small text-secondary" id="selected-empty">{% t "Nothing selected yet." %}</span></div>
+        <button class="btn btn-brand w-100 btn-check-now" type="submit" id="check-btn">
+          {% t "Check my symptoms" %} <i class="bi bi-arrow-right" aria-hidden="true"></i>
+        </button>
+        <p class="small text-secondary mt-2 mb-0" id="check-hint">{% t "Choose at least one symptom or describe how you feel." %}</p>
+        <hr>
+        <p class="small mb-2"><strong class="text-danger">{% t "Emergency?" %}</strong> {% t "Chest pain, trouble breathing, fainting or stroke signs: call 999 now." %}</p>
+        <p class="disclaimer mb-0">{% t "This tool does not diagnose. It helps you decide how soon to see a doctor and which specialist." %}</p>
+      </div>
+    </div>
+  </form>
+</div>
+
+<div class="mobile-check-bar">
+  <div class="small"><strong id="selected-count-m">{{ 0|num }}</strong> {% t "selected" %}</div>
+  <button class="btn btn-brand flex-grow-1 btn-check-now" type="submit" form="checker-form" id="check-btn-m">{% t "Check my symptoms" %} <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+</div>
+{% endblock %}
+{% block scripts %}<script>initSymptomChecker();</script>{% endblock %}

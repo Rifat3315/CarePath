@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block title %}{% t "Hospitals" %}{% endblock %}
+{% block content %}
+<div class="page-banner" style="{% photo_bg 'hospital' %}"><div class="container">
+  <h1>{% if emergency %}{% t "Hospitals with an emergency department" %}{% elif selected_specialty %}{% t "Hospitals with this specialist" %}: {{ selected_specialty|loc:'name' }}{% else %}{% t "Find a hospital in Dhaka" %}{% endif %}</h1>
+  <p>{% t "Nearest first. In an emergency, call 999." %}</p>
+</div></div>
+<div class="container">
+  <div class="card-x pad mb-3">
+    {% if loc %}
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <span><i class="bi bi-geo-alt" aria-hidden="true"></i> {% t "Showing the nearest to" %} <strong>{% if loc.exact %}{% t "your location" %}{% else %}{{ loc.area|area }}{% endif %}</strong></span>
+        <button class="btn btn-sm btn-outline-brand" type="button" data-bs-toggle="collapse" data-bs-target="#loc-form">{% t "Change location" %}</button>
+      </div>
+      <div class="collapse mt-3" id="loc-form">{% include "hospitals/_location_form.html" %}</div>
+    {% else %}
+      <p class="mb-2"><strong>{% t "Where are you?" %}</strong> {% t "Choose your area in Dhaka so we can show the nearest hospitals first." %}</p>
+      {% include "hospitals/_location_form.html" %}
+    {% endif %}
+  </div>
+
+  <form class="card-x pad mb-4 row g-3 align-items-end mx-0" method="get" hx-get="{% url 'hospitals:list' %}" hx-target="#results" hx-trigger="change, keyup changed delay:400ms from:#hq" hx-push-url="true">
+    <div class="col-md-4"><label class="form-label small fw-semibold" for="hq">{% t "Hospital name" %}</label><input id="hq" name="q" value="{{ q }}" class="form-control" placeholder="{% t 'Search' %}"></div>
+    <div class="col-md-3"><label class="form-label small fw-semibold" for="hs">{% t "Specialist" %}</label>
+      <select id="hs" name="specialty" class="form-select"><option value="">{% t "Any specialist" %}</option>
+        {% for s in specialties %}<option value="{{ s.slug }}" {% if s.slug == specialty %}selected{% endif %}>{{ s|loc:'name' }}</option>{% endfor %}
+      </select></div>
+    <div class="col-md-3"><label class="form-label small fw-semibold" for="ha">{% t "Area" %}</label>
+      <select id="ha" name="area_filter" class="form-select"><option value="">{% t "All of Dhaka" %}</option>
+        {% for a in areas %}<option value="{{ a }}" {% if a == area_filter %}selected{% endif %}>{{ a|area }}</option>{% endfor %}
+      </select></div>
+    <div class="col-md-2"><div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="emergency" value="1" id="er" {% if emergency %}checked{% endif %}><label class="form-check-label small" for="er">{% t "Emergency department" %}</label></div></div>
+    <noscript><div class="col-12"><button class="btn btn-brand btn-sm">{% t "Apply" %}</button></div></noscript>
+  </form>
+  <div id="results">{% include "hospitals/_results.html" %}</div>
+</div>
+{% endblock %}

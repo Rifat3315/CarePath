@@ -1,0 +1,49 @@
+{
+  "best_model": "Naive Bayes (Bernoulli)",
+  "source": "synthetic",
+  "n_samples": 7200,
+  "n_symptoms": 110,
+  "n_conditions": 36,
+  "comparison": [
+    {
+      "model": "Naive Bayes (Bernoulli)",
+      "cv_accuracy": 0.9619791666666666,
+      "cv_f1_macro": 0.9619369596865235,
+      "test_accuracy": 0.9590277777777778,
+      "test_f1_macro": 0.9591367061191218,
+      "noisy_f1_macro": 0.8428097707914791,
+      "incomplete_f1_macro": 0.7575442050314238,
+      "incomplete_top3_accuracy": 0.9180555555555555
+    },
+    {
+      "model": "Logistic Regression",
+      "cv_accuracy": 0.9602430555555556,
+      "cv_f1_macro": 0.9602285246947609,
+      "test_accuracy": 0.9555555555555556,
+      "test_f1_macro": 0.9555973055221499,
+      "noisy_f1_macro": 0.8441350433510623,
+      "incomplete_f1_macro": 0.7377441616843798,
+      "incomplete_top3_accuracy": 0.9069444444444444
+    },
+    {
+      "model": "Random Forest",
+      "cv_accuracy": 0.9491319444444445,
+      "cv_f1_macro": 0.9487286821377812,
+      "test_accuracy": 0.9430555555555555,
+      "test_f1_macro": 0.9426962796124596,
+      "noisy_f1_macro": 0.8206948310430123,
+      "incomplete_f1_macro": 0.7021868133901641,
+      "incomplete_top3_accuracy": 0.8958333333333334
+    },
+    {
+      "model": "Gradient Boosting (HistGB)",
+      "cv_accuracy": 0.8001736111111111,
+      "cv_f1_macro": 0.797850174100067,
+      "test_accuracy": 0.9423611111111111,
+      "test_f1_macro": 0.9424208701095355,
+      "noisy_f1_macro": 0.8388396884846339,
+      "incomplete_f1_macro": 0.7017161399826056,
+      "incomplete_top3_accuracy": 0.8729166666666667
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% load ui humanize %}
+{% block title %}{% t "Dashboard" %}{% endblock %}
+{% block content %}
+<div class="container page-head d-flex flex-wrap justify-content-between align-items-end gap-2">
+  <h1 class="mb-0">{% t "Dashboard" %}</h1>
+  <a href="{% url 'admin:index' %}" class="btn btn-outline-brand">{% t "Admin panel" %}</a>
+</div>
+<div class="container">
+  <div class="row g-3 mb-4">
+    <div class="col-6 col-lg-2"><div class="card-x kpi"><div class="label">{% t "Revenue" %}</div><div class="value">{{ kpi.revenue|taka }}</div></div></div>
+    <div class="col-6 col-lg-2"><div class="card-x kpi"><div class="label">{% t "Orders" %}</div><div class="value">{{ kpi.orders|intcomma }}</div></div></div>
+    <div class="col-6 col-lg-2"><div class="card-x kpi"><div class="label">{% t "Pending" %}</div><div class="value">{{ kpi.pending }}</div></div></div>
+    <div class="col-6 col-lg-2"><div class="card-x kpi"><div class="label">{% t "Customers" %}</div><div class="value">{{ kpi.users|intcomma }}</div></div></div>
+    <div class="col-6 col-lg-2"><div class="card-x kpi"><div class="label">{% t "Symptom checks" %}</div><div class="value">{{ kpi.checks|intcomma }}</div></div></div>
+    <div class="col-6 col-lg-2"><div class="card-x kpi"><div class="label">{% t "Medicine requests blocked" %}</div><div class="value">{{ kpi.blocked }}</div></div></div>
+  </div>
+
+  <div class="row g-3 mb-4">
+    <div class="col-lg-8"><div class="card-x p-4 h-100"><h2 class="h6">{% t "Revenue, last 30 days (৳, confirmed orders)" %}</h2><div class="chart-box"><canvas id="revenueChart"></canvas></div></div></div>
+    <div class="col-lg-4"><div class="card-x p-4 h-100"><h2 class="h6">{% t "Orders by status" %}</h2><div class="chart-box"><canvas id="statusChart"></canvas></div></div></div>
+  </div>
+
+  <div class="row g-3 mb-4">
+    <div class="col-lg-6"><div class="card-x p-4 h-100"><h2 class="h6">{% t "Top products by sales (৳)" %}</h2><div class="chart-box"><canvas id="topChart"></canvas></div></div></div>
+    <div class="col-lg-6"><div class="card-x p-4 h-100"><h2 class="h6">{% t "Symptom checks by urgency" %}</h2><div class="chart-box"><canvas id="triageChart"></canvas></div>
+      {% if top_specialties %}<div class="small text-secondary mt-2">{% t "Most referred" %}: {% for s in top_specialties %}{{ s.specialty__name }} ({{ s.n }}){% if not forloop.last %}, {% endif %}{% endfor %}</div>{% endif %}
+    </div></div>
+  </div>
+
+  <div class="row g-3 mb-4">
+    <div class="col-lg-6">
+      <div class="card-x p-4 h-100">
+        <h2 class="h6">{% t "Suggestion clicks" %}</h2>
+        <table class="table table-sm mb-0"><thead><tr><th>{% t "Placement" %}</th><th class="text-end">{% t "Shown" %}</th><th class="text-end">{% t "Clicks" %}</th><th class="text-end">{% t "Click rate" %}</th></tr></thead>
+          <tbody>{% for r in ctr_rows %}<tr><td>{{ r.label|t }}</td><td class="text-end">{{ r.shown|intcomma }}</td><td class="text-end">{{ r.clicks|intcomma }}</td><td class="text-end">{{ r.ctr|floatformat:1 }}%</td></tr>{% endfor %}</tbody></table>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="card-x p-4 h-100">
+        <h2 class="h6">{% t "Safety checks" %}</h2>
+        <table class="table table-sm mb-2"><tbody>{% for r in safety_rows %}<tr><td>{{ r.label|t }}</td><td class="text-end fw-bold">{{ r.n }}</td></tr>{% endfor %}</tbody></table>
+        <a class="small" href="{% url 'admin:chatbot_safetylog_changelist' %}">{% t "Open the safety log" %}</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-lg-6">
+      <div class="card-x p-4 h-100">
+        <h2 class="h6">{% t "Low stock" %}</h2>
+        <table class="table table-sm mb-0"><tbody>
+          {% for p in low_stock %}<tr><td><a href="{% url 'admin:catalog_product_change' p.pk %}">{{ p.name }}</a></td><td class="text-end"><span class="tag {% if p.stock == 0 %}tag-warn{% endif %}">{% t "{n} left" n=p.stock %}</span></td></tr>
+          {% empty %}<tr><td class="text-secondary">{% t "All products are well stocked." %}</td></tr>{% endfor %}
+        </tbody></table>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="card-x p-4 h-100">
+        <h2 class="h6">{% t "Recent orders" %}</h2>
+        <table class="table table-sm mb-0"><tbody>
+          {% for o in recent_orders %}<tr><td><a href="{% url 'admin:orders_order_change' o.pk %}">{{ o.number }}</a><br><span class="small text-secondary">{{ o.user }}</span></td><td><span class="status-badge status-{{ o.status }}">{{ o.get_status_display|t }}</span></td><td class="text-end">{{ o.total|taka }}</td></tr>
+          {% empty %}<tr><td class="text-secondary">{% t "No orders yet." %}</td></tr>{% endfor %}
+        </tbody></table>
+      </div>
+    </div>
+  </div>
+</div>
+{{ charts|json_script:"chart-data" }}
+{% endblock %}
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script>
+  const d = JSON.parse(JSON.parse(document.getElementById("chart-data").textContent));
+  const teal = "#0f766e", tealSoft = "rgba(15,118,110,.15)";
+  Chart.defaults.font.family = "Plus Jakarta Sans, sans-serif";
+  Chart.defaults.plugins.legend.display = false;
+  const opts = { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, grid: { color: "#e5e7eb" } }, x: { grid: { display: false } } } };
+  new Chart(revenueChart, { type: "line", data: { labels: d.revenue.labels, datasets: [{ data: d.revenue.values, borderColor: teal, backgroundColor: tealSoft, fill: true, tension: .3, pointRadius: 0 }] }, options: opts });
+  new Chart(statusChart, { type: "doughnut", data: { labels: d.status.labels, datasets: [{ data: d.status.values, backgroundColor: ["#9ca3af", "#0f766e", "#2563eb", "#15803d", "#b91c1c"] }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: true, position: "bottom" } } } });
+  new Chart(topChart, { type: "bar", data: { labels: d.top.labels, datasets: [{ data: d.top.values, backgroundColor: teal, borderRadius: 6 }] }, options: { ...opts, indexAxis: "y" } });
+  new Chart(triageChart, { type: "bar", data: { labels: d.triage.labels, datasets: [{ data: d.triage.values, backgroundColor: ["#b91c1c", "#b45309", "#15803d"], borderRadius: 6 }] }, options: opts });
+</script>
+{% endblock %}

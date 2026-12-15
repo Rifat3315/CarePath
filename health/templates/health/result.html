@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block title %}{% t "Your result" %}{% endblock %}
+{% block content %}
+<div class="container page-head">
+  <a href="{% url 'health:checker' %}" class="small"><i class="bi bi-arrow-left" aria-hidden="true"></i> {% t "New check" %}</a>
+  <h1 class="mt-2 mb-2">{% t "Your symptom check" %}</h1>
+  <div class="d-flex flex-wrap gap-1">{% for s in symptoms %}<span class="tag">{{ s|loc:'name' }}</span>{% endfor %}</div>
+</div>
+<div class="container">
+  <div class="urgency-box urgency-{{ check.urgency|urgency_color }} mb-4" role="alert">
+    <div class="label mb-1">{{ check.urgency|urgency_label }}</div>
+    <div class="h4 mb-1">{{ check|loc:'message' }}</div>
+    {% if red_flags %}<div class="small">{% t "Danger signs" %}: {% for s in red_flags %}<strong>{{ s|loc:'name' }}</strong>{% if not forloop.last %}, {% endif %}{% endfor %}</div>{% endif %}
+    {% if check.urgency == "emergency" %}
+    <div class="d-flex flex-wrap gap-2 mt-3">
+      <a href="tel:999" class="btn btn-emergency"><i class="bi bi-telephone" aria-hidden="true"></i> {% t "Call 999" %}</a>
+      <a href="{% url 'hospitals:list' %}{{ hospital_query }}" class="btn btn-outline-dark">{% t "Emergency hospitals" %}</a>
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="row g-4">
+    <div class="col-lg-7">
+      <div class="card-x pad mb-4">
+        {% if check.urgency == "emergency" %}
+          <h2 class="h5">{% t "Nearest emergency departments" %}</h2>
+        {% elif check.specialty %}
+          <div class="small-label">{% t "Recommended specialist" %}</div>
+          <h2 class="h4 mb-1">{{ check.specialty|loc:'name' }}</h2>
+          <p class="text-secondary">{{ check.specialty|loc:'description' }}</p>
+          <h3 class="h6 mt-3">{% t "Where to go" %}</h3>
+        {% endif %}
+        {% include "hospitals/_referral.html" %}
+        {% if check.urgency != "emergency" and check.specialty %}
+        <a href="{% url 'hospitals:list' %}{{ hospital_query }}" class="btn btn-sm btn-outline-brand mt-3">{% t "See all hospitals with this specialist" %}</a>
+        {% endif %}
+      </div>
+
+      {% if ranked %}
+      <div class="card-x pad mb-4">
+        <h2 class="h5 mb-1">{% t "Possible condition groups" %}</h2>
+        <p class="small text-secondary">{% if check.low_confidence %}{% t "Low confidence, so a general physician is the best first step." %} {% endif %}{% t "This is not a diagnosis." %}</p>
+        {% for c, p, pct in ranked %}
+        <div class="py-2 {% if not forloop.last %}border-bottom{% endif %}">
+          <div class="d-flex justify-content-between gap-2"><strong>{{ c|loc:'name' }}</strong><span class="small text-secondary text-nowrap">{% t "{pct}% match" pct=pct %}</span></div>
+          <div class="prob-bar my-2"><div style="width: {{ pct }}%"></div></div>
+          <div class="small text-secondary">{{ c|loc:'description' }} {% t "Usually seen by" %}: <strong>{{ c.specialty|loc:'name' }}</strong>.</div>
+          {% if forloop.first and c.self_care %}
+          <div class="small mt-2"><strong>{% t "Self-care (no medicine)" %}:</strong> {{ c|loc:'self_care' }}</div>
+          {% endif %}
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+      <p class="disclaimer">{{ disclaimer|t }}</p>
+    </div>
+
+    <div class="col-lg-5">
+      {% if diet_items %}
+      <div class="card-x pad mb-4">
+        <h2 class="h5 mb-1">{% t "Foods that may help" %}</h2>
+        <p class="small text-secondary">{% t "Food supports recovery. It does not replace treatment." %}</p>
+        {% for p in diet_items %}
+        <a href="{{ p.get_absolute_url }}?rec=condition" class="food-row">
+          <img src="{% photo p|product_photo 160 160 %}" alt="" loading="lazy">
+          <span class="flex-grow-1"><strong>{{ p|loc:'name' }}</strong><br><span class="small text-secondary">{{ p|loc:'nutrition_note'|truncatechars:70 }}</span></span>
+          <span class="fw-semibold">{{ p.price|taka }}</span>
+        </a>
+        {% endfor %}
+      </div>
+      {% endif %}
+      <div class="card-muted p-4">
+        <h2 class="h6">{% t "Have a question?" %}</h2>
+        <p class="small text-secondary">{% t "Ask the assistant about food, specialists or hospitals." %}</p>
+        <a href="{% url 'chatbot:chat' %}" class="btn btn-sm btn-outline-brand">{% t "Open the assistant" %}</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

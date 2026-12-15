@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block title %}{% t "Page not found" %}{% endblock %}
+{% block content %}
+<div class="container text-center py-5">
+  <div class="display-4 fw-bold text-secondary">{{ 404|num }}</div>
+  <h1 class="h3">{% t "We couldn't find that page" %}</h1>
+  <p class="text-secondary">{% t "It may have moved. Try the symptom checker or the shop." %}</p>
+  <a href="{% url 'core:home' %}" class="btn btn-brand">{% t "Go home" %}</a>
+</div>
+{% endblock %}

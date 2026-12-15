@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block title %}{% t "My orders" %}{% endblock %}
+{% block content %}
+<div class="container page-head"><h1>{% t "My orders" %}</h1></div>
+<div class="container">
+  {% if orders %}
+  <div class="card-x">
+    <div class="table-responsive">
+      <table class="table align-middle mb-0">
+        <thead><tr><th>{% t "Order" %}</th><th>{% t "Date" %}</th><th>{% t "Items" %}</th><th>{% t "Payment" %}</th><th>{% t "Status" %}</th><th class="text-end">{% t "Total" %}</th></tr></thead>
+        <tbody>
+        {% for o in orders %}
+          <tr>
+            <td><a href="{{ o.get_absolute_url }}" class="fw-semibold">{{ o.number }}</a></td>
+            <td>{{ o.created_at|date:"d M Y" }}</td>
+            <td class="small">{{ o.items.all|length|num }}</td>
+            <td class="small">{{ o.get_payment_method_display|t }} · {{ o.get_payment_status_display|t }}</td>
+            <td><span class="status-badge status-{{ o.status }}">{{ o.get_status_display|t }}</span></td>
+            <td class="text-end fw-semibold">{{ o.total|taka }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  {% else %}
+  <div class="card-muted p-5 text-center"><p>{% t "No orders yet." %}</p><a href="{% url 'catalog:list' %}" class="btn btn-brand">{% t "Start shopping" %}</a></div>
+  {% endif %}
+</div>
+{% endblock %}

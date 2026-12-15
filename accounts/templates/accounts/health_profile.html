@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block title %}{% t "Health profile" %}{% endblock %}
+{% block content %}
+<div class="container page-head">
+  <h1>{% t "Health profile" %} <span class="fs-6 text-secondary fw-normal">({% t "optional" %})</span></h1>
+  <p class="text-secondary col-lg-8 mb-0">{% t "This helps us hide foods that clash with your allergies or long-term conditions. It is never used to suggest medicine and never sent to the AI. You can delete it at any time." %}</p>
+</div>
+<div class="container">
+  <div class="card-x pad col-lg-9">
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {% include "partials/_form_fields.html" %}
+      <button class="btn btn-brand" type="submit">{% t "Save health profile" %}</button>
+      <a href="{% url 'accounts:profile' %}" class="btn btn-link">{% t "Cancel" %}</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,128 @@
+{% load static ui i18n %}{% get_current_language as LANG %}<!doctype html>
+<html lang="{{ LANG }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ SITE_NAME }}{% endblock %} · {{ SITE_NAME }}</title>
+  <meta name="description" content="{% t 'Find the right doctor and the nearest hospital in Dhaka, and food that supports recovery.' %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="{% static 'css/app.css' %}" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230f766e'/><path d='M13 7h6v6h6v6h-6v6h-6v-6H7v-6h6z' fill='white'/></svg>">
+  {% block head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}" hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
+  <a class="visually-hidden-focusable" href="#main">{% t "Skip to content" %}</a>
+
+  <nav class="navbar navbar-expand-lg site-nav sticky-top">
+    <div class="container">
+      <a class="navbar-brand brand" href="{% url 'core:home' %}"><span class="brand-mark" aria-hidden="true"></span>{{ SITE_NAME }}</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="{% t 'Menu' %}">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav me-auto">
+          {% with ns=request.resolver_match.namespace %}
+          <li class="nav-item"><a class="nav-link {% if ns == 'health' %}active{% endif %}" href="{% url 'health:checker' %}">{% t "Symptom checker" %}</a></li>
+          <li class="nav-item"><a class="nav-link {% if ns == 'hospitals' %}active{% endif %}" href="{% url 'hospitals:list' %}">{% t "Hospitals" %}</a></li>
+          <li class="nav-item"><a class="nav-link {% if ns == 'catalog' %}active{% endif %}" href="{% url 'catalog:list' %}">{% t "Shop" %}</a></li>
+          <li class="nav-item"><a class="nav-link {% if ns == 'recommender' %}active{% endif %}" href="{% url 'recommender:for_you' %}">{% t "For you" %}</a></li>
+          <li class="nav-item"><a class="nav-link {% if ns == 'chatbot' %}active{% endif %}" href="{% url 'chatbot:chat' %}">{% t "Assistant" %}</a></li>
+          {% endwith %}
+        </ul>
+        <ul class="navbar-nav align-items-lg-center gap-lg-2">
+          <li class="nav-item">
+            <form action="{% url 'set_language' %}" method="post" class="lang-switch my-2 my-lg-0" aria-label="{% t 'Language' %}">
+              {% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+              <button type="submit" name="language" value="en" class="{% if LANG == 'en' %}active{% endif %}" lang="en">English</button>
+              <button type="submit" name="language" value="bn" class="{% if LANG == 'bn' %}active{% endif %}" lang="bn">বাংলা</button>
+            </form>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'orders:cart' %}"><i class="bi bi-bag" aria-hidden="true"></i> {% t "Cart" %}<span id="cart-badge">{% include "orders/_cart_badge.html" %}</span></a>
+          </li>
+          {% if user.is_authenticated %}
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">{{ user.first_name_display }}</a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="{% url 'accounts:profile' %}">{% t "My account" %}</a></li>
+              <li><a class="dropdown-item" href="{% url 'accounts:health_profile' %}">{% t "Health profile" %}</a></li>
+              <li><a class="dropdown-item" href="{% url 'orders:list' %}">{% t "My orders" %}</a></li>
+              {% if user.is_staff %}
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="{% url 'dashboard:index' %}">{% t "Dashboard" %}</a></li>
+              <li><a class="dropdown-item" href="{% url 'admin:index' %}">{% t "Admin panel" %}</a></li>
+              {% endif %}
+              <li><hr class="dropdown-divider"></li>
+              <li><form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button class="dropdown-item" type="submit">{% t "Log out" %}</button></form></li>
+            </ul>
+          </li>
+          {% else %}
+          <li class="nav-item"><a class="nav-link" href="{% url 'accounts:login' %}">{% t "Log in" %}</a></li>
+          <li class="nav-item"><a class="btn btn-brand btn-sm px-3" href="{% url 'accounts:signup' %}">{% t "Sign up" %}</a></li>
+          {% endif %}
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+    {% include "partials/_messages.html" %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="brand mb-2"><span class="brand-mark" aria-hidden="true"></span>{{ SITE_NAME }}</div>
+          <p class="text-secondary small mb-0">{% t "CarePath helps you find the right doctor and the nearest hospital in Dhaka, and suggests food that supports recovery. It never recommends medicine." %}</p>
+        </div>
+        <div class="col-6 col-md-3 col-lg-2 offset-lg-1">
+          <h6>{% t "Explore" %}</h6>
+          <ul class="list-unstyled small">
+            <li><a href="{% url 'health:checker' %}">{% t "Symptom checker" %}</a></li>
+            <li><a href="{% url 'hospitals:list' %}">{% t "Hospitals" %}</a></li>
+            <li><a href="{% url 'catalog:list' %}">{% t "Shop" %}</a></li>
+            <li><a href="{% url 'chatbot:chat' %}">{% t "Assistant" %}</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-2">
+          <h6>{% t "About" %}</h6>
+          <ul class="list-unstyled small">
+            <li><a href="{% url 'core:safety' %}">{% t "Safety" %}</a></li>
+            <li><a href="{% url 'core:about' %}">{% t "How it works" %}</a></li>
+            <li>{% t "Emergency" %}: {{ EMERGENCY_NUMBER|num }}</li>
+          </ul>
+        </div>
+        <div class="col-md-3">
+          <h6>{% t "Admin" %}</h6>
+          <p class="small text-secondary mb-2">{% t "For staff: manage products, hospitals and orders." %}</p>
+          <a href="{% url 'admin:index' %}" class="btn btn-sm btn-outline-brand footer-admin">{% t "Admin login" %}</a>
+        </div>
+      </div>
+      <hr>
+      <p class="small text-secondary mb-0">{% t "General health information only. It does not diagnose or prescribe and does not replace a doctor." %}
+        {% t "Academic practicum project, IUBAT." %} {% t "Photos" %}: <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash</a>.</p>
+    </div>
+  </footer>
+
+  {% if request.resolver_match.namespace != "chatbot" %}
+  <a href="{% url 'chatbot:chat' %}" class="chat-launcher"><img src="{% static 'img/chatbot-avatar.png' %}" alt="" aria-hidden="true"> {% t "Ask the assistant" %}</a>
+  {% endif %}
+
+  <script>
+    window.TEXT = {
+      finding: "{% t 'Finding you…' %}", useLocation: "{% t 'Use my current location' %}",
+      noLocation: "{% t 'Could not get your location. Please choose your area.' %}",
+      chooseSymptom: "{% t 'Choose at least one symptom or describe how you feel.' %}"
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+  <script src="{% static 'js/app.js' %}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

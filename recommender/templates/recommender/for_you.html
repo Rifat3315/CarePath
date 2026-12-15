@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block title %}{% t "Food for you" %}{% endblock %}
+{% block content %}
+<div class="page-banner" style="{% photo_bg 'healthy-plate' %}"><div class="container">
+  <h1>{% t "Food for you" %}</h1>
+  <p>{% if hp and hp.consent %}{% t "Foods that suit the conditions in your health profile, then popular healthy items." %}{% else %}{% t "Popular healthy items. Add your conditions to your health profile to see foods that suit them." %}{% endif %} {% t "Medicine is never suggested." %}</p>
+</div></div>
+<div class="container">
+  {% if user.is_authenticated and not hp.consent %}
+  <div class="card-muted p-3 mb-4 d-flex justify-content-between align-items-center flex-wrap gap-2">
+    <span class="small">{% t "Add your allergies and long-term conditions for safer suggestions." %}</span>
+    <a href="{% url 'accounts:health_profile' %}" class="btn btn-sm btn-brand">{% t "Set up health profile" %}</a>
+  </div>
+  {% elif not user.is_authenticated %}
+  <div class="card-muted p-3 mb-4 small"><a href="{% url 'accounts:login' %}?next={{ request.path }}">{% t "Log in" %}</a> {% t "to see suggestions for your health profile." %}</div>
+  {% endif %}
+  <div class="row g-3">
+    {% for p in products %}<div class="col-6 col-md-4 col-lg-3">{% include "partials/_product_card.html" with p=p rec="for_you" %}</div>
+    {% empty %}<p class="text-secondary">{% t "No suggestions yet." %} <a href="{% url 'catalog:list' %}">{% t "Browse the shop" %}</a></p>{% endfor %}
+  </div>
+</div>
+{% endblock %}

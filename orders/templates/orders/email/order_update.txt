@@ -1,0 +1,11 @@
+Hello {{ order.full_name }},
+
+Your order {{ order.number }} is now: {{ order.get_status_display }}.
+Payment: {{ order.get_payment_method_display }} ({{ order.get_payment_status_display }})
+
+{% for i in order.items.all %}- {{ i.quantity }} x {{ i.product_name }} — Tk {{ i.line_total }}
+{% endfor %}
+Delivery: Tk {{ order.delivery_fee }}
+Total: Tk {{ order.total }}
+
+Thank you for choosing CarePath.

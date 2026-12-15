@@ -1,0 +1,16 @@
+{% load ui %}
+{# Location picker: an area in Dhaka, or the browser's GPS location #}
+<form method="post" action="{% url 'hospitals:set_location' %}" class="row g-2 align-items-end">
+  {% csrf_token %}
+  <input type="hidden" name="next" value="{{ request.get_full_path }}">
+  <input type="hidden" name="lat"><input type="hidden" name="lng">
+  <div class="col-sm-8">
+    <label class="form-label small fw-semibold" for="area-{{ forloop.counter|default:'0' }}">{% t "Your area in Dhaka" %}</label>
+    <select name="area" class="form-select" id="area-{{ forloop.counter|default:'0' }}">
+      <option value="">{% t "Choose your area" %}</option>
+      {% for a in dhaka_areas %}<option value="{{ a }}" {% if loc and loc.area == a %}selected{% endif %}>{{ a|area }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="col-sm-4 d-grid"><button class="btn btn-brand" type="submit">{% t "Save" %}</button></div>
+  <div class="col-12"><button type="button" class="btn btn-link btn-sm p-0" onclick="shareLocation(this.form, this)">{% t "Use my current location" %}</button></div>
+</form>

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block title %}{{ hospital.name }}{% endblock %}
+{% block head %}<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">{% endblock %}
+{% block content %}
+<div class="container page-head">
+  <a href="{% url 'hospitals:list' %}" class="small"><i class="bi bi-arrow-left" aria-hidden="true"></i> {% t "All hospitals" %}</a>
+  <h1 class="mt-2 mb-1">{{ hospital.name }}</h1>
+  <p class="text-secondary mb-0">{{ hospital.get_facility_type_display|t }} · {{ hospital.area|area }}{% if km is not None and loc %} · <strong class="text-dark">{% if not loc.exact %}~{% endif %}{{ km|floatformat:1|num }} {% t "km" %}</strong> {% t "from" %} {% if loc.exact %}{% t "your location" %}{% else %}{{ loc.area|area }}{% endif %}{% endif %}</p>
+</div>
+<div class="container">
+  <div class="row g-4">
+    <div class="col-lg-5">
+      <div class="card-x pad">
+        {% if hospital.has_emergency %}<p class="mb-3"><span class="badge-er">{% t "24-hour emergency department" %}</span></p>{% endif %}
+        <div class="small-label">{% t "Address" %}</div>
+        <p>{{ hospital.address }}</p>
+        {% if hospital.phone %}<div class="small-label">{% t "Phone" %}</div><p><a href="tel:{{ hospital.phone }}">{{ hospital.phone }}</a></p>{% endif %}
+        {% if hospital.website %}<p><a href="{{ hospital.website }}" target="_blank" rel="noopener">{% t "Website" %}</a></p>{% endif %}
+        <div class="small-label mb-1">{% t "Specialists" %}</div>
+        <div class="d-flex flex-wrap gap-1">{% for s in hospital.specialties.all %}<span class="tag">{{ s|loc:'name' }}</span>{% endfor %}</div>
+        {% if hospital.source %}<p class="small text-secondary mt-3 mb-0">{% t "Source" %}: {{ hospital.source }}</p>{% endif %}
+      </div>
+    </div>
+    <div class="col-lg-7">
+      {% if hospital.has_location %}<div id="map" aria-label="{% t 'Map' %}"></div>
+      <a class="small" target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat={{ hospital.latitude }}&mlon={{ hospital.longitude }}#map=16/{{ hospital.latitude }}/{{ hospital.longitude }}">{% t "Open in OpenStreetMap" %}</a>
+      {% else %}<div class="card-muted p-4 small text-secondary">{% t "Map location not available for this hospital." %}</div>{% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+{% if hospital.has_location %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+  const pos = [{{ hospital.latitude|stringformat:"f" }}, {{ hospital.longitude|stringformat:"f" }}];
+  const map = L.map("map").setView(pos, 15);
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "&copy; OpenStreetMap contributors" }).addTo(map);
+  L.marker(pos).addTo(map).bindPopup("{{ hospital.name|escapejs }}").openPopup();
+</script>
+{% endif %}
+{% endblock %}

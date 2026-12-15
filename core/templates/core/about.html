@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block title %}{% t "How it works" %}{% endblock %}
+{% block content %}
+<div class="page-banner" style="{% photo_bg 'laptop' %}"><div class="container">
+  <h1>{% t "How CarePath works" %}</h1>
+  <p>{% t "Four parts work together. Each gives a referral, a food suggestion or checked information, never a medicine." %}</p>
+</div></div>
+<div class="container">
+  <div class="row g-3 mb-4">
+    <div class="col-md-6 col-lg-3"><div class="card-x pad h-100"><h2 class="h6">{% t "1. Symptom check (machine learning)" %}</h2><p class="small text-secondary mb-0">{% t "A Naive Bayes model ranks likely condition groups from your symptoms. A rule overrides it: any danger sign means Emergency." %}</p></div></div>
+    <div class="col-md-6 col-lg-3"><div class="card-x pad h-100"><h2 class="h6">{% t "2. Food suggestions (rules)" %}</h2><p class="small text-secondary mb-0">{% t "Each condition lists helpful and avoid food tags. Foods are ranked by helpful tags, then medicine, allergens and avoid-foods are removed." %}</p></div></div>
+    <div class="col-md-6 col-lg-3"><div class="card-x pad h-100"><h2 class="h6">{% t "3. Nearest hospitals (distance)" %}</h2><p class="small text-secondary mb-0">{% t "From your Dhaka area or GPS, the straight-line distance (haversine formula) to each suitable hospital; the nearest 3 are shown." %}</p></div></div>
+    <div class="col-md-6 col-lg-3"><div class="card-x pad h-100"><h2 class="h6">{% t "4. Assistant (search + AI)" %}</h2><p class="small text-secondary mb-0">{% t "Finds matching portal articles and asks a free AI (Gemini or Groq) to answer only from them. Medicine questions are refused." %}</p></div></div>
+  </div>
+
+  {% if meta %}
+  <div class="card-x pad">
+    <h2 class="h5">{% t "Current symptom-check model" %}</h2>
+    <p class="small text-secondary">{% t "Best model" %}: <strong>{{ meta.best_model }}</strong> · {% t "{n} training records" n=meta.n_samples %} · {% t "{n} symptoms" n=meta.n_symptoms %} · {% t "{n} condition groups" n=meta.n_conditions %}. {% t "Chosen on the incomplete-symptom test, because real users rarely report every symptom." %}</p>
+    <div class="table-responsive">
+      <table class="table table-sm align-middle mb-0">
+        <thead><tr><th>{% t "Model" %}</th><th class="text-end">{% t "CV accuracy" %}</th><th class="text-end">{% t "Test F1" %}</th><th class="text-end">{% t "Noisy F1" %}</th><th class="text-end">{% t "Incomplete F1" %}</th><th class="text-end">{% t "Incomplete top-3" %}</th></tr></thead>
+        <tbody>
+        {% for r in meta.comparison %}
+          <tr {% if r.model == meta.best_model %}class="fw-semibold"{% endif %}><td>{{ r.model }}</td><td class="text-end">{{ r.cv_accuracy|floatformat:3 }}</td><td class="text-end">{{ r.test_f1_macro|floatformat:3 }}</td><td class="text-end">{{ r.noisy_f1_macro|floatformat:3 }}</td><td class="text-end">{{ r.incomplete_f1_macro|floatformat:3 }}</td><td class="text-end">{{ r.incomplete_top3_accuracy|floatformat:3 }}</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  {% else %}
+  <div class="alert alert-warning">{% t "The model has not been trained yet. Run: python manage.py train_triage" %}</div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block title %}{% t "My account" %}{% endblock %}
+{% block content %}
+<div class="container page-head"><h1>{% t "Hello" %}, {{ user.first_name_display }}</h1></div>
+<div class="container">
+  <div class="row g-4">
+    <div class="col-lg-7">
+      <div class="card-x pad h-100">
+        <h2 class="h5 mb-3">{% t "Your details" %}</h2>
+        <p class="small text-secondary">{% t "Email" %}: <strong>{{ user.email }}</strong></p>
+        <form method="post" novalidate>
+          {% csrf_token %}
+          {% include "partials/_form_fields.html" %}
+          <div class="d-flex gap-2">
+            <button class="btn btn-brand" type="submit">{% t "Save" %}</button>
+            <a href="{% url 'accounts:password_change' %}" class="btn btn-outline-brand">{% t "Change password" %}</a>
+          </div>
+        </form>
+      </div>
+    </div>
+    <div class="col-lg-5 d-flex flex-column gap-4">
+      <div class="card-x pad">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h2 class="h5 mb-0">{% t "Health profile" %}</h2>
+          <a class="btn btn-sm btn-outline-brand" href="{% url 'accounts:health_profile' %}">{% t "Edit" %}</a>
+        </div>
+        {% if hp.consent %}
+          <p class="small text-secondary mb-2">{% t "Used only to filter food suggestions." %}</p>
+          <div class="mb-2 small"><strong>{% t "Conditions" %}:</strong> {% for c in hp.conditions.all %}<span class="tag">{{ c|loc:'name' }}</span> {% empty %}<span class="text-secondary">{% t "none" %}</span>{% endfor %}</div>
+          <div class="mb-3 small"><strong>{% t "Allergies" %}:</strong> {% for a in hp.allergies.all %}<span class="tag tag-warn">{{ a.name|t }}</span> {% empty %}<span class="text-secondary">{% t "none" %}</span>{% endfor %}</div>
+          <form method="post" action="{% url 'accounts:delete_health_data' %}" onsubmit="return confirm('{% t "Delete all your health information?" %}');">
+            {% csrf_token %}<button class="btn btn-sm btn-link text-danger p-0" type="submit">{% t "Delete my health data" %}</button>
+          </form>
+        {% else %}
+          <p class="small text-secondary mb-0">{% t "Not set up. Add allergies and long-term conditions so we can hide foods that are not right for you." %}</p>
+        {% endif %}
+      </div>
+      <div class="card-x pad">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h2 class="h5 mb-0">{% t "Recent orders" %}</h2>
+          <a class="small" href="{% url 'orders:list' %}">{% t "All orders" %}</a>
+        </div>
+        {% for o in recent_orders %}
+          <a href="{{ o.get_absolute_url }}" class="d-flex justify-content-between py-2 border-bottom text-reset">
+            <span><strong>{{ o.number }}</strong><br><span class="small text-secondary">{{ o.created_at|date:"d M Y" }}</span></span>
+            <span class="text-end">{{ o.total|taka }}<br><span class="status-badge status-{{ o.status }}">{{ o.get_status_display|t }}</span></span>
+          </a>
+        {% empty %}<p class="small text-secondary mb-0">{% t "No orders yet." %}</p>{% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% load static ui %}
+{% block title %}{% t "Health assistant" %}{% endblock %}
+{% block content %}
+<div class="container page-head">
+  <h1 class="mb-1">{% t "Health assistant" %}</h1>
+  <p class="text-secondary mb-0">{% t "Ask about food, which doctor to see, or hospitals. Write in English, Bangla or Banglish; it replies in the same language. It will not suggest medicine." %}</p>
+</div>
+<div class="container">
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <div class="card-x chat-shell">
+        <div class="chat-head">
+          <img class="avatar" src="{% static 'img/chatbot-avatar.png' %}" alt="" aria-hidden="true">
+          <div class="flex-grow-1">
+            <div class="fw-semibold">{% t "CarePath assistant" %}</div>
+            <div class="small text-secondary">{% if LLM_ENABLED %}<span class="status-dot"></span>{% t "AI online" %}{% else %}<span class="status-dot offline"></span>{% t "Offline mode: answers from portal articles" %}{% endif %}</div>
+          </div>
+          <form method="post" action="{% url 'chatbot:clear' %}">{% csrf_token %}<button class="btn btn-sm btn-outline-secondary">{% t "New chat" %}</button></form>
+        </div>
+        <div id="chat-log" class="chat-log" aria-live="polite">
+          <div class="bot-row">
+            <img class="avatar sm" src="{% static 'img/chatbot-avatar.png' %}" alt="" aria-hidden="true">
+            <div class="msg msg-bot">
+              <p><strong>{% t "Hello! I am the CarePath assistant." %}</strong></p>
+              <ul class="mb-1">
+                <li>{% t "Ask about healthy food, which doctor to see, nearby hospitals or your order." %}</li>
+                <li>{% t "I never suggest medicine. For danger signs I will tell you to call 999." %}</li>
+              </ul>
+            </div>
+          </div>
+          {% for m in history %}
+            {% if m.role == "user" %}<div class="msg msg-user">{{ m.content }}</div>
+            {% else %}{% include "chatbot/_bot_msg.html" with text=m.content kind=m.kind sources=m.sources %}{% endif %}
+          {% endfor %}
+        </div>
+        <form id="chat-form" class="chat-input" method="post" action="{% url 'chatbot:send' %}" hx-post="{% url 'chatbot:send' %}" hx-target="#chat-log" hx-swap="beforeend" hx-indicator="#typing">
+          {% csrf_token %}
+          <div class="d-flex gap-2">
+            <input id="chat-message" name="message" class="form-control" placeholder="{% t 'Type your question' %}" autocomplete="off" maxlength="1000" required aria-label="{% t 'Message' %}">
+            <button class="btn btn-brand px-4" type="submit">{% t "Send" %}</button>
+          </div>
+          <div id="typing" class="typing small text-secondary mt-2 align-items-center gap-2"><span class="spinner-border spinner-border-sm" aria-hidden="true"></span> {% t "Thinking…" %}</div>
+        </form>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="card-x mb-3 overflow-hidden">
+        <img class="media" src="{% static 'img/chatbot.jpg' %}" alt="{% t 'CarePath assistant' %}">
+        <div class="p-3">
+          <div class="fw-semibold">{% t "CarePath assistant" %}</div>
+          <div class="small text-secondary">{% t "Ask about healthy food, which doctor to see, nearby hospitals or your order." %}</div>
+        </div>
+      </div>
+      <div class="card-x pad mb-3">
+        <h2 class="h6">{% t "Try asking" %}</h2>
+        <div class="d-flex flex-column gap-2">
+          {% for s in suggestions %}<button type="button" class="btn btn-outline-brand btn-sm suggestion" onclick="askSuggestion(this.innerText)">{{ s }}</button>{% endfor %}
+        </div>
+      </div>
+      <div class="card-muted p-4 small">
+        <h2 class="h6">{% t "Built-in safety" %}</h2>
+        <ul class="mb-0 ps-3 text-secondary">
+          <li>{% t "Medicine and dose questions are refused before reaching the AI." %}</li>
+          <li>{% t "Every AI answer is checked; drug names or doses are blocked." %}</li>
+          <li>{% t "Emergency words show 999 straight away." %}</li>
+          <li>{% t "Your name and contact details are never sent." %}</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script>chatScroll();</script>{% endblock %}

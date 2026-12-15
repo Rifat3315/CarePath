@@ -1,0 +1,10 @@
+{% load static ui %}
+<div class="bot-row">
+  <img class="avatar sm" src="{% static 'img/chatbot-avatar.png' %}" alt="" aria-hidden="true">
+  <div class="msg msg-bot msg-{{ kind|default:'answer' }}">
+    {{ text|simple_md }}
+    {% if sources %}<div class="msg-meta">{% t "Sources" %}: {% for s in sources|slice:":3" %}<a href="{{ s.url }}">{{ s.title }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}</div>{% endif %}
+    {% if kind == "refusal" %}<div class="mt-2"><a class="btn btn-sm btn-brand" href="{% url 'health:checker' %}">{% t "Open the symptom checker" %}</a></div>{% endif %}
+    {% if kind == "emergency" or kind == "crisis" %}<div class="mt-2 d-flex flex-wrap gap-2"><a class="btn btn-sm btn-emergency" href="tel:999">{% t "Call 999" %}</a><a class="btn btn-sm btn-outline-dark" href="{% url 'hospitals:list' %}?emergency=1">{% t "Emergency hospitals" %}</a></div>{% endif %}
+  </div>
+</div>

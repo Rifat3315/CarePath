@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block title %}{% t "Order" %} {{ order.number }}{% endblock %}
+{% block content %}
+<div class="container page-head">
+  <a href="{% url 'orders:list' %}" class="small"><i class="bi bi-arrow-left" aria-hidden="true"></i> {% t "My orders" %}</a>
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-2">
+    <h1 class="mb-0">{% t "Order" %} {{ order.number }}</h1>
+    <span class="status-badge status-{{ order.status }} fs-6">{{ order.get_status_display|t }}</span>
+  </div>
+  <p class="text-secondary small mb-0">{% t "Placed" %} {{ order.created_at|date:"d M Y, h:i A" }}</p>
+</div>
+<div class="container">
+  {% if order.status != "cancelled" %}
+  <div class="card-x pad mb-4">
+    <div class="progress-steps">{% for key, label, done in steps %}<div class="step {% if done %}done{% endif %}"><div class="bar"></div>{{ label|t }}</div>{% endfor %}</div>
+  </div>
+  {% endif %}
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <div class="card-x">
+        <div class="table-responsive">
+          <table class="table mb-0 align-middle">
+            <thead><tr><th>{% t "Item" %}</th><th class="text-end">{% t "Price" %}</th><th class="text-end">{% t "Qty" %}</th><th class="text-end">{% t "Total" %}</th></tr></thead>
+            <tbody>
+              {% for i in order.items.all %}
+              <tr><td><a href="{{ i.product.get_absolute_url }}" class="text-reset">{{ i.product|loc:'name' }}</a></td><td class="text-end">{{ i.unit_price|taka }}</td><td class="text-end">{{ i.quantity|num }}</td><td class="text-end">{{ i.line_total|taka }}</td></tr>
+              {% endfor %}
+              <tr><td colspan="3" class="text-end">{% t "Subtotal" %}</td><td class="text-end">{{ order.subtotal|taka }}</td></tr>
+              <tr><td colspan="3" class="text-end">{% t "Delivery" %}</td><td class="text-end">{{ order.delivery_fee|taka }}</td></tr>
+              <tr class="fw-bold"><td colspan="3" class="text-end">{% t "Total" %}</td><td class="text-end">{{ order.total|taka }}</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="card-x pad mb-3">
+        <h2 class="h6">{% t "Delivery" %}</h2>
+        <p class="small mb-0">{{ order.full_name }}<br>{{ order.phone }}<br>{{ order.address|linebreaksbr }}</p>
+      </div>
+      <div class="card-x pad mb-3">
+        <h2 class="h6">{% t "Payment" %}</h2>
+        <p class="small mb-2">{{ order.get_payment_method_display|t }} · <strong>{{ order.get_payment_status_display|t }}</strong></p>
+        {% if can_pay %}<a href="{% url 'orders:pay' order.number %}" class="btn btn-brand btn-sm">{% t "Pay online (test mode)" %}</a>{% endif %}
+      </div>
+      <div class="d-flex flex-wrap gap-2">
+        <a href="{% url 'orders:invoice' order.number %}" class="btn btn-outline-brand btn-sm">{% t "Invoice" %}</a>
+        {% if order.status == "pending" %}
+        <form method="post" action="{% url 'orders:cancel' order.number %}" onsubmit="return confirm('{% t "Cancel this order?" %}');">{% csrf_token %}<button class="btn btn-outline-danger btn-sm" type="submit">{% t "Cancel order" %}</button></form>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

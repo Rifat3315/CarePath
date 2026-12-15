@@ -1,0 +1,18 @@
+{% load ui %}
+<p class="small text-secondary mb-3">{% t "{n} products" n=page.paginator.count %}</p>
+{% if page.object_list %}
+<div class="row g-3">
+  {% for p in page.object_list %}<div class="col-6 col-md-4">{% include "partials/_product_card.html" with p=p %}</div>{% endfor %}
+</div>
+{% if page.has_other_pages %}
+<nav class="mt-4" aria-label="{% t 'Pages' %}">
+  <ul class="pagination justify-content-center">
+    {% if page.has_previous %}<li class="page-item"><a class="page-link" href="?{{ querystring }}&page={{ page.previous_page_number }}">{% t "Previous" %}</a></li>{% endif %}
+    <li class="page-item disabled"><span class="page-link">{% t "Page {a} of {b}" a=page.number b=page.paginator.num_pages %}</span></li>
+    {% if page.has_next %}<li class="page-item"><a class="page-link" href="?{{ querystring }}&page={{ page.next_page_number }}">{% t "Next" %}</a></li>{% endif %}
+  </ul>
+</nav>
+{% endif %}
+{% else %}
+<div class="card-muted p-5 text-center text-secondary">{% t "No products match. Try another search." %}</div>
+{% endif %}

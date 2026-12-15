@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block title %}{% t "Find the right doctor in Dhaka" %}{% endblock %}
+{% block content %}
+<section class="hero" style="{% photo_bg 'hero' 1800 %}">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-7">
+        <h1 class="mb-3">{% t "Not sure which doctor to see? Start here." %}</h1>
+        <p class="lead mb-4">{% t "Tell us your symptoms. We show how urgent it may be, which specialist to see, the nearest hospitals in Dhaka, and foods that support recovery." %}</p>
+        <div class="d-flex flex-wrap gap-2">
+          <a href="{% url 'health:checker' %}" class="btn btn-brand btn-lg px-4">{% t "Check my symptoms" %}</a>
+          <a href="{% url 'hospitals:list' %}" class="btn btn-light btn-lg px-4">{% t "Find a hospital" %}</a>
+        </div>
+        <p class="small mt-3 mb-0" style="color:rgba(255,255,255,.8)">{% t "We never recommend medicine. In an emergency, call 999." %}</p>
+      </div>
+      <div class="col-lg-5">
+        <div class="card-x pad">
+          <h2 class="h5 mb-3">{% t "How it works" %}</h2>
+          <ol class="steps-list">
+            <li><strong>{% t "Choose your symptoms" %}</strong><div class="small text-secondary">{% t "Tick them from a list or type how you feel." %}</div></li>
+            <li><strong>{% t "See how urgent it is" %}</strong><div class="small text-secondary">{% t "Emergency, see a doctor soon, or mild." %}</div></li>
+            <li><strong>{% t "Get the nearest hospitals" %}</strong><div class="small text-secondary">{% t "With the right specialist and the distance in km." %}</div></li>
+            <li class="mb-0"><strong>{% t "Eat to support recovery" %}</strong><div class="small text-secondary">{% t "Foods that suit your condition and allergies." %}</div></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="row g-3 mb-4 text-center">
+      <div class="col-4 stat"><strong>{{ n_specialties|num }}</strong><span>{% t "specialist types" %}</span></div>
+      <div class="col-4 stat"><strong>{{ n_hospitals|num }}</strong><span>{% t "Dhaka hospitals" %}</span></div>
+      <div class="col-4 stat"><strong>{{ n_products|num }}</strong><span>{% t "healthy products" %}</span></div>
+    </div>
+    <div class="row g-4">
+      {% for key, url, title, text in services %}
+      <div class="col-sm-6 col-lg-3">
+        <a class="card-x stack card-link" href="{{ url }}">
+          <img class="media" src="{% photo key 600 450 %}" alt="" loading="lazy">
+          <div class="p-3 grow">
+            <h3 class="h6 mb-1">{{ title|t }}</h3>
+            <p class="small text-secondary mb-0">{{ text|t }}</p>
+          </div>
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section pt-0">
+  <div class="container">
+    <h2 class="section-title">{% t "Shop by category" %}</h2>
+    <p class="text-secondary">{% t "Fresh food and health essentials. No medicines are sold." %}</p>
+    <div class="row g-3">
+      {% for c in categories %}
+      <div class="col-6 col-md-3">
+        <a class="card-x stack card-link" href="{% url 'catalog:list' %}?category={{ c.slug }}">
+          <img class="media" src="{% photo c.slug|category_photo 500 375 %}" alt="" loading="lazy">
+          <div class="p-3 grow"><span class="fw-semibold">{{ c|loc:'name' }}</span></div>
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section pt-0">
+  <div class="container">
+    <div class="card-x overflow-hidden">
+      <div class="row g-0 align-items-stretch">
+        <div class="col-lg-5"><img class="media h-100" style="aspect-ratio:auto;min-height:280px" src="{% photo 'salad' 900 700 %}" alt="" loading="lazy"></div>
+        <div class="col-lg-7 p-4 p-lg-5">
+          <h2 class="section-title">{% t "Food that supports recovery" %}</h2>
+          <p class="text-secondary">{% t "Each condition has a list of helpful foods: fluids and vitamin C for dengue, high-fibre and low-sugar food for diabetes. Foods that clash with your allergies or conditions are hidden." %}</p>
+          <p class="text-secondary">{% t "Food supports treatment. It never replaces it." %}</p>
+          <a href="{% url 'recommender:for_you' %}" class="btn btn-outline-brand">{% t "See food for me" %}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% if for_you %}
+<section class="section pt-0">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-end mb-3">
+      <h2 class="section-title mb-0">{% if user.is_authenticated %}{% t "Suggested for you" %}{% else %}{% t "Popular items" %}{% endif %}</h2>
+      <a href="{% url 'recommender:for_you' %}">{% t "See all" %}</a>
+    </div>
+    <div class="row g-3">
+      {% for p in for_you %}<div class="col-6 col-lg-3">{% include "partials/_product_card.html" with p=p rec="for_you" %}</div>{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section pt-0">
+  <div class="container">
+    <div class="card-x pad">
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-5">
+          <h2 class="section-title">{% t "Safe by design" %}</h2>
+          <p class="text-secondary mb-0">{% t "Self-medication can hide a serious illness, so CarePath sends you to a doctor, never to a pharmacy." %}</p>
+        </div>
+        <div class="col-lg-7">
+          <div class="row g-3 small">
+            <div class="col-sm-6"><strong>{% t "No medicine" %}</strong><br><span class="text-secondary">{% t "Never suggested by the shop, the checker or the assistant." %}</span></div>
+            <div class="col-sm-6"><strong>{% t "Danger signs first" %}</strong><br><span class="text-secondary">{% t "Chest pain or stroke signs always show 999 and emergency hospitals." %}</span></div>
+            <div class="col-sm-6"><strong>{% t "Nearest first" %}</strong><br><span class="text-secondary">{% t "The 3 nearest Dhaka hospitals, with distance." %}</span></div>
+            <div class="col-sm-6"><strong>{% t "Private" %}</strong><br><span class="text-secondary">{% t "Your name and contact details are never sent to the AI." %}</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block title %}{% t "Safety" %}{% endblock %}
+{% block content %}
+<div class="page-banner" style="{% photo_bg 'coat' %}"><div class="container">
+  <h1>{% t "Refer, don't prescribe" %}</h1>
+  <p>{% t "Self-medication can delay the right diagnosis. CarePath is built so that no part of it can suggest a medicine." %}</p>
+</div></div>
+<div class="container">
+  <div class="card-x">
+    <div class="table-responsive">
+      <table class="table mb-0 align-middle">
+        <thead><tr><th style="width:34%">{% t "Risk" %}</th><th>{% t "What the system does" %}</th></tr></thead>
+        <tbody>
+          <tr><td>{% t "A medicine is suggested" %}</td><td>{% t "Medicine categories are hidden from the shop, and the food rules filter them out again." %}</td></tr>
+          <tr><td>{% t "You ask the assistant which drug to take" %}</td><td>{% t "The question is recognised (English, Banglish, Bangla) and answered with a referral. The AI is not called." %}</td></tr>
+          <tr><td>{% t "The AI mentions a drug anyway" %}</td><td>{% t "Every answer is checked for drug names and doses; if one is found, the answer is blocked." %}</td></tr>
+          <tr><td>{% t "A result is read as a diagnosis" %}</td><td>{% t "Results say “possible condition group”, show the match level and a clear note, and refer you to a doctor." %}</td></tr>
+          <tr><td>{% t "An emergency is missed" %}</td><td>{% t "Danger signs (chest pain, stroke signs, severe breathing trouble, fainting, bleeding) always show 999 and emergency hospitals." %}</td></tr>
+          <tr><td>{% t "A food is unsafe for you" %}</td><td>{% t "With your optional health profile, foods that clash with your allergies or conditions are hidden." %}</td></tr>
+          <tr><td>{% t "Privacy" %}</td><td>{% t "The health profile is optional and needs your consent. Only your question and portal text are sent to the AI, never your name, email, phone or address." %}</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <p class="disclaimer mt-4">{% t "CarePath is an academic project. It gives general information and does not replace medical advice, diagnosis or treatment." %}</p>
+</div>
+{% endblock %}
