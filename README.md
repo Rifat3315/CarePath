@@ -28,6 +28,7 @@ git clone https://github.com/Rifat3315/CarePath.git
 cd CarePath
 python -m venv .venv
 source .venv/Scripts/activate
+grep -viE "mysqlclient|gunicorn" requirements.txt > requirements-windows.txt
 pip install -r requirements-windows.txt pymysql
 cp .env.example .env
 
