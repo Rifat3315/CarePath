@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block title %}{% t "Photo credits" %}{% endblock %}
+{% block content %}
+<div class="container page-head">
+  <h1>{% t "Photo credits" %}</h1>
+  <p class="text-secondary">{% t "Page photos are from Unsplash (free to use). Product photos are from Wikimedia Commons; their authors and licences are listed below." %}</p>
+</div>
+<div class="container pb-5">
+  {% if credits %}
+  <div class="card-x table-responsive">
+    <table class="table mb-0 align-middle">
+      <thead><tr><th>{% t "Product" %}</th><th>{% t "Author" %}</th><th>{% t "Licence" %}</th></tr></thead>
+      <tbody>{% for c in credits %}<tr><td>{{ c.product }}</td><td><a href="{{ c.page }}" target="_blank" rel="noopener">{{ c.author }}</a></td><td>{{ c.licence }}</td></tr>{% endfor %}</tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="text-secondary">{% t "Product photos are not downloaded yet. Run: python manage.py download_photos" %}</p>
+  {% endif %}
+  <p class="small text-secondary mt-3"><a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash License</a></p>
+</div>
+{% endblock %}

@@ -16,6 +16,7 @@
       <div class="col-6"><strong>{% t "Bill to" %}</strong><br>{{ order.full_name }}<br>{{ order.phone }}<br>{{ order.address|linebreaksbr }}</div>
       <div class="col-6 text-end"><strong>{% t "Payment" %}</strong><br>{{ order.get_payment_method_display|t }}<br>{{ order.get_payment_status_display|t }}<br>{% t "Status" %}: {{ order.get_status_display|t }}</div>
     </div>
+    <div class="table-responsive">
     <table class="table">
       <thead><tr><th>{% t "Item" %}</th><th class="text-end">{% t "Unit price" %}</th><th class="text-end">{% t "Qty" %}</th><th class="text-end">{% t "Amount" %}</th></tr></thead>
       <tbody>{% for i in order.items.all %}<tr><td>{{ i.product|loc:'name' }}</td><td class="text-end">{{ i.unit_price|taka }}</td><td class="text-end">{{ i.quantity|num }}</td><td class="text-end">{{ i.line_total|taka }}</td></tr>{% endfor %}</tbody>
@@ -25,6 +26,7 @@
         <tr class="fw-bold"><td colspan="3" class="text-end">{% t "Total" %}</td><td class="text-end">{{ order.total|taka }}</td></tr>
       </tfoot>
     </table>
+    </div>
     <p class="small text-secondary mb-0">{% t "Thank you for shopping with CarePath. This invoice is from an academic demo project." %}</p>
   </div>
 </div>

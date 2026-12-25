@@ -2,22 +2,26 @@
 {% load ui %}
 {% block title %}{% t "Log in" %}{% endblock %}
 {% block content %}
-<div class="container py-5"><div class="row justify-content-center"><div class="col-lg-10 col-xl-9">
-  <div class="card-x overflow-hidden"><div class="row g-0">
-    <div class="col-md-6 d-none d-md-block"><div class="auth-photo h-100" style="{% photo_bg 'breakfast' 900 %}"></div></div>
-    <div class="col-md-6 p-4 p-md-5">
+<div class="container py-4 py-md-5"><div class="row justify-content-center"><div class="col-xl-10">
+  <div class="auth-card">
+    <aside class="auth-side" style="{% photo_bg 'breakfast' 900 %}">
+      <div class="auth-side-text">
+        <div class="brand mb-3"><span class="brand-mark" aria-hidden="true"></span>{{ SITE_NAME }}</div>
+        <h2>{% t "Welcome back" %}</h2>
+        <p class="mb-0">{% t "See your orders, food suggestions and past symptom checks." %}</p>
+      </div>
+    </aside>
+    <div class="auth-main">
       <h1 class="h3 mb-1">{% t "Log in" %}</h1>
       <p class="text-secondary mb-4">{% t "Welcome back. Log in with your email." %}</p>
       <form method="post" novalidate>
         {% csrf_token %}<input type="hidden" name="next" value="{{ next }}">
         {% include "partials/_form_fields.html" %}
-        <button class="btn btn-brand w-100 py-2" type="submit">{% t "Log in" %}</button>
+        <div class="text-end small mb-3"><a href="{% url 'accounts:password_reset' %}">{% t "Forgot password?" %}</a></div>
+        <button class="btn btn-brand btn-lg w-100" type="submit">{% t "Log in" %}</button>
       </form>
-      <div class="d-flex justify-content-between small mt-3">
-        <a href="{% url 'accounts:password_reset' %}">{% t "Forgot password?" %}</a>
-        <a href="{% url 'accounts:signup' %}">{% t "Create an account" %}</a>
-      </div>
+      <p class="small text-secondary mt-3 mb-0 text-center">{% t "New here?" %} <a href="{% url 'accounts:signup' %}">{% t "Create an account" %}</a></p>
     </div>
-  </div></div>
+  </div>
 </div></div></div>
 {% endblock %}

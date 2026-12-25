@@ -1,0 +1,6 @@
+{% load ui %}{% for r in rows %}
+<div class="hbar">
+  <div class="hbar-top"><span class="hbar-label">{{ r.label|t }}</span><span class="hbar-val">{% if r.money %}{{ r.value|taka }}{% else %}{{ r.value|num }}{% endif %}</span></div>
+  <div class="hbar-track"><div class="hbar-fill" style="width: {{ r.pct }}%"></div></div>
+</div>
+{% empty %}<p class="small text-secondary mb-0">{% t "No data yet." %}</p>{% endfor %}

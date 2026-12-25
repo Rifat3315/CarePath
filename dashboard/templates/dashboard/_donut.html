@@ -1,0 +1,4 @@
+{% load ui %}<div class="donut-wrap">
+  <div class="donut" style="background: {{ d.css }}"><div class="donut-hole"><strong>{{ d.total|num }}</strong><span>{% t "total" %}</span></div></div>
+  <ul class="donut-legend">{% for l in d.legend %}<li><i style="background: {{ l.colour }}"></i><span>{{ l.label }}</span><b>{{ l.value|num }}</b></li>{% endfor %}</ul>
+</div>

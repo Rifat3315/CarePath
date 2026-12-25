@@ -49,7 +49,7 @@ class LanguageTest(PortalTestCase):
         self.switch("bn")
         self.switch("en")
         page = self.client.get(reverse("hospitals:list"))
-        self.assertContains(page, "Find a hospital in Dhaka")
+        self.assertContains(page, "Find a hospital in Bangladesh")
 
 
 class AdminLoginPageTest(PortalTestCase):

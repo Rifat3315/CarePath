@@ -51,5 +51,21 @@
       </div>
     </div>
   </div>
+<script>
+  // Show / hide the password (same as the main site)
+  (function () {
+    var input = document.getElementById("id_password");
+    var wrap = document.createElement("div"); wrap.className = "pw-wrap";
+    input.parentNode.insertBefore(wrap, input); wrap.appendChild(input);
+    var btn = document.createElement("button"); btn.type = "button"; btn.className = "pw-toggle";
+    var show = "{% t 'Show' %}", hide = "{% t 'Hide' %}";
+    btn.textContent = show; btn.setAttribute("aria-label", "{% t 'Show password' %}"); btn.setAttribute("aria-pressed", "false");
+    btn.onclick = function () {
+      var on = input.type === "password"; input.type = on ? "text" : "password";
+      btn.textContent = on ? hide : show; btn.setAttribute("aria-pressed", String(on)); input.focus();
+    };
+    wrap.appendChild(btn);
+  })();
+</script>
 </body>
 </html>

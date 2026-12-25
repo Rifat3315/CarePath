@@ -1,11 +1,68 @@
 """
-Dhaka locations and distance.
+Bangladesh locations and distance.
 
-The portal covers hospitals in Dhaka city (and the nearby Savar, Keraniganj and Tongi areas).
-A user picks their area (e.g. Uttara, Mirpur) or shares GPS; distances are measured from there.
-Area points are APPROXIMATE centre points of each area.
+The portal covers hospitals in all 64 districts of Bangladesh.
+  * A user picks their district (grouped by division). Inside Dhaka they can also pick their area
+    (e.g. Uttara, Mirpur), or share GPS.
+  * Distances are measured from GPS if shared, else from the Dhaka area centre, else from the district town.
+District and area points are APPROXIMATE centre points.
 """
+import re
 from math import asin, cos, radians, sin, sqrt
+
+DIVISIONS = ["Barishal", "Chattogram", "Dhaka", "Khulna", "Mymensingh", "Rajshahi", "Rangpur", "Sylhet"]
+
+# district: (division, lat, lng)
+DISTRICTS = {
+    # Dhaka division
+    "Dhaka": ("Dhaka", 23.8103, 90.4125), "Faridpur": ("Dhaka", 23.6070, 89.8429), "Gazipur": ("Dhaka", 23.9999, 90.4203),
+    "Gopalganj": ("Dhaka", 23.0050, 89.8266), "Kishoreganj": ("Dhaka", 24.4449, 90.7766), "Madaripur": ("Dhaka", 23.1641, 90.1897),
+    "Manikganj": ("Dhaka", 23.8644, 90.0047), "Munshiganj": ("Dhaka", 23.5422, 90.5305), "Narayanganj": ("Dhaka", 23.6238, 90.5000),
+    "Narsingdi": ("Dhaka", 23.9322, 90.7154), "Rajbari": ("Dhaka", 23.7574, 89.6440), "Shariatpur": ("Dhaka", 23.2423, 90.4348),
+    "Tangail": ("Dhaka", 24.2513, 89.9167),
+    # Chattogram division
+    "Bandarban": ("Chattogram", 22.1953, 92.2184), "Brahmanbaria": ("Chattogram", 23.9571, 91.1119), "Chandpur": ("Chattogram", 23.2333, 90.6713),
+    "Chattogram": ("Chattogram", 22.3569, 91.7832), "Cox's Bazar": ("Chattogram", 21.4272, 92.0058), "Cumilla": ("Chattogram", 23.4607, 91.1809),
+    "Feni": ("Chattogram", 23.0159, 91.3976), "Khagrachhari": ("Chattogram", 23.1193, 91.9847), "Lakshmipur": ("Chattogram", 22.9447, 90.8282),
+    "Noakhali": ("Chattogram", 22.8696, 91.0995), "Rangamati": ("Chattogram", 22.6574, 92.1733),
+    # Rajshahi division
+    "Bogura": ("Rajshahi", 24.8465, 89.3773), "Chapainawabganj": ("Rajshahi", 24.5965, 88.2776), "Joypurhat": ("Rajshahi", 25.0968, 89.0227),
+    "Naogaon": ("Rajshahi", 24.7936, 88.9318), "Natore": ("Rajshahi", 24.4206, 89.0003), "Pabna": ("Rajshahi", 24.0064, 89.2372),
+    "Rajshahi": ("Rajshahi", 24.3745, 88.6042), "Sirajganj": ("Rajshahi", 24.4534, 89.7007),
+    # Khulna division
+    "Bagerhat": ("Khulna", 22.6516, 89.7859), "Chuadanga": ("Khulna", 23.6402, 88.8418), "Jashore": ("Khulna", 23.1664, 89.2081),
+    "Jhenaidah": ("Khulna", 23.5450, 89.1726), "Khulna": ("Khulna", 22.8456, 89.5403), "Kushtia": ("Khulna", 23.9013, 89.1204),
+    "Magura": ("Khulna", 23.4873, 89.4199), "Meherpur": ("Khulna", 23.7622, 88.6318), "Narail": ("Khulna", 23.1725, 89.5127),
+    "Satkhira": ("Khulna", 22.7185, 89.0705),
+    # Barishal division
+    "Barguna": ("Barishal", 22.1590, 90.1255), "Barishal": ("Barishal", 22.7010, 90.3535), "Bhola": ("Barishal", 22.6859, 90.6482),
+    "Jhalokathi": ("Barishal", 22.6406, 90.1987), "Patuakhali": ("Barishal", 22.3596, 90.3299), "Pirojpur": ("Barishal", 22.5841, 89.9720),
+    # Sylhet division
+    "Habiganj": ("Sylhet", 24.3749, 91.4155), "Moulvibazar": ("Sylhet", 24.4829, 91.7774), "Sunamganj": ("Sylhet", 25.0658, 91.3950),
+    "Sylhet": ("Sylhet", 24.8949, 91.8687),
+    # Rangpur division
+    "Dinajpur": ("Rangpur", 25.6217, 88.6354), "Gaibandha": ("Rangpur", 25.3288, 89.5280), "Kurigram": ("Rangpur", 25.8054, 89.6362),
+    "Lalmonirhat": ("Rangpur", 25.9923, 89.2847), "Nilphamari": ("Rangpur", 25.9310, 88.8560), "Panchagarh": ("Rangpur", 26.3411, 88.5542),
+    "Rangpur": ("Rangpur", 25.7439, 89.2752), "Thakurgaon": ("Rangpur", 26.0337, 88.4617),
+    # Mymensingh division
+    "Jamalpur": ("Mymensingh", 24.9375, 89.9378), "Mymensingh": ("Mymensingh", 24.7471, 90.4203), "Netrokona": ("Mymensingh", 24.8709, 90.7279),
+    "Sherpur": ("Mymensingh", 25.0205, 90.0153),
+}
+
+# Old / alternative spellings found in government and other datasets
+ALIASES = {
+    "chittagong": "Chattogram", "comilla": "Cumilla", "bogra": "Bogura", "jessore": "Jashore", "barisal": "Barishal",
+    "chapai nawabganj": "Chapainawabganj", "nawabganj": "Chapainawabganj", "chapai": "Chapainawabganj",
+    "jhalakati": "Jhalokathi", "jhalokati": "Jhalokathi", "maulvibazar": "Moulvibazar", "moulvi bazar": "Moulvibazar",
+    "coxs bazar": "Cox's Bazar", "cox's bazar": "Cox's Bazar", "coxsbazar": "Cox's Bazar", "khagrachari": "Khagrachhari",
+    "netrakona": "Netrokona", "brahmmanbaria": "Brahmanbaria", "laxmipur": "Lakshmipur", "lakshmipur": "Lakshmipur",
+    "panchagar": "Panchagarh", "kishorganj": "Kishoreganj", "narshingdi": "Narsingdi", "joypurhat": "Joypurhat", "jaipurhat": "Joypurhat",
+    "nowgaon": "Naogaon", "naogaon": "Naogaon",
+}
+
+DISTRICT_CHOICES = [(d, d) for d in sorted(DISTRICTS)]
+DIVISION_CHOICES = [(d, d) for d in DIVISIONS]
+
 
 # Area / thana: (latitude, longitude) of its approximate centre
 DHAKA_AREAS = {
@@ -29,6 +86,34 @@ DHAKA_AREAS = {
 AREA_CHOICES = [(a, a) for a in sorted(DHAKA_AREAS)]
 
 
+def normalise_district(name):
+    """'Chittagong' / 'Comilla District' -> 'Chattogram' / 'Cumilla'. None if not a district."""
+    if not name:
+        return None
+    key = re.sub(r"\s+", " ", str(name).replace("\u2019", "'").strip().lower())
+    key = re.sub(r"\b(district|zila|zilla)\b", "", key).strip()
+    if key in ALIASES:
+        return ALIASES[key]
+    for d in DISTRICTS:
+        if d.lower() == key or d.lower().replace("'", "") == key.replace("'", ""):
+            return d
+    return None
+
+
+def division_of(district):
+    d = normalise_district(district)
+    return DISTRICTS[d][0] if d else None
+
+
+def district_point(district):
+    d = normalise_district(district)
+    return (DISTRICTS[d][1], DISTRICTS[d][2]) if d else None
+
+
+def districts_by_division():
+    return {div: sorted(d for d, v in DISTRICTS.items() if v[0] == div) for div in DIVISIONS}
+
+
 def haversine_km(lat1, lng1, lat2, lng2):
     """Straight-line (great-circle) distance between two points on Earth, in km."""
     lat1, lng1, lat2, lng2 = map(radians, (lat1, lng1, lat2, lng2))
@@ -50,3 +135,8 @@ def match_dhaka_area(text):
 def nearest_dhaka_area(lat, lng):
     """The area whose centre is closest to a GPS point."""
     return min(DHAKA_AREAS, key=lambda a: haversine_km(lat, lng, *DHAKA_AREAS[a]))
+
+
+def nearest_district(lat, lng):
+    """The district whose town is closest to a GPS point."""
+    return min(DISTRICTS, key=lambda d: haversine_km(lat, lng, DISTRICTS[d][1], DISTRICTS[d][2]))

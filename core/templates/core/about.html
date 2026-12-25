@@ -9,8 +9,8 @@
 <div class="container">
   <div class="row g-3 mb-4">
     <div class="col-md-6 col-lg-3"><div class="card-x pad h-100"><h2 class="h6">{% t "1. Symptom check (machine learning)" %}</h2><p class="small text-secondary mb-0">{% t "A Naive Bayes model ranks likely condition groups from your symptoms. A rule overrides it: any danger sign means Emergency." %}</p></div></div>
-    <div class="col-md-6 col-lg-3"><div class="card-x pad h-100"><h2 class="h6">{% t "2. Food suggestions (rules)" %}</h2><p class="small text-secondary mb-0">{% t "Each condition lists helpful and avoid food tags. Foods are ranked by helpful tags, then medicine, allergens and avoid-foods are removed." %}</p></div></div>
-    <div class="col-md-6 col-lg-3"><div class="card-x pad h-100"><h2 class="h6">{% t "3. Nearest hospitals (distance)" %}</h2><p class="small text-secondary mb-0">{% t "From your Dhaka area or GPS, the straight-line distance (haversine formula) to each suitable hospital; the nearest 3 are shown." %}</p></div></div>
+    <div class="col-md-6 col-lg-3"><div class="card-x pad h-100"><h2 class="h6">{% t "2. Food suggestions (machine learning)" %}</h2><p class="small text-secondary mb-0">{% t "A hybrid recommender: TF-IDF content similarity (50%), what similar customers bought (30%) and foods that suit your conditions (20%). A safety filter then removes medicine, allergens and foods to avoid." %}</p></div></div>
+    <div class="col-md-6 col-lg-3"><div class="card-x pad h-100"><h2 class="h6">{% t "3. Nearest hospitals (distance)" %}</h2><p class="small text-secondary mb-0">{% t "From your district, Dhaka area or GPS, the straight-line distance (haversine formula) to each suitable hospital. Specialists follow the referral pyramid: own district, then division, then the country." %}</p></div></div>
     <div class="col-md-6 col-lg-3"><div class="card-x pad h-100"><h2 class="h6">{% t "4. Assistant (search + AI)" %}</h2><p class="small text-secondary mb-0">{% t "Finds matching portal articles and asks a free AI (Gemini or Groq) to answer only from them. Medicine questions are refused." %}</p></div></div>
   </div>
 

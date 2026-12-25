@@ -4,10 +4,10 @@
     {% if p.image %}<img class="media" src="{{ p.image.url }}" alt="{{ p|loc:'name' }}" loading="lazy">{% else %}<img class="media" src="{% photo p|product_photo 600 450 %}" alt="{{ p|loc:'name' }}" loading="lazy">{% endif %}
   </a>
   <div class="body">
+    <div class="cat">{{ p.category|loc:'name' }}</div>
     <a class="name" href="{{ p.get_absolute_url }}{% if rec %}?rec={{ rec }}{% endif %}">{{ p|loc:'name' }}</a>
-    <div class="small text-secondary">{{ p.category|loc:'name' }}</div>
     <div class="mt-auto pt-2 d-flex align-items-center justify-content-between gap-2">
-      <div><span class="price">{{ p.price|taka }}</span> <span class="unit">{{ p.get_unit_display|t }}</span></div>
+      <div class="price-box"><span class="price">{{ p.price|taka }}</span> <span class="unit">{{ p.get_unit_display|t }}</span></div>
       {% if p.in_stock %}
       <form method="post" action="{% url 'orders:cart_add' p.pk %}" hx-post="{% url 'orders:cart_add' p.pk %}" hx-target="#cart-badge" hx-swap="innerHTML">
         {% csrf_token %}<input type="hidden" name="quantity" value="1"><input type="hidden" name="next" value="{{ request.get_full_path }}">

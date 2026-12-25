@@ -1,0 +1,49 @@
+{% extends "admin/index.html" %}
+{% load dash ui log %}
+{# Admin home: quick numbers + every section as a card #}
+{% block content_title %}{% endblock %}
+{% block content %}
+{% admin_stats as st %}
+<div class="cp-home">
+  <div class="cp-hello">
+    <div>
+      <h1>Manage CarePath</h1>
+      <p>Products, orders, hospitals and the symptom checker data.</p>
+    </div>
+    <a class="cp-btn" href="{% url 'dashboard:index' %}">Open the dashboard</a>
+  </div>
+  <div class="cp-stats">
+    <a href="{% url 'dashboard:index' %}" class="cp-stat cp-stat-main"><span>Revenue</span><strong>{{ st.revenue|taka }}</strong></a>
+    <a href="{% url 'admin:orders_order_changelist' %}?status__exact=pending" class="cp-stat {% if st.pending %}cp-stat-alert{% endif %}"><span>Pending orders</span><strong>{{ st.pending }}</strong></a>
+    <a href="{% url 'dashboard:index' %}" class="cp-stat"><span>Low-stock products</span><strong>{{ st.low_stock }}</strong></a>
+    <a href="{% url 'admin:hospitals_hospital_changelist' %}" class="cp-stat"><span>Hospitals</span><strong>{{ st.hospitals }}</strong></a>
+  </div>
+  <div class="cp-apps">
+    {% for app in app_list %}
+    <section class="cp-app">
+      <h2><a href="{{ app.app_url }}">{{ app.name }}</a></h2>
+      <ul>
+        {% for model in app.models %}
+        <li>
+          {% if model.admin_url %}<a href="{{ model.admin_url }}" class="cp-model">{{ model.name }}</a>{% else %}<span class="cp-model">{{ model.name }}</span>{% endif %}
+          {% if model.add_url %}<a href="{{ model.add_url }}" class="cp-add">+ Add</a>{% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endfor %}
+    <section class="cp-app">
+      <h2>Recent actions</h2>
+      {% get_admin_log 8 as admin_log for_user user %}
+      <ul>
+        {% for entry in admin_log %}
+        <li><span>{% if entry.is_deletion or not entry.get_admin_url %}{{ entry.object_repr }}{% else %}<a href="{{ entry.get_admin_url }}" class="cp-model">{{ entry.object_repr }}</a>{% endif %}
+          <small class="cp-quiet">{% if entry.content_type %}{{ entry.content_type.name|capfirst }}{% endif %}</small></span>
+          <small class="cp-quiet">{% if entry.is_addition %}added{% elif entry.is_change %}changed{% else %}deleted{% endif %}</small></li>
+        {% empty %}<li><span class="cp-quiet">No changes yet.</span></li>{% endfor %}
+      </ul>
+    </section>
+  </div>
+</div>
+{% endblock %}
+{% block sidebar %}{% endblock %}

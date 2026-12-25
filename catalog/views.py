@@ -41,7 +41,7 @@ def product_list(request):
     if request.GET.get("in_stock"):
         qs = qs.filter(stock__gt=0)
     qs = qs.order_by(SORTS.get(sort, "name"), "name")
-    page = Paginator(qs, 12).get_page(request.GET.get("page"))
+    page = Paginator(qs, 16).get_page(request.GET.get("page"))
     ctx = {
         "page": page, "q": q, "category": category, "tag": tag, "sort": sort,
         "categories": Category.objects.filter(is_medicine=False),

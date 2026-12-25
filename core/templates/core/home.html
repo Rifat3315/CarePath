@@ -1,28 +1,39 @@
 {% extends "base.html" %}
 {% load ui %}
-{% block title %}{% t "Find the right doctor in Dhaka" %}{% endblock %}
+{% block title %}{% t "Find the right doctor in Bangladesh" %}{% endblock %}
 {% block content %}
-<section class="hero" style="{% photo_bg 'hero' 1800 %}">
+<section class="start">
   <div class="container">
-    <div class="row align-items-center g-5">
-      <div class="col-lg-7">
-        <h1 class="mb-3">{% t "Not sure which doctor to see? Start here." %}</h1>
-        <p class="lead mb-4">{% t "Tell us your symptoms. We show how urgent it may be, which specialist to see, the nearest hospitals in Dhaka, and foods that support recovery." %}</p>
-        <div class="d-flex flex-wrap gap-2">
-          <a href="{% url 'health:checker' %}" class="btn btn-brand btn-lg px-4">{% t "Check my symptoms" %}</a>
-          <a href="{% url 'hospitals:list' %}" class="btn btn-light btn-lg px-4">{% t "Find a hospital" %}</a>
-        </div>
-        <p class="small mt-3 mb-0" style="color:rgba(255,255,255,.8)">{% t "We never recommend medicine. In an emergency, call 999." %}</p>
+    <div class="row g-4 g-lg-5 align-items-center">
+      <div class="col-lg-6">
+        <h1 class="start-title">{% t "Not sure which doctor to see? Start here." %}</h1>
+        <p class="start-lead">{% t "Tell us your symptoms. We show how urgent it may be, which specialist to see, the nearest hospitals in your district, and foods that support recovery." %}</p>
+        <form action="{% url 'health:checker' %}" method="get" class="start-pick">
+          <div class="fw-semibold mb-2">{% t "What are you feeling?" %}</div>
+          <div class="symptom-grid mb-3">
+            {% for s in hero_symptoms %}
+            <label class="symptom-toggle {% if s.is_red_flag %}red-flag{% endif %}"><input type="checkbox" name="s" value="{{ s.slug }}"><span>{% if s.is_red_flag %}<i class="danger-dot" aria-hidden="true"></i>{% endif %}{{ s|loc:'name' }}</span></label>
+            {% endfor %}
+          </div>
+          <div class="d-flex flex-wrap gap-2 align-items-center">
+            <button type="submit" class="btn btn-brand btn-lg px-4">{% t "Check my symptoms" %}</button>
+            <a href="{% url 'hospitals:list' %}" class="btn btn-outline-brand btn-lg px-4">{% t "Find a hospital" %}</a>
+          </div>
+        </form>
+        <p class="small text-secondary mt-3 mb-0">{% t "We never recommend medicine. In an emergency, call 999." %}</p>
       </div>
-      <div class="col-lg-5">
-        <div class="card-x pad">
-          <h2 class="h5 mb-3">{% t "How it works" %}</h2>
-          <ol class="steps-list">
-            <li><strong>{% t "Choose your symptoms" %}</strong><div class="small text-secondary">{% t "Tick them from a list or type how you feel." %}</div></li>
-            <li><strong>{% t "See how urgent it is" %}</strong><div class="small text-secondary">{% t "Emergency, see a doctor soon, or mild." %}</div></li>
-            <li><strong>{% t "Get the nearest hospitals" %}</strong><div class="small text-secondary">{% t "With the right specialist and the distance in km." %}</div></li>
-            <li class="mb-0"><strong>{% t "Eat to support recovery" %}</strong><div class="small text-secondary">{% t "Foods that suit your condition and allergies." %}</div></li>
-          </ol>
+      <div class="col-lg-6">
+        <div class="start-visual" style="{% photo_bg 'consult' 1200 %}">
+          <figure class="example-result" aria-label="{% t 'Example result' %}">
+            <figcaption>{% t "Example result" %}</figcaption>
+            <div class="ex-symptoms">{% for s in example_symptoms %}<span class="tag">{{ s|loc:'name' }}</span>{% endfor %}</div>
+            <div class="ex-urgency">{% t "See a doctor soon" %}</div>
+            <dl class="ex-rows">
+              <div><dt>{% t "Recommended specialist" %}</dt><dd>{{ example_specialty|loc:'name' }}</dd></div>
+              <div><dt>{% t "Nearest hospital" %}</dt><dd>{% if example_hospital %}{{ example_hospital.name }}{% endif %}</dd></div>
+              <div><dt>{% t "Foods that may help" %}</dt><dd>{% t "Guava, green coconut, lentils" %}</dd></div>
+            </dl>
+          </figure>
         </div>
       </div>
     </div>
@@ -31,21 +42,26 @@
 
 <section class="section">
   <div class="container">
-    <div class="row g-3 mb-4 text-center">
-      <div class="col-4 stat"><strong>{{ n_specialties|num }}</strong><span>{% t "specialist types" %}</span></div>
-      <div class="col-4 stat"><strong>{{ n_hospitals|num }}</strong><span>{% t "Dhaka hospitals" %}</span></div>
-      <div class="col-4 stat"><strong>{{ n_products|num }}</strong><span>{% t "healthy products" %}</span></div>
+    <h2 class="section-title mb-4">{% t "Why people use CarePath" %}</h2>
+    <div class="why-strip mb-5">
+      <div><strong>{% t "{n} hospitals in all 64 districts" n=n_hospitals %}</strong><p>{% t "Nearest first, from your district or your GPS location." %}</p></div>
+      <div><strong>{% t "Danger signs go to 999" %}</strong><p>{% t "Chest pain or stroke signs always show 999 and emergency hospitals." %}</p></div>
+      <div><strong>{% t "No medicine, ever" %}</strong><p>{% t "The checker, the shop and the assistant send you to a doctor, not a pharmacy." %}</p></div>
+      <div><strong>{% t "English or বাংলা" %}</strong><p>{% t "Switch the whole site, or type your symptoms in Banglish." %}</p></div>
     </div>
+    <h2 class="section-title mb-1">{% t "What you can do here" %}</h2>
+    <p class="text-secondary mb-4">{% t "Four tools that work together: check symptoms, find a hospital, eat well, and ask questions." %}</p>
     <div class="row g-4">
-      {% for key, url, title, text in services %}
+      {% for key, url, title, action, points in services %}
       <div class="col-sm-6 col-lg-3">
-        <a class="card-x stack card-link" href="{{ url }}">
-          <img class="media" src="{% photo key 600 450 %}" alt="" loading="lazy">
-          <div class="p-3 grow">
-            <h3 class="h6 mb-1">{{ title|t }}</h3>
-            <p class="small text-secondary mb-0">{{ text|t }}</p>
+        <div class="card-x stack service-card">
+          <img class="media" src="{% photo key 600 400 %}" alt="" loading="lazy">
+          <div class="p-3 grow d-flex flex-column">
+            <h3 class="h5 mb-2">{{ title|t }}</h3>
+            <ul class="service-points">{% for pt in points %}<li>{{ pt|t }}</li>{% endfor %}</ul>
+            <a href="{{ url }}" class="btn btn-outline-brand btn-sm mt-auto align-self-start">{{ action|t }}</a>
           </div>
-        </a>
+        </div>
       </div>
       {% endfor %}
     </div>
@@ -99,24 +115,4 @@
 </section>
 {% endif %}
 
-<section class="section pt-0">
-  <div class="container">
-    <div class="card-x pad">
-      <div class="row g-4 align-items-center">
-        <div class="col-lg-5">
-          <h2 class="section-title">{% t "Safe by design" %}</h2>
-          <p class="text-secondary mb-0">{% t "Self-medication can hide a serious illness, so CarePath sends you to a doctor, never to a pharmacy." %}</p>
-        </div>
-        <div class="col-lg-7">
-          <div class="row g-3 small">
-            <div class="col-sm-6"><strong>{% t "No medicine" %}</strong><br><span class="text-secondary">{% t "Never suggested by the shop, the checker or the assistant." %}</span></div>
-            <div class="col-sm-6"><strong>{% t "Danger signs first" %}</strong><br><span class="text-secondary">{% t "Chest pain or stroke signs always show 999 and emergency hospitals." %}</span></div>
-            <div class="col-sm-6"><strong>{% t "Nearest first" %}</strong><br><span class="text-secondary">{% t "The 3 nearest Dhaka hospitals, with distance." %}</span></div>
-            <div class="col-sm-6"><strong>{% t "Private" %}</strong><br><span class="text-secondary">{% t "Your name and contact details are never sent to the AI." %}</span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
 {% endblock %}

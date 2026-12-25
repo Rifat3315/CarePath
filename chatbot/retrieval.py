@@ -59,7 +59,8 @@ def collect_documents() -> list[Doc]:
                         s.name_bn, s.name_bn))
     for h in Hospital.objects.filter(is_active=True).prefetch_related("specialties"):
         specs = ", ".join(sp.name for sp in h.specialties.all())
-        text = (f"{h.name} is a {h.get_facility_type_display()} in {h.area or 'Dhaka'}, Dhaka. "
+        text = (f"{h.name} is a {h.get_facility_type_display()} in {', '.join(h.place()) or 'Bangladesh'}"
+                f"{f', {h.division} division' if h.division else ''}. "
                 f"Address: {h.address}. Phone: {h.phone or 'not listed'}. "
                 f"Emergency department: {'yes' if h.has_emergency else 'no'}. Specialties: {specs}.")
         docs.append(Doc(h.name, text, h.get_absolute_url(), "hospital"))

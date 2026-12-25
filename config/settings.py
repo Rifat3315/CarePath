@@ -198,11 +198,35 @@ else:
 DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", "AI Health Portal <no-reply@healthportal.local>")
 
 # ---------------------------------------------------------------------------
-# Payment: SSLCommerz sandbox (free test store). Leave blank to hide the option.
+# Payment: aamarPay sandbox. The public test store works out of the box (no account needed).
+# Set AAMARPAY_ENABLED=False to use the built-in demo payment instead (works without internet).
+# ---------------------------------------------------------------------------
+AAMARPAY = {
+    "ENABLED": env_bool("AAMARPAY_ENABLED", False),  # optional second gateway; SSLCommerz is the main one
+    "STORE_ID": env("AAMARPAY_STORE_ID", "aamarpaytest"),
+    "SIGNATURE_KEY": env("AAMARPAY_SIGNATURE_KEY", "dbb74894e82415a2f7ff0ec3a97e4183"),
+    "SANDBOX": env_bool("AAMARPAY_SANDBOX", True),
+}
+
+# ---------------------------------------------------------------------------
+# Payment: bKash Tokenized Checkout sandbox (optional). The option appears when all four keys are set.
+# ---------------------------------------------------------------------------
+BKASH = {
+    "APP_KEY": env("BKASH_APP_KEY", ""),
+    "APP_SECRET": env("BKASH_APP_SECRET", ""),
+    "USERNAME": env("BKASH_USERNAME", ""),
+    "PASSWORD": env("BKASH_PASSWORD", ""),
+    "SANDBOX": env_bool("BKASH_SANDBOX", True),
+}
+
+# ---------------------------------------------------------------------------
+# Payment: SSLCommerz sandbox (optional) (free test store). Leave blank to hide the option.
 # ---------------------------------------------------------------------------
 SSLCOMMERZ = {
-    "STORE_ID": env("SSLCOMMERZ_STORE_ID", ""),
-    "STORE_PASSWORD": env("SSLCOMMERZ_STORE_PASSWORD", ""),
+    "ENABLED": env_bool("SSLCOMMERZ_ENABLED", True),
+    # SSLCommerz's public sandbox store; put your own sandbox store id/password in .env to use that instead
+    "STORE_ID": env("SSLCOMMERZ_STORE_ID", "") or "testbox",
+    "STORE_PASSWORD": env("SSLCOMMERZ_STORE_PASSWORD", "") or "qwerty",
     "SANDBOX": env_bool("SSLCOMMERZ_SANDBOX", True),
 }
 

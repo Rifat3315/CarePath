@@ -4,7 +4,7 @@ from django.contrib.auth.forms import UserCreationForm
 
 from core.i18n import area, loc, tr
 from health.models import Allergen, Condition
-from hospitals.locations import AREA_CHOICES
+from hospitals.locations import AREA_CHOICES, districts_by_division
 
 from .models import HealthProfile, User
 
@@ -14,22 +14,42 @@ def area_choices(first):
     return [("", tr(first))] + [(a, area(a)) for a, _ in AREA_CHOICES]
 
 
+def district_choices(first):
+    """Districts grouped by division, in the site's language."""
+    return [("", tr(first))] + [(area(div), [(d, area(d)) for d in names]) for div, names in districts_by_division().items()]
+
+
+class LocationFieldsMixin:
+    """District (all of Bangladesh) + optional Dhaka area."""
+
+    def setup_location(self, district_label):
+        self.fields["district"] = forms.ChoiceField(label=tr("District"), required=False, choices=district_choices(district_label),
+                                                    help_text=tr("Used to suggest the nearest hospitals."),
+                                                    widget=forms.Select(attrs={"class": "form-select"}))
+        self.fields["area"] = forms.ChoiceField(label=tr("Area in Dhaka"), required=False,
+                                                choices=area_choices("Only if you live in Dhaka"),
+                                                widget=forms.Select(attrs={"class": "form-select", "data-dhaka-only": "1"}))
+
+    def clean(self):
+        cleaned = super().clean()
+        if cleaned.get("district") != "Dhaka":
+            cleaned["area"] = ""
+        return cleaned
+
+
 def localise_choices(field):
     field.choices = [(value, tr(label)) for value, label in field.choices]
 
 
-class SignUpForm(UserCreationForm):
-    area = forms.ChoiceField(choices=[("", "Choose your area in Dhaka (optional)")] + AREA_CHOICES, required=False,
-                             help_text="So we can suggest the nearest hospitals.")
-
+class SignUpForm(LocationFieldsMixin, UserCreationForm):
     class Meta:
         model = User
-        fields = ["full_name", "email", "phone", "area"]
+        fields = ["full_name", "email", "phone", "district", "area"]
         widgets = {"phone": forms.TextInput(attrs={"placeholder": "01XXXXXXXXX"})}
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.fields["area"].choices = area_choices("Choose your area in Dhaka (optional)")
+        self.setup_location("Choose your district (optional)")
 
     def clean_email(self):
         email = self.cleaned_data["email"].lower().strip()
@@ -59,18 +79,15 @@ class EmailLoginForm(forms.Form):
         return cleaned
 
 
-class AccountForm(forms.ModelForm):
-    area = forms.ChoiceField(choices=[("", "Choose your area in Dhaka")] + AREA_CHOICES, required=False,
-                             help_text="Used to suggest the nearest hospitals.")
-
+class AccountForm(LocationFieldsMixin, forms.ModelForm):
     class Meta:
         model = User
-        fields = ["full_name", "phone", "address", "area"]
+        fields = ["full_name", "phone", "address", "district", "area"]
         widgets = {"address": forms.Textarea(attrs={"rows": 3})}
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.fields["area"].choices = area_choices("Choose your area in Dhaka")
+        self.setup_location("Choose your district")
 
 
 class LocalisedChoiceField(forms.ModelMultipleChoiceField):

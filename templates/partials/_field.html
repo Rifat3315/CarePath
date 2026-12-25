@@ -1,0 +1,7 @@
+{% load ui %}{# one form field: label, input, help text, errors. Use: {% include "partials/_field.html" with f=form.email %} #}
+<div class="mb-3">
+  <label class="form-label fw-semibold" for="{{ f.id_for_label }}">{{ f.label|t }}</label>
+  {{ f }}
+  {% if f.help_text and not hide_help %}<div class="form-text">{{ f.help_text|t }}</div>{% endif %}
+  {% for e in f.errors %}<div class="text-danger small mt-1">{{ e|t }}</div>{% endfor %}
+</div>

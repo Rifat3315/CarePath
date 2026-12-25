@@ -1,30 +1,42 @@
 {% load ui %}
-{# The nearest suitable hospitals. Needs: referral (or None) + dhaka_areas #}
+{# The nearest suitable hospitals. Needs: referral (or None) + districts_by_division + dhaka_areas #}
 {% if referral %}
   <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
-    <span class="small text-secondary"><i class="bi bi-geo-alt" aria-hidden="true"></i> {% t "Near" %} <strong>{% if referral.location.exact %}{% t "your location" %}{% else %}{{ referral.location.area|area }}{% endif %}</strong></span>
+    <span class="small text-secondary"><i class="bi bi-geo-alt" aria-hidden="true"></i> {% t "Near" %} <strong>{{ referral.location.label }}</strong></span>
     <button class="btn btn-link btn-sm p-0" type="button" data-bs-toggle="collapse" data-bs-target="#change-location">{% t "Change location" %}</button>
   </div>
   <div class="collapse mb-3" id="change-location"><div class="card-muted p-3">{% include "hospitals/_location_form.html" with loc=referral.location %}</div></div>
-  <p class="mb-2">{{ referral|loc:'message' }}</p>
+  <p class="mb-2">{{ referral.message }}</p>
   {% for o in referral.options %}
   <div class="hospital-row">
     <div>
       <a href="{{ o.hospital.get_absolute_url }}" class="fw-semibold text-reset">{{ o.hospital.name }}</a>
       {% if o.note %}<span class="tag tag-brand ms-1">{{ o.note|t }}</span>{% endif %}
       {% if o.hospital.has_emergency %}<span class="badge-er ms-1">{% t "Emergency" %}</span>{% endif %}
-      <div class="small text-secondary">{{ o.hospital.get_facility_type_display|t }} · {{ o.hospital.area|area }}</div>
+      <div class="small text-secondary">{{ o.hospital.get_facility_type_display|t }} · {{ o.hospital|place }}</div>
     </div>
     <div class="text-end small">
-      {% if o.km is not None %}<div class="km">{% if not referral.location.exact %}~{% endif %}{{ o.km|floatformat:1|num }} {% t "km" %}</div>{% endif %}
+      {% if o.show_km %}<div class="km">{% if o.approximate %}~{% endif %}{{ o.km|floatformat:1|num }} {% t "km" %}</div>{% elif o.km is not None %}<div class="km">{% t "In your district" %}</div>{% endif %}
       {% if o.hospital.phone %}<a href="tel:{{ o.hospital.phone }}">{% t "Call" %}</a>{% endif %}
     </div>
   </div>
   {% empty %}
   <p class="small text-secondary">{% t "No matching hospital found. Call 999 in an emergency." %}</p>
   {% endfor %}
-  <p class="small text-secondary mt-2 mb-0">{% t "Straight-line distance." %}{% if not referral.location.exact %} {% t "Measured from the centre of your area. Use your current location for exact distances." %}{% endif %}</p>
+  {% if referral.first_step %}{% with o=referral.first_step %}
+  <div class="first-step mt-3">
+    <div class="small fw-semibold mb-1">{% t "First step near you" %}</div>
+    <p class="small text-secondary mb-2">{% t "A doctor at your local hospital can examine you and refer you if needed." %}</p>
+    <div class="hospital-row">
+      <div><a href="{{ o.hospital.get_absolute_url }}" class="fw-semibold text-reset">{{ o.hospital.name }}</a>
+        <div class="small text-secondary">{{ o.hospital.get_facility_type_display|t }} · {{ o.hospital|place }}</div></div>
+      <div class="text-end small">{% if o.show_km %}<div class="km">{% if o.approximate %}~{% endif %}{{ o.km|floatformat:1|num }} {% t "km" %}</div>{% elif o.km is not None %}<div class="km">{% t "In your district" %}</div>{% endif %}
+        {% if o.hospital.phone %}<a href="tel:{{ o.hospital.phone }}">{% t "Call" %}</a>{% endif %}</div>
+    </div>
+  </div>
+  {% endwith %}{% endif %}
+  <p class="small text-secondary mt-2 mb-0">{% t "Straight-line distance." %}{% if not referral.location.exact %} {% t "Measured from the centre of your district or area. Use your current location for exact distances." %}{% endif %}</p>
 {% else %}
-  <p class="small text-secondary">{% t "Choose your area in Dhaka so we can show the nearest hospitals." %}</p>
+  <p class="small text-secondary">{% t "Choose your district so we can show the nearest hospitals." %}</p>
   {% include "hospitals/_location_form.html" %}
 {% endif %}

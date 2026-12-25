@@ -1,0 +1,82 @@
+name,facility_type,division,district,upazila,address,phone,latitude,longitude,emergency,specialties,dghs_code,is_demo
+Dhaka Medical College Hospital,Medical College Hospital,Dhaka,Dhaka,,Dhaka city,,,,yes,*,,yes
+Chattogram Medical College Hospital,Medical College Hospital,Chattogram,Chattogram,,Chattogram city,,,,yes,*,,yes
+Rajshahi Medical College Hospital,Medical College Hospital,Rajshahi,Rajshahi,,Rajshahi city,,,,yes,*,,yes
+Mymensingh Medical College Hospital,Medical College Hospital,Mymensingh,Mymensingh,,Mymensingh city,,,,yes,*,,yes
+Sher-e-Bangla Medical College Hospital,Medical College Hospital,Barishal,Barishal,,Barishal city,,,,yes,*,,yes
+Sylhet MAG Osmani Medical College Hospital,Medical College Hospital,Sylhet,Sylhet,,Sylhet city,,,,yes,*,,yes
+Rangpur Medical College Hospital,Medical College Hospital,Rangpur,Rangpur,,Rangpur city,,,,yes,*,,yes
+Khulna Medical College Hospital,Medical College Hospital,Khulna,Khulna,,Khulna city,,,,yes,*,,yes
+Bagerhat District Hospital,District Hospital,Khulna,Bagerhat,Bagerhat Sadar,Bagerhat town,,,,yes,,,yes
+Bandarban District Hospital,District Hospital,Chattogram,Bandarban,Bandarban Sadar,Bandarban town,,,,yes,,,yes
+Barguna District Hospital,District Hospital,Barishal,Barguna,Barguna Sadar,Barguna town,,,,yes,,,yes
+Barishal District Hospital,District Hospital,Barishal,Barishal,Barishal Sadar,Barishal town,,,,yes,,,yes
+Bhola District Hospital,District Hospital,Barishal,Bhola,Bhola Sadar,Bhola town,,,,yes,,,yes
+Bogura District Hospital,District Hospital,Rajshahi,Bogura,Bogura Sadar,Bogura town,,,,yes,,,yes
+Brahmanbaria District Hospital,District Hospital,Chattogram,Brahmanbaria,Brahmanbaria Sadar,Brahmanbaria town,,,,yes,,,yes
+Chandpur District Hospital,District Hospital,Chattogram,Chandpur,Chandpur Sadar,Chandpur town,,,,yes,,,yes
+Chapainawabganj District Hospital,District Hospital,Rajshahi,Chapainawabganj,Chapainawabganj Sadar,Chapainawabganj town,,,,yes,,,yes
+Chattogram District Hospital,District Hospital,Chattogram,Chattogram,Chattogram Sadar,Chattogram town,,,,yes,,,yes
+Chuadanga District Hospital,District Hospital,Khulna,Chuadanga,Chuadanga Sadar,Chuadanga town,,,,yes,,,yes
+Cox's Bazar District Hospital,District Hospital,Chattogram,Cox's Bazar,Cox's Bazar Sadar,Cox's Bazar town,,,,yes,,,yes
+Cumilla District Hospital,District Hospital,Chattogram,Cumilla,Cumilla Sadar,Cumilla town,,,,yes,,,yes
+Dinajpur District Hospital,District Hospital,Rangpur,Dinajpur,Dinajpur Sadar,Dinajpur town,,,,yes,,,yes
+Faridpur District Hospital,District Hospital,Dhaka,Faridpur,Faridpur Sadar,Faridpur town,,,,yes,,,yes
+Feni District Hospital,District Hospital,Chattogram,Feni,Feni Sadar,Feni town,,,,yes,,,yes
+Gaibandha District Hospital,District Hospital,Rangpur,Gaibandha,Gaibandha Sadar,Gaibandha town,,,,yes,,,yes
+Gazipur District Hospital,District Hospital,Dhaka,Gazipur,Gazipur Sadar,Gazipur town,,,,yes,,,yes
+Gopalganj District Hospital,District Hospital,Dhaka,Gopalganj,Gopalganj Sadar,Gopalganj town,,,,yes,,,yes
+Habiganj District Hospital,District Hospital,Sylhet,Habiganj,Habiganj Sadar,Habiganj town,,,,yes,,,yes
+Jamalpur District Hospital,District Hospital,Mymensingh,Jamalpur,Jamalpur Sadar,Jamalpur town,,,,yes,,,yes
+Jashore District Hospital,District Hospital,Khulna,Jashore,Jashore Sadar,Jashore town,,,,yes,,,yes
+Jhalokathi District Hospital,District Hospital,Barishal,Jhalokathi,Jhalokathi Sadar,Jhalokathi town,,,,yes,,,yes
+Jhenaidah District Hospital,District Hospital,Khulna,Jhenaidah,Jhenaidah Sadar,Jhenaidah town,,,,yes,,,yes
+Joypurhat District Hospital,District Hospital,Rajshahi,Joypurhat,Joypurhat Sadar,Joypurhat town,,,,yes,,,yes
+Khagrachhari District Hospital,District Hospital,Chattogram,Khagrachhari,Khagrachhari Sadar,Khagrachhari town,,,,yes,,,yes
+Khulna District Hospital,District Hospital,Khulna,Khulna,Khulna Sadar,Khulna town,,,,yes,,,yes
+Kishoreganj District Hospital,District Hospital,Dhaka,Kishoreganj,Kishoreganj Sadar,Kishoreganj town,,,,yes,,,yes
+Kurigram District Hospital,District Hospital,Rangpur,Kurigram,Kurigram Sadar,Kurigram town,,,,yes,,,yes
+Kushtia District Hospital,District Hospital,Khulna,Kushtia,Kushtia Sadar,Kushtia town,,,,yes,,,yes
+Lakshmipur District Hospital,District Hospital,Chattogram,Lakshmipur,Lakshmipur Sadar,Lakshmipur town,,,,yes,,,yes
+Lalmonirhat District Hospital,District Hospital,Rangpur,Lalmonirhat,Lalmonirhat Sadar,Lalmonirhat town,,,,yes,,,yes
+Madaripur District Hospital,District Hospital,Dhaka,Madaripur,Madaripur Sadar,Madaripur town,,,,yes,,,yes
+Magura District Hospital,District Hospital,Khulna,Magura,Magura Sadar,Magura town,,,,yes,,,yes
+Manikganj District Hospital,District Hospital,Dhaka,Manikganj,Manikganj Sadar,Manikganj town,,,,yes,,,yes
+Meherpur District Hospital,District Hospital,Khulna,Meherpur,Meherpur Sadar,Meherpur town,,,,yes,,,yes
+Moulvibazar District Hospital,District Hospital,Sylhet,Moulvibazar,Moulvibazar Sadar,Moulvibazar town,,,,yes,,,yes
+Munshiganj District Hospital,District Hospital,Dhaka,Munshiganj,Munshiganj Sadar,Munshiganj town,,,,yes,,,yes
+Mymensingh District Hospital,District Hospital,Mymensingh,Mymensingh,Mymensingh Sadar,Mymensingh town,,,,yes,,,yes
+Naogaon District Hospital,District Hospital,Rajshahi,Naogaon,Naogaon Sadar,Naogaon town,,,,yes,,,yes
+Narail District Hospital,District Hospital,Khulna,Narail,Narail Sadar,Narail town,,,,yes,,,yes
+Narayanganj District Hospital,District Hospital,Dhaka,Narayanganj,Narayanganj Sadar,Narayanganj town,,,,yes,,,yes
+Narsingdi District Hospital,District Hospital,Dhaka,Narsingdi,Narsingdi Sadar,Narsingdi town,,,,yes,,,yes
+Natore District Hospital,District Hospital,Rajshahi,Natore,Natore Sadar,Natore town,,,,yes,,,yes
+Netrokona District Hospital,District Hospital,Mymensingh,Netrokona,Netrokona Sadar,Netrokona town,,,,yes,,,yes
+Nilphamari District Hospital,District Hospital,Rangpur,Nilphamari,Nilphamari Sadar,Nilphamari town,,,,yes,,,yes
+Noakhali District Hospital,District Hospital,Chattogram,Noakhali,Noakhali Sadar,Noakhali town,,,,yes,,,yes
+Pabna District Hospital,District Hospital,Rajshahi,Pabna,Pabna Sadar,Pabna town,,,,yes,,,yes
+Panchagarh District Hospital,District Hospital,Rangpur,Panchagarh,Panchagarh Sadar,Panchagarh town,,,,yes,,,yes
+Patuakhali District Hospital,District Hospital,Barishal,Patuakhali,Patuakhali Sadar,Patuakhali town,,,,yes,,,yes
+Pirojpur District Hospital,District Hospital,Barishal,Pirojpur,Pirojpur Sadar,Pirojpur town,,,,yes,,,yes
+Rajbari District Hospital,District Hospital,Dhaka,Rajbari,Rajbari Sadar,Rajbari town,,,,yes,,,yes
+Rajshahi District Hospital,District Hospital,Rajshahi,Rajshahi,Rajshahi Sadar,Rajshahi town,,,,yes,,,yes
+Rangamati District Hospital,District Hospital,Chattogram,Rangamati,Rangamati Sadar,Rangamati town,,,,yes,,,yes
+Rangpur District Hospital,District Hospital,Rangpur,Rangpur,Rangpur Sadar,Rangpur town,,,,yes,,,yes
+Satkhira District Hospital,District Hospital,Khulna,Satkhira,Satkhira Sadar,Satkhira town,,,,yes,,,yes
+Shariatpur District Hospital,District Hospital,Dhaka,Shariatpur,Shariatpur Sadar,Shariatpur town,,,,yes,,,yes
+Sherpur District Hospital,District Hospital,Mymensingh,Sherpur,Sherpur Sadar,Sherpur town,,,,yes,,,yes
+Sirajganj District Hospital,District Hospital,Rajshahi,Sirajganj,Sirajganj Sadar,Sirajganj town,,,,yes,,,yes
+Sunamganj District Hospital,District Hospital,Sylhet,Sunamganj,Sunamganj Sadar,Sunamganj town,,,,yes,,,yes
+Sylhet District Hospital,District Hospital,Sylhet,Sylhet,Sylhet Sadar,Sylhet town,,,,yes,,,yes
+Tangail District Hospital,District Hospital,Dhaka,Tangail,Tangail Sadar,Tangail town,,,,yes,,,yes
+Thakurgaon District Hospital,District Hospital,Rangpur,Thakurgaon,Thakurgaon Sadar,Thakurgaon town,,,,yes,,,yes
+Atrai Upazila Health Complex,Upazila Health Complex,Rajshahi,Naogaon,Atrai,"Atrai, Naogaon",,,,yes,,,yes
+Badalgachhi Upazila Health Complex,Upazila Health Complex,Rajshahi,Naogaon,Badalgachhi,"Badalgachhi, Naogaon",,,,yes,,,yes
+Dhamoirhat Upazila Health Complex,Upazila Health Complex,Rajshahi,Naogaon,Dhamoirhat,"Dhamoirhat, Naogaon",,,,yes,,,yes
+Manda Upazila Health Complex,Upazila Health Complex,Rajshahi,Naogaon,Manda,"Manda, Naogaon",,,,yes,,,yes
+Mohadevpur Upazila Health Complex,Upazila Health Complex,Rajshahi,Naogaon,Mohadevpur,"Mohadevpur, Naogaon",,,,yes,,,yes
+Niamatpur Upazila Health Complex,Upazila Health Complex,Rajshahi,Naogaon,Niamatpur,"Niamatpur, Naogaon",,,,yes,,,yes
+Patnitala Upazila Health Complex,Upazila Health Complex,Rajshahi,Naogaon,Patnitala,"Patnitala, Naogaon",,,,yes,,,yes
+Porsha Upazila Health Complex,Upazila Health Complex,Rajshahi,Naogaon,Porsha,"Porsha, Naogaon",,,,yes,,,yes
+Raninagar Upazila Health Complex,Upazila Health Complex,Rajshahi,Naogaon,Raninagar,"Raninagar, Naogaon",,,,yes,,,yes
+Sapahar Upazila Health Complex,Upazila Health Complex,Rajshahi,Naogaon,Sapahar,"Sapahar, Naogaon",,,,yes,,,yes

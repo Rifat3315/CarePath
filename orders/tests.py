@@ -1,5 +1,7 @@
+from unittest import mock
 from decimal import Decimal
 
+from django.test import override_settings
 from django.urls import reverse
 
 from accounts.models import User
@@ -141,3 +143,106 @@ class SSLCommerzSandboxTest(PortalTestCase):
         v.assert_not_called()  # already valid: no second validation, no second stock reduction
         self.product.refresh_from_db()
         self.assertEqual(self.product.stock, 3)
+
+
+AAMARPAY_ON = {"ENABLED": True, "STORE_ID": "aamarpaytest", "SIGNATURE_KEY": "k", "SANDBOX": True}
+SSL_OFF = {"ENABLED": False, "STORE_ID": "", "STORE_PASSWORD": "", "SANDBOX": True}
+
+
+@override_settings(AAMARPAY=AAMARPAY_ON)
+class OnlinePaymentTest(PortalTestCase):
+    """aamarPay sandbox (mocked, no internet in tests) and the built-in demo payment."""
+
+    def place_order(self, method):
+        from catalog.models import Product
+        from django.contrib.auth import get_user_model
+        user = get_user_model().objects.create_user("payer@example.com", "Pay@12345", full_name="Payer")
+        self.client.force_login(user)
+        product = Product.objects.filter(stock__gt=5).first()
+        self.client.post(reverse("orders:cart_add", args=[product.pk]), {"quantity": 1})
+        self.client.post(reverse("orders:checkout"), {"full_name": "Payer", "phone": "01712345678",
+                                                      "address": "Uttara, Dhaka", "note": "", "payment_method": method})
+        return Order.objects.get(user=user), product
+
+    def test_checkout_dropdown_has_cod_and_sslcommerz_by_default(self):
+        from orders.forms import CheckoutForm
+        with self.settings(AAMARPAY={**AAMARPAY_ON, "ENABLED": False}):
+            values = [c[0] for c in CheckoutForm().fields["payment_method"].choices]
+        self.assertEqual(values[:2], ["cod", "sslcommerz"])
+
+    def test_checkout_offers_aamarpay_in_a_dropdown(self):
+        from orders.forms import CheckoutForm
+        form = CheckoutForm()
+        self.assertEqual(form.fields["payment_method"].widget.__class__.__name__, "Select")
+        self.assertIn("aamarpay", [c[0] for c in form.fields["payment_method"].choices])
+
+    def test_aamarpay_success_is_verified_before_marking_paid(self):
+        with mock.patch("orders.aamarpay.init_payment", return_value="https://sandbox.aamarpay.com/paynow.php?track=1"):
+            order, product = self.place_order("aamarpay")
+            res = self.client.get(reverse("orders:pay", args=[order.number]))
+        self.assertRedirects(res, "https://sandbox.aamarpay.com/paynow.php?track=1", fetch_redirect_response=False)
+        payment = order.payments.get()
+        answer = {"pay_status": "Successful", "mer_txnid": payment.tran_id, "amount": str(order.total), "pg_txnid": "AAM1"}
+        with mock.patch("orders.aamarpay.verify", return_value=answer):
+            self.client.post(reverse("orders:aamarpay_return"), {"mer_txnid": payment.tran_id, "pay_status": "Successful"})
+        order.refresh_from_db()
+        self.assertEqual(order.payment_status, Order.PaymentStatus.PAID)
+        self.assertEqual(order.status, Order.Status.CONFIRMED)
+
+    def test_aamarpay_fake_success_is_rejected(self):
+        with mock.patch("orders.aamarpay.init_payment", return_value="https://sandbox.aamarpay.com/x"):
+            order, _ = self.place_order("aamarpay")
+            self.client.get(reverse("orders:pay", args=[order.number]))
+        payment = order.payments.get()
+        with mock.patch("orders.aamarpay.verify", return_value={"pay_status": "Failed", "mer_txnid": payment.tran_id}):
+            self.client.post(reverse("orders:aamarpay_return"), {"mer_txnid": payment.tran_id, "pay_status": "Successful"})
+        order.refresh_from_db()
+        self.assertNotEqual(order.payment_status, Order.PaymentStatus.PAID)
+
+    def test_demo_payment_card_and_wallet(self):
+        with self.settings(AAMARPAY={"ENABLED": False, "STORE_ID": "", "SIGNATURE_KEY": "", "SANDBOX": True}, SSLCOMMERZ=SSL_OFF):
+            order, _ = self.place_order("demo")
+            url = reverse("orders:demo_pay", args=[order.number])
+            bad = self.client.post(url, {"wallet": "card", "card_number": "1234", "expiry": "01/20", "cvc": "1"})
+            self.assertContains(bad, "Enter a valid card number.")
+            self.client.post(url, {"wallet": "card", "card_number": "4000 0000 0000 0002", "expiry": "12/40", "cvc": "123"})
+            order.refresh_from_db()
+            self.assertNotEqual(order.payment_status, Order.PaymentStatus.PAID)
+            self.client.post(url, {"wallet": "bkash", "account": "01712345678", "otp": "123456"})
+            order.refresh_from_db()
+            self.assertEqual(order.payment_status, Order.PaymentStatus.PAID)
+            self.assertNotIn("4000000000000002", str(list(order.payments.values_list("gateway_response", flat=True))))
+
+
+BKASH_TEST = {"APP_KEY": "k", "APP_SECRET": "s", "USERNAME": "u", "PASSWORD": "p", "SANDBOX": True}
+
+
+class BkashSandboxTest(PortalTestCase):
+    place_order = OnlinePaymentTest.place_order
+
+    """bKash with the HTTP calls mocked (no network needed)."""
+
+    def test_bkash_payment_is_executed_on_the_server_before_marking_paid(self):
+        with self.settings(BKASH=BKASH_TEST), \
+                mock.patch("orders.bkash.create_payment", return_value=("PAY1", "https://sandbox.bka.sh/pay/PAY1")):
+            order, _ = self.place_order("bkash")
+            res = self.client.get(reverse("orders:pay", args=[order.number]))
+            self.assertRedirects(res, "https://sandbox.bka.sh/pay/PAY1", fetch_redirect_response=False)
+            payment = order.payments.get()
+            done = {"transactionStatus": "Completed", "amount": str(order.total), "trxID": "TRX1",
+                    "merchantInvoiceNumber": payment.tran_id}
+            with mock.patch("orders.bkash.execute_payment", return_value=done):
+                self.client.get(reverse("orders:bkash_callback"), {"paymentID": "PAY1", "status": "success"})
+        order.refresh_from_db()
+        self.assertEqual(order.payment_status, Order.PaymentStatus.PAID)
+
+    def test_bkash_success_link_alone_is_not_trusted(self):
+        with self.settings(BKASH=BKASH_TEST), \
+                mock.patch("orders.bkash.create_payment", return_value=("PAY2", "https://sandbox.bka.sh/pay/PAY2")):
+            order, _ = self.place_order("bkash")
+            self.client.get(reverse("orders:pay", args=[order.number]))
+            with mock.patch("orders.bkash.execute_payment", return_value={"transactionStatus": "Initiated"}), \
+                    mock.patch("orders.bkash.query_payment", return_value={"transactionStatus": "Initiated"}):
+                self.client.get(reverse("orders:bkash_callback"), {"paymentID": "PAY2", "status": "success"})
+        order.refresh_from_db()
+        self.assertNotEqual(order.payment_status, Order.PaymentStatus.PAID)

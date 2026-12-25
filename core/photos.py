@@ -77,7 +77,15 @@ CATEGORY_VARIANTS = {
 }
 
 
+PRODUCT_DIR = Path(settings.BASE_DIR) / "static" / "img" / "products"
+
+
 def product_photo_key(product):
+    """Uploaded image (admin) > downloaded photo (static/img/products/<slug>.jpg) > a photo of its category."""
+    if getattr(product, "image", None):
+        return "media:" + product.image.url
+    if (PRODUCT_DIR / f"{product.slug}.jpg").exists():
+        return f"products/{product.slug}"
     options = CATEGORY_VARIANTS.get(product.category.slug) or ["produce"]
     return options[product.pk % len(options)]
 
@@ -88,6 +96,10 @@ def download_url(key, width=1600):
 
 
 def photo_url(key, width=1600, height=None):
+    if key.startswith("media:"):
+        return key[len("media:"):]
+    if key.startswith("products/"):
+        return static(f"img/{key}.jpg")
     if (LOCAL_DIR / f"{key}.jpg").exists():
         return static(f"img/photos/{key}.jpg")
     value = PHOTOS.get(key, key)

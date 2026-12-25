@@ -5,6 +5,7 @@ from django.contrib.auth.decorators import login_required
 from django.db import transaction
 from django.http import HttpResponse, HttpResponseBadRequest
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
 
@@ -16,7 +17,7 @@ from recommender.models import RecommendationEvent
 from recommender.tracking import log_impressions
 
 
-from . import sslcommerz
+from . import aamarpay, bkash, demo_gateway, sslcommerz
 from .cart import Cart
 from .forms import CheckoutForm
 from .models import InsufficientStock, Order, OrderItem, Payment
@@ -121,10 +122,6 @@ def checkout(request):
 
     return render(request, "orders/checkout.html", {
         "form": form, "lines": lines, "subtotal": subtotal, "fee": fee, "total": subtotal + fee,
-        "gateways": [
-            ("Cash on delivery", "ক্যাশ অন ডেলিভারি", "bi-cash-coin", True),
-            ("SSLCommerz (card, mobile banking)", "কার্ড / মোবাইল ব্যাংকিং", "bi-credit-card", sslcommerz.is_configured()),
-        ],
     })
 
 
@@ -171,6 +168,12 @@ def cancel_order(request, number):
 # Online payment: SSLCommerz sandbox
 # ---------------------------------------------------------------------------
 def _gateway_ready(method):
+    if method == Order.PaymentMethod.DEMO:
+        return True
+    if method == Order.PaymentMethod.AAMARPAY:
+        return aamarpay.is_configured()
+    if method == Order.PaymentMethod.BKASH:
+        return bkash.is_configured()
     return method == Order.PaymentMethod.SSLCOMMERZ and sslcommerz.is_configured()
 
 
@@ -179,6 +182,33 @@ def pay(request, number):
     order = get_object_or_404(Order, number=number, user=request.user)
     if order.payment_status == Order.PaymentStatus.PAID or not _gateway_ready(order.payment_method):
         return redirect(order)
+    if order.payment_method == Order.PaymentMethod.DEMO:
+        return redirect("orders:demo_pay", number=order.number)
+    if order.payment_method == Order.PaymentMethod.BKASH:
+        payment = Payment.objects.create(order=order, method=order.payment_method,
+                                         tran_id=bkash.new_tran_id(order), amount=order.total)
+        try:
+            payment_id, url = bkash.create_payment(order, payment, request.build_absolute_uri(reverse("orders:bkash_callback")))
+        except bkash.BkashError as exc:
+            payment.status = "failed"
+            payment.gateway_response = {"error": str(exc)}
+            payment.save(update_fields=["status", "gateway_response"])
+            messages.error(request, tr("Online payment is not available right now. You can retry or choose cash on delivery."))
+            return redirect(order)
+        payment.val_id = payment_id
+        payment.save(update_fields=["val_id"])
+        return redirect(url)
+    if order.payment_method == Order.PaymentMethod.AAMARPAY:
+        payment = Payment.objects.create(order=order, method=order.payment_method,
+                                         tran_id=aamarpay.new_tran_id(order), amount=order.total)
+        try:
+            return redirect(aamarpay.init_payment(request, order, payment))
+        except aamarpay.PaymentError as exc:
+            payment.status = "failed"
+            payment.gateway_response = {"error": str(exc)}
+            payment.save(update_fields=["status", "gateway_response"])
+            messages.error(request, tr("Online payment is not available right now. You can retry or choose cash on delivery."))
+            return redirect(order)
     payment = Payment.objects.create(order=order, method=order.payment_method,
                                      tran_id=sslcommerz.new_tran_id(order), amount=order.total)
     try:
@@ -274,3 +304,149 @@ def ssl_ipn(request):
         except sslcommerz.PaymentError:
             return HttpResponse(status=502)
     return HttpResponse("OK")
+
+
+# ---------------------------------------------------------------------------
+# Online payment: built-in demo gateway (works offline, no real money)
+# ---------------------------------------------------------------------------
+@login_required
+def demo_pay(request, number):
+    order = get_object_or_404(Order, number=number, user=request.user)
+    if order.payment_status == Order.PaymentStatus.PAID or order.payment_method != Order.PaymentMethod.DEMO \
+            or order.status != Order.Status.PENDING:
+        return redirect(order)
+
+    wallet = request.POST.get("wallet", "card") if request.method == "POST" else "card"
+    errors = {}
+    if request.method == "POST":
+        if "cancel" in request.POST:
+            messages.info(request, tr("Payment was cancelled."))
+            return redirect(order)
+        result = demo_gateway.charge(wallet, request.POST)
+        errors = result.errors
+        if not errors:
+            payment = Payment.objects.create(
+                order=order, method=order.payment_method, tran_id=demo_gateway.new_tran_id(order),
+                amount=order.total, status="valid" if result.ok else "failed",
+                gateway_response={"wallet": wallet, "account": result.masked, "demo": True},
+            )
+            if not result.ok:
+                messages.error(request, tr("Payment failed. You can try again from the order page."))
+                return redirect(order)
+            error = _mark_paid(payment, payment.tran_id)
+            if error:
+                messages.warning(request, tr(error))
+            else:
+                messages.success(request, tr("Payment successful! Your order is confirmed."))
+            return redirect(order)
+
+    return render(request, "orders/demo_pay.html", {
+        "order": order, "wallet": wallet, "errors": errors, "data": request.POST,
+        "wallets": [("card", tr("Card")), ("bkash", "bKash"), ("nagad", tr("Nagad"))],
+    })
+
+
+# ---------------------------------------------------------------------------
+# Online payment: aamarPay sandbox
+# ---------------------------------------------------------------------------
+@csrf_exempt
+def aamarpay_return(request):
+    """aamarPay sends the customer here after paying (or failing). We re-check with aamarPay before trusting it."""
+    tran_id = request.POST.get("mer_txnid") or request.GET.get("mer_txnid", "")
+    payment = Payment.objects.select_related("order").filter(tran_id=tran_id, method=Order.PaymentMethod.AAMARPAY).first()
+    if payment is None:
+        return HttpResponseBadRequest("Unknown transaction.")
+    if payment.status == "valid":
+        return redirect(payment.order)
+    try:
+        data = aamarpay.verify(tran_id)
+    except aamarpay.PaymentError:
+        messages.warning(request, tr("Payment could not be verified."))
+        return redirect(payment.order)
+    ok = (isinstance(data, dict) and data.get("pay_status") == "Successful" and data.get("mer_txnid") == tran_id
+          and Decimal(str(data.get("amount") or "0")) == payment.amount)
+    payment.gateway_response = {**payment.gateway_response, "verify": data if isinstance(data, dict) else str(data)}
+    payment.val_id = (data.get("pg_txnid") or "")[:80] if isinstance(data, dict) else ""
+    payment.status = "valid" if ok else "failed"
+    payment.save()
+    if not ok:
+        payment.order.payment_status = Order.PaymentStatus.FAILED
+        payment.order.save(update_fields=["payment_status", "updated_at"])
+        messages.error(request, tr("Payment failed. You can try again from the order page."))
+        return redirect(payment.order)
+    error = _mark_paid(payment, payment.val_id or tran_id)
+    if error:
+        messages.warning(request, tr(error))
+    else:
+        messages.success(request, tr("Payment successful! Your order is confirmed."))
+    return redirect(payment.order)
+
+
+@csrf_exempt
+def aamarpay_cancel(request):
+    tran_id = request.GET.get("tran_id") or request.POST.get("mer_txnid", "")
+    payment = Payment.objects.select_related("order").filter(tran_id=tran_id, method=Order.PaymentMethod.AAMARPAY).first()
+    if payment is None:
+        return redirect("orders:list")
+    if payment.status == "initiated":
+        payment.status = "cancelled"
+        payment.save(update_fields=["status"])
+    messages.info(request, tr("Payment was cancelled."))
+    return redirect(payment.order)
+
+
+# ---------------------------------------------------------------------------
+# Online payment: bKash Tokenized Checkout (sandbox)
+# ---------------------------------------------------------------------------
+def _fail(payment, status, order_status=Order.PaymentStatus.FAILED):
+    payment.status = status
+    payment.save(update_fields=["status", "gateway_response"])
+    if order_status:
+        payment.order.payment_status = order_status
+        payment.order.save(update_fields=["payment_status", "updated_at"])
+
+
+def bkash_callback(request):
+    """bKash sends the customer here: ?paymentID=...&status=success|failure|cancel.
+    The status in the link is never trusted: we always ask bKash to execute the payment first."""
+    payment = Payment.objects.select_related("order").filter(
+        method=Order.PaymentMethod.BKASH, val_id=request.GET.get("paymentID", "")).first()
+    if payment is None:
+        return HttpResponseBadRequest("Unknown bKash payment.")
+    order = payment.order
+    if payment.status == "valid":
+        return redirect(order)
+    status = request.GET.get("status", "")
+    if status == "cancel":
+        _fail(payment, "cancelled", order_status=None)
+        messages.info(request, tr("Payment was cancelled."))
+        return redirect(order)
+    if status != "success":
+        _fail(payment, "failed")
+        messages.error(request, tr("Payment failed. You can try again from the order page."))
+        return redirect(order)
+    try:
+        data = bkash.execute_payment(payment.val_id)
+        if not data.get("transactionStatus"):  # execute timed out or already ran: ask bKash for the state
+            data = bkash.query_payment(payment.val_id)
+    except bkash.BkashError as exc:
+        payment.gateway_response = {**payment.gateway_response, "error": str(exc)}
+        payment.save(update_fields=["gateway_response"])
+        messages.warning(request, tr("Payment could not be verified."))
+        return redirect(order)
+    payment.gateway_response = {**payment.gateway_response, "execute": data}
+    ok = (data.get("transactionStatus") == "Completed"
+          and Decimal(str(data.get("amount", "0"))) == payment.amount
+          and data.get("merchantInvoiceNumber", payment.tran_id) == payment.tran_id)
+    if not ok:
+        _fail(payment, "failed")
+        messages.error(request, tr("Payment failed. You can try again from the order page."))
+        return redirect(order)
+    payment.status = "valid"
+    payment.save(update_fields=["status", "gateway_response"])
+    error = _mark_paid(payment, f"bKash trxID {data.get('trxID', '')}")
+    if error:
+        messages.warning(request, tr(error))
+    else:
+        messages.success(request, tr("Payment successful! Your order is confirmed."))
+    return redirect(order)

@@ -2,19 +2,47 @@
 {% load ui %}
 {% block title %}{% t "Sign up" %}{% endblock %}
 {% block content %}
-<div class="container py-5"><div class="row justify-content-center"><div class="col-lg-11 col-xl-10">
-  <div class="card-x overflow-hidden"><div class="row g-0">
-    <div class="col-md-5 d-none d-md-block"><div class="auth-photo h-100" style="{% photo_bg 'fruit-bowl' 900 %}"></div></div>
-    <div class="col-md-7 p-4 p-md-5">
+<div class="container py-4 py-md-5"><div class="row justify-content-center"><div class="col-xl-11">
+  <div class="auth-card">
+    <aside class="auth-side" style="{% photo_bg 'fruit-bowl' 900 %}">
+      <div class="auth-side-text">
+        <div class="brand mb-3"><span class="brand-mark" aria-hidden="true"></span>{{ SITE_NAME }}</div>
+        <h2>{% t "One free account for your family's health" %}</h2>
+        <ul class="auth-benefits">
+          <li>{% t "Your orders and invoices in one place" %}</li>
+          <li>{% t "Food suggestions that fit your health" %}</li>
+          <li>{% t "Your symptom-check history" %}</li>
+          <li>{% t "Nearest hospitals from your district" %}</li>
+        </ul>
+      </div>
+    </aside>
+    <div class="auth-main">
       <h1 class="h3 mb-1">{% t "Create your account" %}</h1>
-      <p class="text-secondary mb-4">{% t "Save orders, get food suggestions for your health and keep your symptom-check history." %}</p>
+      <p class="text-secondary mb-4">{% t "It takes one minute. Only your name, email and a password are required." %}</p>
       <form method="post" novalidate>
         {% csrf_token %}
-        {% include "partials/_form_fields.html" %}
-        <button class="btn btn-brand w-100 py-2" type="submit">{% t "Create account" %}</button>
+        {% if form.non_field_errors %}<div class="alert alert-danger py-2">{% for e in form.non_field_errors %}{{ e|t }} {% endfor %}</div>{% endif %}
+        <div class="row g-3">
+          <div class="col-md-6">{% include "partials/_field.html" with f=form.full_name %}</div>
+          <div class="col-md-6">{% include "partials/_field.html" with f=form.phone %}</div>
+        </div>
+        {% include "partials/_field.html" with f=form.email %}
+        {% include "partials/_field.html" with f=form.district %}
+        {% include "partials/_field.html" with f=form.area %}
+        <div class="row g-3">
+          <div class="col-md-6">{% include "partials/_field.html" with f=form.password1 hide_help=1 %}</div>
+          <div class="col-md-6">{% include "partials/_field.html" with f=form.password2 hide_help=1 %}</div>
+        </div>
+        <ul class="pw-rules" id="pw-rules" aria-live="polite">
+          <li data-rule="length">{% t "At least 8 characters" %}</li>
+          <li data-rule="letters">{% t "Not only numbers" %}</li>
+          <li data-rule="match">{% t "Both passwords match" %}</li>
+        </ul>
+        <button class="btn btn-brand btn-lg w-100" type="submit">{% t "Create account" %}</button>
       </form>
-      <p class="small text-secondary mt-3 mb-0">{% t "Already have an account?" %} <a href="{% url 'accounts:login' %}">{% t "Log in" %}</a></p>
+      <p class="small text-secondary mt-3 mb-0 text-center">{% t "Already have an account?" %} <a href="{% url 'accounts:login' %}">{% t "Log in" %}</a></p>
     </div>
-  </div></div>
+  </div>
 </div></div></div>
 {% endblock %}
+{% block scripts %}<script>initPasswordRules("id_password1", "id_password2");</script>{% endblock %}

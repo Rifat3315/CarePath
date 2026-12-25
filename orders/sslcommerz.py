@@ -20,7 +20,7 @@ class PaymentError(Exception):
 
 def is_configured():
     cfg = settings.SSLCOMMERZ
-    return bool(cfg["STORE_ID"] and cfg["STORE_PASSWORD"])
+    return bool(cfg.get("ENABLED", True) and cfg["STORE_ID"] and cfg["STORE_PASSWORD"])
 
 
 def _base():

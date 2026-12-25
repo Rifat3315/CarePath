@@ -2,40 +2,53 @@
 {% load ui %}
 {% block title %}{% t "Shop" %}{% endblock %}
 {% block content %}
-<div class="page-banner" style="{% photo_bg 'market' %}"><div class="container">
-  <h1>{% t "Healthy shop" %}</h1>
-  <p>{% t "Fresh food, healthy staples and health devices. No medicines are sold." %}</p>
-</div></div>
-<div class="container">
-  <div class="row g-4">
-    <aside class="col-lg-3">
-      <form id="filters" class="card-x pad" hx-get="{% url 'catalog:list' %}" hx-target="#grid" hx-trigger="change, keyup changed delay:400ms from:#q" hx-push-url="true">
-        <label class="form-label fw-semibold small" for="q">{% t "Search" %}</label>
-        <input id="q" name="q" value="{{ q }}" class="form-control mb-3" placeholder="{% t 'e.g. vitamin C, oats' %}">
-        <label class="form-label fw-semibold small" for="fc">{% t "Category" %}</label>
-        <select id="fc" name="category" class="form-select mb-3">
-          <option value="">{% t "All categories" %}</option>
-          {% for c in categories %}<option value="{{ c.slug }}" {% if c.slug == category %}selected{% endif %}>{{ c|loc:'name' }}</option>{% endfor %}
-        </select>
-        <label class="form-label fw-semibold small" for="ft">{% t "Good for" %}</label>
-        <select id="ft" name="tag" class="form-select mb-3">
+<form id="filters" hx-get="{% url 'catalog:list' %}" hx-target="#grid" hx-trigger="change, keyup changed delay:400ms from:#q" hx-push-url="true">
+  <section class="shop-head">
+    <div class="container">
+      <div class="row g-3 align-items-end">
+        <div class="col-lg-7">
+          <h1>{% t "Healthy shop" %}</h1>
+          <p class="lead-muted mb-0">{% t "Fresh food, healthy staples and health devices. No medicines are sold." %}</p>
+        </div>
+        <div class="col-lg-5">
+          <label class="visually-hidden" for="q">{% t "Search" %}</label>
+          <input id="q" name="q" type="search" value="{{ q }}" class="form-control form-control-lg" placeholder="{% t 'Search, e.g. vitamin C, oats' %}">
+        </div>
+      </div>
+      <div class="cat-chips" role="radiogroup" aria-label="{% t 'Category' %}">
+        <label class="cat-chip"><input type="radio" name="category" value="" {% if not category %}checked{% endif %}><span>{% t "All" %}</span></label>
+        {% for c in categories %}<label class="cat-chip"><input type="radio" name="category" value="{{ c.slug }}" {% if c.slug == category %}checked{% endif %}><span>{{ c|loc:'name' }}</span></label>{% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="shop-toolbar">
+      <div class="d-flex flex-wrap gap-2 align-items-center">
+        <label class="small text-secondary" for="ft">{% t "Good for" %}</label>
+        <select id="ft" name="tag" class="form-select form-select-sm w-auto">
           <option value="">{% t "Any" %}</option>
           {% for tg in tags %}<option value="{{ tg.slug }}" {% if tg.slug == tag %}selected{% endif %}>{{ tg|loc:'name' }}</option>{% endfor %}
         </select>
-        <label class="form-label fw-semibold small" for="fs">{% t "Sort by" %}</label>
-        <select id="fs" name="sort" class="form-select mb-3">
+        <label class="small text-secondary ms-sm-2" for="fs">{% t "Sort by" %}</label>
+        <select id="fs" name="sort" class="form-select form-select-sm w-auto">
           <option value="name" {% if sort == "name" %}selected{% endif %}>{% t "Name" %}</option>
           <option value="popular" {% if sort == "popular" %}selected{% endif %}>{% t "Most popular" %}</option>
           <option value="rating" {% if sort == "rating" %}selected{% endif %}>{% t "Top rated" %}</option>
           <option value="price_low" {% if sort == "price_low" %}selected{% endif %}>{% t "Price: low to high" %}</option>
           <option value="price_high" {% if sort == "price_high" %}selected{% endif %}>{% t "Price: high to low" %}</option>
         </select>
-        <div class="form-check mb-3"><input class="form-check-input" type="checkbox" name="in_stock" value="1" id="instock" {% if request.GET.in_stock %}checked{% endif %}><label class="form-check-label small" for="instock">{% t "In stock only" %}</label></div>
-        <noscript><button class="btn btn-brand btn-sm w-100 mb-2">{% t "Apply" %}</button></noscript>
+        <div class="form-check ms-sm-2 mb-0"><input class="form-check-input" type="checkbox" name="in_stock" value="1" id="instock" {% if request.GET.in_stock %}checked{% endif %}><label class="form-check-label small" for="instock">{% t "In stock only" %}</label></div>
+      </div>
+      <div class="d-flex gap-3 align-items-center">
+        <noscript><button class="btn btn-brand btn-sm">{% t "Apply" %}</button></noscript>
         <a href="{% url 'catalog:list' %}" class="small">{% t "Clear filters" %}</a>
-      </form>
-    </aside>
-    <div class="col-lg-9" id="grid">{% include "catalog/_product_grid.html" %}</div>
+      </div>
+    </div>
   </div>
+</form>
+{# The product grid stays OUTSIDE the filter form: each card has its own "Add to cart" form, and forms cannot be nested. #}
+<div class="container">
+  <div id="grid">{% include "catalog/_product_grid.html" %}</div>
 </div>
 {% endblock %}

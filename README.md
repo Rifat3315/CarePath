@@ -2,9 +2,10 @@
 
 Practicum project (BCSE, IUBAT) · Python · Django · MySQL · HTMX · scikit-learn · free LLM API · **Total cost: 0 BDT**
 
-CarePath helps a person in **Dhaka** decide **how urgent their symptoms are** and **which specialist to see**,
-shows the **nearest Dhaka hospitals** with that specialist (with distance), and suggests **foods that support
-recovery**, filtered by their allergies and long-term conditions. **It never recommends medicine.**
+CarePath helps a person anywhere in **Bangladesh** decide **how urgent their symptoms are** and **which specialist
+to see**, shows the **nearest hospitals** with that specialist (own district → division → country, with distance),
+and suggests **foods that support recovery** with a machine-learning recommender, filtered by their allergies and
+long-term conditions. **It never recommends medicine.**
 
 It is a rebuild of the earlier PHP project *"Online Health Shopping Portal with Product Recommendation System"*,
 redesigned after faculty feedback that recommending medicine encourages self-medication.
@@ -16,13 +17,13 @@ redesigned after faculty feedback that recommending medicine encourages self-med
 | Module | What it does | How it works |
 |---|---|---|
 | **Symptom checker** (`health`) | Pick symptoms or type them (English / Banglish / বাংলা) → urgency (Emergency / See a doctor / Mild), specialist, possible condition groups, self-care without medicine, supportive foods | **Machine learning:** Naive Bayes model. **Rule:** any red-flag symptom (e.g. chest pain) always means Emergency. Below 40% confidence → general physician |
-| **Diet suggestions** (`recommender`) | Foods that support the user's condition; "Recommended for you", similar items, customers also bought | **Rule-based:** each condition lists helpful and avoid diet tags; products are ranked by how many helpful tags they have, then a safety filter removes medicine, allergens, avoid-tag foods and non-veg items for vegetarians |
-| **Hospital referral** (`hospitals`) | The nearest 3 Dhaka hospitals for the need, with distance in km | The user picks their Dhaka area (e.g. Uttara) or shares GPS; straight-line distance with the **haversine formula**; emergency → only hospitals with an emergency department |
-| **Hospital directory** (`hospitals`) | 309 real Dhaka hospitals; filter by specialist, area, emergency; map | Data from OpenStreetMap (`data/dhaka_hospitals.csv`) |
+| **Diet suggestions** (`recommender`) | Foods that support the user's condition; "Recommended for you", similar items, customers also bought | **Hybrid machine learning:** 0.50 × content (TF-IDF + cosine similarity) + 0.30 × collaborative (item-item similarity from purchases/ratings) + 0.20 × condition (helpful diet tags). "Customers also bought" uses association rules (confidence, lift). A safety filter runs last: no medicine, no allergens, no avoid-tag foods. Evaluated with `python manage.py evaluate_recommender` (Precision/Recall/Hit rate @5) |
+| **Hospital referral** (`hospitals`) | The nearest suitable hospitals in **all 64 districts**, with distance in km | The user picks their district (and Dhaka area) or shares GPS; straight-line distance with the **haversine formula**. Emergency → nearest emergency departments. Specialist → Bangladesh's referral pyramid: own district → own division (medical college first) → rest of the country; when the specialist is far, a local "first step" hospital is also shown. Evaluated with `python manage.py evaluate_referral` |
+| **Hospital directory** (`hospitals`) | About 2,100 mapped hospitals, health complexes and clinics in all 64 districts; filter by division, district, specialist, emergency; map | OpenStreetMap: `data/dhaka_hospitals.csv` (Dhaka, checked) + `data/bangladesh_hospitals.csv` (rest of Bangladesh). More can be imported: `python manage.py import_facilities <file.csv>` |
 | **AI health assistant** (`chatbot`) | Chat in English, বাংলা or Banglish about food, specialists, hospitals and orders | Finds matching portal content (TF-IDF search), then a free LLM (Gemini / Groq) answers only from it. Medicine and dose questions are refused before the LLM; any answer with a drug name is blocked. Works offline without a key |
-| **Healthy shop** (`catalog`, `orders`) | Fruits, healthy food, health devices, hygiene items (no medicines), cart, checkout, invoice | **Cash on delivery** + **SSLCommerz sandbox** (test card payment). Stock goes down only when an order is confirmed |
+| **Healthy shop** (`catalog`, `orders`) | Fruits, healthy food, health devices, hygiene items (no medicines), cart, checkout, invoice | Payment dropdown: **Cash on delivery**, **aamarPay sandbox** (card, bKash, Nagad, Rocket), **bKash sandbox** (with bKash keys), offline **demo payment**. Stock goes down only when an order is confirmed |
 | **Accounts** (`accounts`) | Email login, optional health profile (with consent), "delete my health data" | Django authentication, hashed passwords |
-| **Bilingual output** | Every result in English with Bangla in brackets, e.g. *Medicine Specialist (মেডিসিন বিশেষজ্ঞ)* | Bangla names stored next to English ones |
+| **Language switch** | **English / বাংলা** buttons in the navbar change the whole site | Django `set_language` + `LocaleMiddleware`; our texts in `core/translations_bn.py`, database Bangla in `*_bn` fields |
 | **Admin** | Django admin + order actions + a staff dashboard (sales, orders, symptom checks, safety log) | Chart.js |
 
 ---
@@ -42,7 +43,7 @@ pip install -r requirements-windows.txt pymysql
 # .env: DB_ENGINE=mysql   (or leave it empty to use SQLite, no XAMPP needed)
 
 python manage.py migrate
-python manage.py seed_demo        # products, 309 Dhaka hospitals, demo users and orders
+python manage.py seed_demo        # products, hospitals in 64 districts, demo users and orders
 python manage.py train_triage     # trains the symptom-checker model
 python manage.py runserver
 ```
@@ -60,19 +61,28 @@ Get a free key from https://aistudio.google.com/apikey (or https://console.groq.
 `GEMINI_API_KEY=...` (or `GROQ_API_KEY=...`) and restart. Without a key the assistant answers from portal content.
 Only the question and portal text are sent, never the user's name, email, phone or address.
 
-### Online payment (SSLCommerz sandbox)
+### Online payment (aamarPay sandbox)
 
-Checkout always offers **Cash on delivery**. With `SSLCOMMERZ_STORE_ID` and `SSLCOMMERZ_STORE_PASSWORD` in `.env`
-(the public test store is `testbox` / `qwerty`, or register at https://developer.sslcommerz.com/registration/),
-an **SSLCommerz** option appears. No real money moves. Flow (`orders/sslcommerz.py`):
+Checkout has a **Payment method** dropdown:
 
-1. Our server asks SSLCommerz for a payment page and sends the customer there.
-2. The customer pays on the SSLCommerz test page.
-3. SSLCommerz sends the customer back to our success / fail / cancel page.
-4. On success we **validate the payment with SSLCommerz again** (status, amount, transaction ID) before marking the
-   order paid and confirmed. A repeated success call cannot pay twice.
+| Option | How it works |
+|---|---|
+| Cash on delivery | Pay when the order arrives. |
+| aamarPay (test mode) | `orders/aamarpay.py`. Works out of the box with aamarPay's public test store (`aamarpaytest`), no account needed, but needs internet. |
+| Demo payment | `orders/demo_gateway.py`. Shown only when `AAMARPAY_ENABLED=False`. A built-in card / bKash / Nagad page that works **without internet** (useful if the network fails during a demo). |
 
-`python manage.py check_payments` tests your SSLCommerz keys.
+aamarPay flow:
+
+1. Our server sends the order to aamarPay (`jsonpost.php`) and gets a payment page link.
+2. The customer pays on aamarPay's test page (card, bKash, Nagad, Rocket).
+3. aamarPay sends the customer back to `/orders/payment/aamarpay/return/`.
+4. We **ask aamarPay again** (`trxcheck`) and check status, transaction ID and amount before marking the order paid.
+   A faked "success" from the browser is therefore rejected. Then the order is confirmed and stock is reduced.
+
+Demo payment test details: card `4242 4242 4242 4242` (any future date, any 3 digits), declined card
+`4000 0000 0000 0002`, bKash/Nagad any `01XXXXXXXXX` number with code `123456`. Card numbers are never saved.
+
+SSLCommerz code is still in `orders/sslcommerz.py` and can be switched on with `SSLCOMMERZ_ENABLED=True`.
 
 ### XAMPP note
 
@@ -90,6 +100,8 @@ To change a picture, replace the file with your own JPG of the same name.
 ```bash
 python manage.py train_triage                 # compares 4 models → reports/triage_report.md + confusion matrix
 python manage.py evaluate_chatbot_safety      # guardrail test set (medicine questions in EN / Banglish / Bangla)
+python manage.py evaluate_recommender         # content vs collaborative vs condition vs hybrid → reports/recommender_report.md
+python manage.py evaluate_referral            # referral distance for all 64 districts → reports/referral_report.md
 python manage.py test                         # automated tests
 ```
 
@@ -113,13 +125,23 @@ General Hospital (Uttara, about 1.6 km, *Specialised centre*) first, then the ne
 
 ---
 
-## Dhaka hospital data
+## Hospital data (all of Bangladesh)
 
-`data/dhaka_hospitals.csv` lists **309 hospitals** in Dhaka city, Savar, Keraniganj and Tongi with map coordinates,
-collected from OpenStreetMap (pharmacies, labs, dental and vet clinics removed, duplicates merged).
-`seed_demo` loads it. OpenStreetMap rarely records departments, so specialties are inferred from hospital names plus
-a checked list of cancer hospitals (`data/build_dhaka_csv.py`). Review details in the admin panel before real use.
-Map data © OpenStreetMap contributors, ODbL. **Future work:** extend to all of Bangladesh with the DGHS facility list.
+* **Dhaka:** `data/dhaka_hospitals.csv` lists **309 hospitals** in Dhaka city, Savar, Keraniganj and Tongi with map
+  coordinates, collected from OpenStreetMap (pharmacies, labs, dental and vet clinics removed, duplicates merged).
+  Specialties are inferred from hospital names plus a checked list of cancer hospitals (`data/build_dhaka_csv.py`).
+* **Other 63 districts:** `data/bangladesh_hospitals.csv` has about **1,800 hospitals, health complexes and clinics**
+  with map coordinates, built from the OpenStreetMap export *Bangladesh Health Facilities* (HOT, data.humdata.org)
+  with `python data/build_bangladesh_csv.py health_facilities.gpkg`. Pharmacies, labs, dental, vet and homeopathy
+  places are dropped; facility type, specialties and emergency are inferred from the name (medical college →
+  all specialists, upazila health complex / district hospital → general care + emergency).
+  `data/facilities_sample.csv` fills any district hospital or medical college missing from the map.
+* **Add more:** `python manage.py import_facilities file.csv` reads a DGHS Facility Registry export or an
+  OpenStreetMap export (e.g. *Bangladesh Health Facilities* on data.humdata.org). Rows without a district get the
+  nearest district from their coordinates. Use `--real` for verified data and `--dry-run` to test first.
+
+`seed_demo` loads both files. Review details in the admin panel before real use.
+Map data © OpenStreetMap contributors, ODbL.
 
 ---
 
@@ -131,9 +153,9 @@ core/          home, about, safety pages, seed_demo command, demo data, template
 accounts/      email-login user, health profile (consent), auth views
 health/        knowledge base (symptoms, conditions, specialists), ML training, triage, symptom checker
 catalog/       categories, products, reviews, shop
-orders/        cart, orders (stock rules), cash on delivery + SSLCommerz sandbox, invoices
-hospitals/     Dhaka areas, haversine distance, referral rules, directory, map
-recommender/   rule-based diet suggestions, click tracking
+orders/        cart, orders (stock rules), cash on delivery, aamarPay / bKash / demo payment, invoices
+hospitals/     64 districts + Dhaka areas, haversine distance, referral pyramid, importer, directory, map
+recommender/   hybrid ML recommender (TF-IDF + collaborative + condition), evaluation, click tracking
 chatbot/       guardrails, language detection, content search, LLM wrapper, assistant
 dashboard/     staff dashboard
 templates/  static/  ml_models/  reports/  data/

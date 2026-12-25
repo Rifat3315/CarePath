@@ -1,0 +1,415 @@
+{
+ "almonds": {
+  "product": "Almonds",
+  "file": "Almonds_-_in_shell,_shell_cracked_open,_shelled,_blanched.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Almonds_-_in_shell,_shell_cracked_open,_shelled,_blanched.jpg",
+  "author": "Ivar Leidus",
+  "licence": "CC BY-SA 4.0"
+ },
+ "amloki-indian-gooseberry": {
+  "product": "Amloki",
+  "file": "Phyllanthus_officinalis.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Phyllanthus_officinalis.jpg",
+  "author": "L. Shyamal",
+  "licence": "CC BY 2.5"
+ },
+ "apple": {
+  "product": "Apple",
+  "file": "Pink_lady_and_cross_section.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Pink_lady_and_cross_section.jpg",
+  "author": "fir0002  flagstaffotos [at] gmail.com\n\t\tCanon 20D + Sigma 150mm f/2.8",
+  "licence": "GFDL 1.2"
+ },
+ "bitter-gourd-korola": {
+  "product": "Bitter gourd",
+  "file": "Momordica_charantia_charantia_-_amantedarmanin_-_133139850.jpeg",
+  "page": "https://commons.wikimedia.org/wiki/File:Momordica_charantia_charantia_-_amantedarmanin_-_133139850.jpeg",
+  "author": "amantedarmanin",
+  "licence": "CC BY 4.0"
+ },
+ "black-plum-kalojam": {
+  "product": "Black plum",
+  "file": "Syzygium_cumini_Bra30.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Syzygium_cumini_Bra30.png",
+  "author": "Wikimedia Commons",
+  "licence": "Public domain"
+ },
+ "bottle-gourd-lau": {
+  "product": "Bottle gourd",
+  "file": "Courge_encore_verte.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Courge_encore_verte.jpg",
+  "author": "撮影者はカールおじさんです。",
+  "licence": "CC BY-SA 3.0"
+ },
+ "broccoli": {
+  "product": "Broccoli",
+  "file": "Broccoli_and_cross_section_edit.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Broccoli_and_cross_section_edit.jpg",
+  "author": "Fir0002",
+  "licence": "GFDL 1.2"
+ },
+ "brown-atta-lal-atta": {
+  "product": "Brown atta",
+  "file": "Atta_flour.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Atta_flour.jpg",
+  "author": "Nga Ahorangi",
+  "licence": "CC BY-SA 4.0"
+ },
+ "carrot": {
+  "product": "Carrot",
+  "file": "Vegetable-Carrot-Bundle-wStalks.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Vegetable-Carrot-Bundle-wStalks.jpg",
+  "author": "Evan-Amos",
+  "licence": "Public domain"
+ },
+ "chia-seeds": {
+  "product": "Chia seeds",
+  "file": "Seed_of_chia_(Salvia_hispanica)Salvia_hispanica_group.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Seed_of_chia_(Salvia_hispanica)Salvia_hispanica_group.jpg",
+  "author": "Keegan Fields",
+  "licence": "CC BY-SA 4.0"
+ },
+ "chicken-breast": {
+  "product": "Chicken breast",
+  "file": "Chickens_in_market.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Chickens_in_market.jpg",
+  "author": "Tomás Castelazo",
+  "licence": "CC BY-SA 3.0"
+ },
+ "chickpeas-chola": {
+  "product": "Chickpeas",
+  "file": "Chickpea_BNC.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Chickpea_BNC.jpg",
+  "author": "Prathyush Thomas",
+  "licence": "GFDL 1.2"
+ },
+ "dark-chocolate-85": {
+  "product": "Dark chocolate 85%",
+  "file": "Green_and_Black's_dark_chocolate_bar_2.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Green_and_Black%27s_dark_chocolate_bar_2.jpg",
+  "author": "Mx. Granger",
+  "licence": "CC0"
+ },
+ "dates-khejur": {
+  "product": "Dates",
+  "file": "Dates005.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Dates005.jpg",
+  "author": "Nepenthes",
+  "licence": "CC BY-SA 3.0"
+ },
+ "digital-weighing-scale": {
+  "product": "Digital weighing scale",
+  "file": "Balance_à_tabac_1850.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Balance_%C3%A0_tabac_1850.JPG",
+  "author": "Photographie personnelle User:Poussin jean",
+  "licence": "CC BY-SA 3.0"
+ },
+ "face-masks-50": {
+  "product": "Face masks (50)",
+  "file": "Surgical_face_mask.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Surgical_face_mask.jpg",
+  "author": "NurseTogether",
+  "licence": "CC BY-SA 4.0"
+ },
+ "farm-eggs": {
+  "product": "Farm eggs",
+  "file": "Huevo_frito.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Huevo_frito.jpg",
+  "author": "Horacio Cambeiro",
+  "licence": "CC BY-SA 4.0"
+ },
+ "flattened-rice-chira": {
+  "product": "Flattened rice",
+  "file": "Poha.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Poha.jpg",
+  "author": "Sanjay Acharya, aka Sanjay ach at en.wikipedia",
+  "licence": "CC BY-SA 3.0"
+ },
+ "flax-seeds-tishi": {
+  "product": "Flax seeds",
+  "file": "Köhler's_Medizinal-Pflanzen_in_naturgetreuen_Abbildungen_mit_kurz_erläuterndem_Texte_(Plate_16)_BHL303594.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:K%C3%B6hler%27s_Medizinal-Pflanzen_in_naturgetreuen_Abbildungen_mit_kurz_erl%C3%A4uterndem_Texte_(Plate_16)_BHL303594.jpg",
+  "author": "Brandt, Wilhelm; Gürke, M.; Köhler, F. E.; Pabst, G.; Schellenberg, G.; Vogtherr, Max.",
+  "licence": "Public domain"
+ },
+ "ginger-ada": {
+  "product": "Ginger",
+  "file": "Koeh-146-no_text.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Koeh-146-no_text.jpg",
+  "author": "Franz Eugen Köhler, Köhler's Medizinal-Pflanzen",
+  "licence": "Public domain"
+ },
+ "glucometer-kit": {
+  "product": "Glucometer kit",
+  "file": "Glucose_meters.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Glucose_meters.jpg",
+  "author": "Christidy at English Wikipedia",
+  "licence": "Public domain"
+ },
+ "green-coconut-daab": {
+  "product": "Green coconut",
+  "file": "Young_Coconut_Drink.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Young_Coconut_Drink.jpg",
+  "author": "Shameelnurani313",
+  "licence": "CC BY-SA 4.0"
+ },
+ "green-tea": {
+  "product": "Green tea",
+  "file": "Green_tea_3_appearances.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Green_tea_3_appearances.jpg",
+  "author": "Alessandro Martini",
+  "licence": "CC0"
+ },
+ "guava-peyara": {
+  "product": "Guava",
+  "file": "Guava_pink_fruit.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Guava_pink_fruit.jpg",
+  "author": "Ivar Leidus",
+  "licence": "CC BY-SA 4.0"
+ },
+ "hand-sanitiser": {
+  "product": "Hand sanitiser",
+  "file": "COVID-19_au_Bénin_flacons_de_gel_hydroalcoolique_sur_une_table1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:COVID-19_au_B%C3%A9nin_flacons_de_gel_hydroalcoolique_sur_une_table1.jpg",
+  "author": "Adoscam",
+  "licence": "CC BY-SA 4.0"
+ },
+ "himsagar-mango": {
+  "product": "Himsagar mango",
+  "file": "Mango_Himsagar_Asit_ftg.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Mango_Himsagar_Asit_ftg.jpg",
+  "author": "Asit K. Ghosh  Thaumaturgist",
+  "licence": "CC BY-SA 3.0"
+ },
+ "hot-water-bag": {
+  "product": "Hot water bag",
+  "file": "Wärmflaschealt1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:W%C3%A4rmflaschealt1.jpg",
+  "author": "Peng",
+  "licence": "CC BY-SA 3.0"
+ },
+ "lemon-lebu": {
+  "product": "Lemon",
+  "file": "P1030323.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:P1030323.JPG",
+  "author": "Elena Chochkova",
+  "licence": "CC BY-SA 4.0"
+ },
+ "malta-orange": {
+  "product": "Malta",
+  "file": "Oranges_-_whole-halved-segment.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Oranges_-_whole-halved-segment.jpg",
+  "author": "Ivar Leidus",
+  "licence": "CC BY-SA 4.0"
+ },
+ "mango-juice-drink": {
+  "product": "Mango juice drink",
+  "file": "Mangos_-_single_and_halved.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Mangos_-_single_and_halved.jpg",
+  "author": "Ivar Leidus",
+  "licence": "CC BY-SA 4.0"
+ },
+ "masoor-dal-red-lentil": {
+  "product": "Masoor dal",
+  "file": "3_types_of_lentil.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:3_types_of_lentil.jpg",
+  "author": "User:Justinc",
+  "licence": "CC BY-SA 2.0"
+ },
+ "mola-fish-small-fish": {
+  "product": "Mola fish",
+  "file": "Mourala_(Mola_carplet).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Mourala_(Mola_carplet).jpg",
+  "author": "Salil Kumar Mukherjee",
+  "licence": "CC BY-SA 4.0"
+ },
+ "mosquito-net": {
+  "product": "Mosquito net",
+  "file": "Inpregnanted_mosquito_nets_in_a_malarial_area_in_Mozambique_Africa.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Inpregnanted_mosquito_nets_in_a_malarial_area_in_Mozambique_Africa.jpg",
+  "author": "FrogsLegs71",
+  "licence": "CC BY-SA 3.0"
+ },
+ "mung-dal": {
+  "product": "Mung dal",
+  "file": "Mung_beans_(Vigna_radiata).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Mung_beans_(Vigna_radiata).jpg",
+  "author": "Ivar Leidus",
+  "licence": "CC BY-SA 4.0"
+ },
+ "paneer": {
+  "product": "Paneer",
+  "file": "Panir_Paneer_Indian_cheese_fresh.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Panir_Paneer_Indian_cheese_fresh.jpg",
+  "author": "Sonja Pauen - Stanhopea",
+  "licence": "CC BY 2.0 de"
+ },
+ "pasteurised-milk": {
+  "product": "Pasteurised milk",
+  "file": "Glass_of_Milk_(33657535532).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Glass_of_Milk_(33657535532).jpg",
+  "author": "NIAID",
+  "licence": "CC BY 2.0"
+ },
+ "peanuts-badam": {
+  "product": "Peanuts",
+  "file": "Arachis_hypogaea_-_Köhler–s_Medizinal-Pflanzen-163.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Arachis_hypogaea_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-163.jpg",
+  "author": "Franz Eugen Köhler, Köhler's Medizinal-Pflanzen",
+  "licence": "Public domain"
+ },
+ "plain-yogurt-tok-doi": {
+  "product": "Plain yogurt",
+  "file": "Joghurt.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Joghurt.jpg",
+  "author": "No machine-readable author provided. Rainer Zenz assumed (based on copyright claims).",
+  "licence": "CC BY-SA 3.0"
+ },
+ "pomegranate-anar": {
+  "product": "Pomegranate",
+  "file": "Pomegranate_Juice_(2019).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Pomegranate_Juice_(2019).jpg",
+  "author": "Augustus Binu : flickr",
+  "licence": "CC BY-SA 3.0"
+ },
+ "pulse-oximeter": {
+  "product": "Pulse oximeter",
+  "file": "Wrist-oximeter.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Wrist-oximeter.jpg",
+  "author": "UusiAjaja",
+  "licence": "CC0"
+ },
+ "pumpkin-seeds": {
+  "product": "Pumpkin seeds",
+  "file": "Pepita_de_calabaza.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Pepita_de_calabaza.jpg",
+  "author": "Dmitry Makeev",
+  "licence": "CC BY-SA 4.0"
+ },
+ "red-amaranth-lal-shak": {
+  "product": "Red amaranth",
+  "file": "Amaranthus_tricolor_in_a_flower_bed_near_Notre-Dame_cathedral_in_Paris3.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Amaranthus_tricolor_in_a_flower_bed_near_Notre-Dame_cathedral_in_Paris3.jpg",
+  "author": "Tangopaso",
+  "licence": "Public domain"
+ },
+ "red-rice-lal-chal": {
+  "product": "Red rice",
+  "file": "Rice,_red-rice,_AIVANAM-like.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Rice,_red-rice,_AIVANAM-like.JPG",
+  "author": "Sengai Podhuvan",
+  "licence": "CC BY-SA 3.0"
+ },
+ "ripe-papaya": {
+  "product": "Ripe papaya",
+  "file": "Carica_papaya_-_Köhler–s_Medizinal-Pflanzen-029.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Carica_papaya_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-029.jpg",
+  "author": "Franz Eugen Köhler, Köhler's Medizinal-Pflanzen",
+  "licence": "Public domain"
+ },
+ "rolled-oats": {
+  "product": "Rolled oats",
+  "file": "Rolled_oats.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Rolled_oats.jpg",
+  "author": "en:user:Hankwang",
+  "licence": "Public domain"
+ },
+ "rui-fish": {
+  "product": "Rui fish",
+  "file": "Rohu_at_Giant_Hypermarket_Kota_Damansara_20230203_105829.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Rohu_at_Giant_Hypermarket_Kota_Damansara_20230203_105829.jpg",
+  "author": "Wiki Farazi",
+  "licence": "CC0"
+ },
+ "sagor-banana": {
+  "product": "Sagor banana",
+  "file": "Bananavarieties.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Bananavarieties.jpg",
+  "author": "TimothyPilgrim",
+  "licence": "CC BY-SA 3.0"
+ },
+ "spicy-chanachur": {
+  "product": "Spicy chanachur",
+  "file": "Bombaymix.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Bombaymix.jpg",
+  "author": "No machine-readable author provided. J.P.Lon~commonswiki assumed (based on copyright claims).",
+  "licence": "Public domain"
+ },
+ "spinach-palong-shak": {
+  "product": "Spinach",
+  "file": "Spinacia_oleracea_Spinazie_bloeiend.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Spinacia_oleracea_Spinazie_bloeiend.jpg",
+  "author": "Rasbak",
+  "licence": "CC BY-SA 3.0"
+ },
+ "steam-inhaler": {
+  "product": "Steam inhaler",
+  "file": "Furnace_humidifier.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Furnace_humidifier.jpg",
+  "author": "Needforspeed888",
+  "licence": "CC0"
+ },
+ "sundarbans-honey": {
+  "product": "Sundarbans honey",
+  "file": "Runny_hunny.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Runny_hunny.jpg",
+  "author": "Scott Bauer, USDA ARS",
+  "licence": "Public domain"
+ },
+ "sweet-potato-misti-alu": {
+  "product": "Sweet potato",
+  "file": "Ipomoea_batatas_006.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Ipomoea_batatas_006.JPG",
+  "author": "Llez",
+  "licence": "CC BY-SA 3.0"
+ },
+ "sweet-pumpkin-misti-kumra": {
+  "product": "Sweet pumpkin",
+  "file": "FrenchMarketPumpkinsB.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:FrenchMarketPumpkinsB.jpg",
+  "author": "Infrogmation of New Orleans",
+  "licence": "CC BY-SA 3.0"
+ },
+ "sweet-yogurt-misti-doi": {
+  "product": "Sweet yogurt",
+  "file": "Mishti_Doi.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Mishti_Doi.jpg",
+  "author": "Kirti Poddar",
+  "licence": "CC BY 2.0"
+ },
+ "tofu": {
+  "product": "Tofu",
+  "file": "Japanese_SilkyTofu_(Kinugoshi_Tofu).JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Japanese_SilkyTofu_(Kinugoshi_Tofu).JPG",
+  "author": "DryPot",
+  "licence": "CC BY-SA 3.0"
+ },
+ "tomato": {
+  "product": "Tomato",
+  "file": "Tomato_je.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Tomato_je.jpg",
+  "author": "Softeis",
+  "licence": "CC BY-SA 3.0"
+ },
+ "tulsi-ginger-herbal-tea": {
+  "product": "Tulsi-ginger herbal tea",
+  "file": "Hibiscus_Delight_tisane.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Hibiscus_Delight_tisane.jpg",
+  "author": "Violette79 from Brooklyn, NY, USA",
+  "licence": "CC BY 2.0"
+ },
+ "walnuts": {
+  "product": "Walnuts",
+  "file": "Walnuts_-_whole_and_open_with_halved_kernel.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Walnuts_-_whole_and_open_with_halved_kernel.jpg",
+  "author": "Ivar Leidus",
+  "licence": "CC BY-SA 4.0"
+ },
+ "watermelon": {
+  "product": "Watermelon",
+  "file": "Taiwan_2009_Tainan_City_Organic_Farm_Watermelon_FRD_7962.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Taiwan_2009_Tainan_City_Organic_Farm_Watermelon_FRD_7962.jpg",
+  "author": "Fred Hsu (Wikipedia:User:Fred Hsu on en.wikipedia)",
+  "licence": "CC BY-SA 3.0"
+ }
+}

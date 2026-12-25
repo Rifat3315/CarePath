@@ -33,7 +33,8 @@ class User(AbstractUser):
     full_name = models.CharField(max_length=150)
     phone = models.CharField(max_length=20, blank=True)
     address = models.TextField(blank=True)
-    area = models.CharField(max_length=60, blank=True, help_text="Area in Dhaka, used to suggest the nearest hospitals.")
+    district = models.CharField(max_length=30, blank=True, help_text="District, used to suggest the nearest hospitals.")
+    area = models.CharField(max_length=60, blank=True, help_text="Area in Dhaka (only for Dhaka users).")
 
     USERNAME_FIELD = "email"
     REQUIRED_FIELDS = ["full_name"]

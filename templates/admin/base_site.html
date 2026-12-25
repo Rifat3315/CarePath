@@ -1,0 +1,49 @@
+{% extends "admin/base.html" %}
+{% load static %}
+{# CarePath colours for the Django admin + a link to the dashboard #}
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | {{ site_title|default:"CarePath Admin" }}{% endblock %}
+{% block extrastyle %}{{ block.super }}
+<style>
+  :root, html[data-theme="light"] {
+    --primary: #0b2a3a; --secondary: #0f766e; --accent: #ffffff; --primary-fg: #fff;
+    --header-color: #fff; --header-branding-color: #fff; --header-bg: #0b2a3a; --header-link-color: #fff;
+    --breadcrumbs-bg: #12384a; --breadcrumbs-link-fg: #fff; --breadcrumbs-fg: #c7d4db;
+    --link-fg: #0f766e; --link-hover-color: #0b2a3a; --link-selected-fg: #0b2a3a;
+    --button-bg: #0f766e; --button-hover-bg: #115e59; --default-button-bg: #0b2a3a; --default-button-hover-bg: #12384a;
+    --selected-row: #f0fdfa; --object-tools-bg: #0f766e; --object-tools-hover-bg: #0b2a3a;
+  }
+  #header { border-bottom: 4px solid #0f766e; }
+  #branding h1 a { font-weight: 700; }
+  .module h2, .module caption { background: #12384a; }
+  .cp-dash-link, .cp-btn { display: inline-block; padding: .6rem 1.1rem; background: #0f766e; color: #fff !important; border-radius: 8px; font-weight: 600; text-decoration: none; }
+  .cp-btn:hover { background: #115e59; }
+  .cp-home { max-width: 1200px; }
+  .cp-hello { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin: .5rem 0 1.5rem; }
+  .cp-hello h1 { font-size: 1.7rem; font-weight: 700; color: var(--body-fg); margin: 0 0 .2rem; }
+  .cp-hello p { margin: 0; color: var(--body-quiet-color); font-size: .95rem; }
+  .cp-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: .8rem; margin-bottom: 1.5rem; }
+  .cp-stat { display: block; padding: 1rem 1.1rem; border: 1px solid var(--hairline-color); border-radius: 10px; background: var(--body-bg); text-decoration: none !important; }
+  .cp-stat span { display: block; font-size: .8rem; color: var(--body-quiet-color); }
+  .cp-stat strong { display: block; font-size: 1.5rem; color: var(--body-fg); margin-top: .15rem; }
+  .cp-stat:hover { border-color: #0f766e; }
+  .cp-stat-main { background: #0b2a3a; border-color: #0b2a3a; }
+  .cp-stat-main span { color: #b9cbd4; } .cp-stat-main strong { color: #fff; }
+  .cp-stat-alert { background: #fffbeb; border-color: #f3c27a; }
+  .cp-apps { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; }
+  .cp-app { border: 1px solid var(--hairline-color); border-radius: 10px; overflow: hidden; background: var(--body-bg); }
+  .cp-app h2 { margin: 0; padding: .7rem 1rem; background: #12384a; color: #fff; font-size: .85rem; font-weight: 600; letter-spacing: .02em; }
+  .cp-app h2 a { color: #fff; text-decoration: none; }
+  .cp-app ul { list-style: none; margin: 0; padding: .3rem 0; }
+  .cp-app li { display: flex; justify-content: space-between; align-items: center; padding: .55rem 1rem; border-bottom: 1px solid var(--hairline-color); }
+  .cp-app li:last-child { border-bottom: 0; }
+  .cp-model { font-weight: 600; font-size: .92rem; }
+  .cp-add { font-size: .82rem; color: #0f766e; }
+  .dashboard #content { width: auto; }
+  .dashboard #content-main { float: none; width: auto; max-width: none; margin-right: 0; }
+  .cp-quiet { color: var(--body-quiet-color); display: block; font-size: .78rem; }
+  .cp-app li .cp-quiet:last-child { display: inline; }
+  @media (max-width: 767px) { .cp-stats { grid-template-columns: 1fr 1fr; } }
+</style>{% endblock %}
+{% block branding %}<div id="site-name"><a href="{% url 'admin:index' %}">CarePath Admin</a></div>{% if user.is_anonymous %}{% include "admin/color_theme_toggle.html" %}{% endif %}{% endblock %}
+{% block userlinks %}<a href="{% url 'dashboard:index' %}">Dashboard</a> / {{ block.super }}{% endblock %}
+{% block nav-global %}{% endblock %}

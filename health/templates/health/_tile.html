@@ -1,0 +1,4 @@
+{% load ui %}<label class="tile{% if s.is_red_flag %} red-flag{% endif %}" data-search="{{ s.name|lower }} {{ s.name_bn }} {{ s.keywords|lower }}">
+  <input type="checkbox" name="symptoms" value="{{ s.slug }}" data-label="{{ s|loc:'name' }}" {% if s.slug in preselected %}checked{% endif %}>
+  <span>{% if s.is_red_flag %}<i class="danger-dot" aria-hidden="true"></i>{% endif %}{{ s|loc:'name' }}</span>
+</label>

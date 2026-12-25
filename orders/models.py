@@ -21,11 +21,14 @@ class Order(models.Model):
 
     class PaymentMethod(models.TextChoices):
         COD = "cod", "Cash on delivery"
+        AAMARPAY = "aamarpay", "Online (aamarPay)"
+        BKASH = "bkash", "bKash"
+        DEMO = "demo", "Online (demo payment)"
         SSLCOMMERZ = "sslcommerz", "Online (SSLCommerz)"
 
         @classmethod
         def online(cls):
-            return {cls.SSLCOMMERZ}
+            return {cls.AAMARPAY, cls.BKASH, cls.DEMO, cls.SSLCOMMERZ}
 
     class PaymentStatus(models.TextChoices):
         UNPAID = "unpaid", "Unpaid"

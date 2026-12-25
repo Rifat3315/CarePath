@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% load static ui %}
+{% block title %}{% t "Pay online" %}{% endblock %}
+{% block content %}
+<div class="container py-5"><div class="row justify-content-center"><div class="col-md-8 col-lg-6">
+  <div class="card-x overflow-hidden">
+    <div class="pay-head">
+      <div>
+        <div class="small opacity-75">{% t "Order" %} {{ order.number }}</div>
+        <div class="fs-3 fw-bold">{{ order.total|taka }}</div>
+      </div>
+      <img src="{% static 'img/payments/demo-pay.png' %}" alt="" class="pay-head-img">
+    </div>
+
+    <form method="post" class="p-4" novalidate>
+      {% csrf_token %}
+      <div class="fw-semibold mb-2">{% t "Pay with" %}</div>
+      <div class="wallet-tabs mb-4" role="radiogroup">
+        {% for key, label in wallets %}
+        <label class="wallet-tab">
+          <input type="radio" name="wallet" value="{{ key }}" {% if wallet == key %}checked{% endif %}>
+          <img src="{% static 'img/payments/'|add:key|add:'.png' %}" alt="">
+          <span>{{ label }}</span>
+        </label>
+        {% endfor %}
+      </div>
+
+      <div class="wallet-fields" data-wallet="card">
+        <div class="mb-3">
+          <label class="form-label fw-semibold" for="card_number">{% t "Card number" %}</label>
+          <input class="form-control form-control-lg{% if errors.card_number %} is-invalid{% endif %}" id="card_number" name="card_number" inputmode="numeric" autocomplete="cc-number" placeholder="4242 4242 4242 4242" value="{{ data.card_number|default:'' }}">
+          {% if errors.card_number %}<div class="invalid-feedback">{{ errors.card_number|t }}</div>{% endif %}
+        </div>
+        <div class="row g-3 mb-3">
+          <div class="col-6">
+            <label class="form-label fw-semibold" for="expiry">{% t "Expiry (MM/YY)" %}</label>
+            <input class="form-control form-control-lg{% if errors.expiry %} is-invalid{% endif %}" id="expiry" name="expiry" autocomplete="cc-exp" placeholder="12/30" value="{{ data.expiry|default:'' }}">
+            {% if errors.expiry %}<div class="invalid-feedback">{{ errors.expiry|t }}</div>{% endif %}
+          </div>
+          <div class="col-6">
+            <label class="form-label fw-semibold" for="cvc">CVC</label>
+            <input class="form-control form-control-lg{% if errors.cvc %} is-invalid{% endif %}" id="cvc" name="cvc" inputmode="numeric" autocomplete="off" placeholder="123">
+            {% if errors.cvc %}<div class="invalid-feedback">{{ errors.cvc|t }}</div>{% endif %}
+          </div>
+        </div>
+      </div>
+
+      <div class="wallet-fields" data-wallet="mobile">
+        <div class="mb-3">
+          <label class="form-label fw-semibold" for="account">{% t "Mobile account number" %}</label>
+          <input class="form-control form-control-lg{% if errors.account %} is-invalid{% endif %}" id="account" name="account" inputmode="numeric" placeholder="01XXXXXXXXX" value="{{ data.account|default:'' }}">
+          {% if errors.account %}<div class="invalid-feedback">{{ errors.account|t }}</div>{% endif %}
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-semibold" for="otp">{% t "Verification code (OTP)" %}</label>
+          <input class="form-control form-control-lg{% if errors.otp %} is-invalid{% endif %}" id="otp" name="otp" inputmode="numeric" autocomplete="one-time-code" placeholder="123456">
+          {% if errors.otp %}<div class="invalid-feedback">{{ errors.otp|t }}</div>{% endif %}
+        </div>
+      </div>
+
+      <div class="card-muted small p-3 mb-4">
+        <strong>{% t "Demo payment: no real money is taken." %}</strong><br>
+        {% t "Card: 4242 4242 4242 4242, any future date, any 3 digits. To see a failed payment use 4000 0000 0000 0002." %}<br>
+        {% t "bKash / Nagad: any number starting with 01, code 123456." %}
+      </div>
+
+      <button type="submit" class="btn btn-brand btn-lg w-100">{% t "Pay {amount}" amount=order.total|taka %}</button>
+      <button type="submit" name="cancel" value="1" class="btn btn-link w-100 mt-2">{% t "Cancel and go back" %}</button>
+    </form>
+  </div>
+  <p class="small text-secondary text-center mt-3">{% t "Card numbers are never saved. Only the last 4 digits are kept with the order." %}</p>
+</div></div></div>
+{% endblock %}

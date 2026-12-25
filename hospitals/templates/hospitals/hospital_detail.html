@@ -6,7 +6,7 @@
 <div class="container page-head">
   <a href="{% url 'hospitals:list' %}" class="small"><i class="bi bi-arrow-left" aria-hidden="true"></i> {% t "All hospitals" %}</a>
   <h1 class="mt-2 mb-1">{{ hospital.name }}</h1>
-  <p class="text-secondary mb-0">{{ hospital.get_facility_type_display|t }} · {{ hospital.area|area }}{% if km is not None and loc %} · <strong class="text-dark">{% if not loc.exact %}~{% endif %}{{ km|floatformat:1|num }} {% t "km" %}</strong> {% t "from" %} {% if loc.exact %}{% t "your location" %}{% else %}{{ loc.area|area }}{% endif %}{% endif %}</p>
+  <p class="text-secondary mb-0">{{ hospital.get_facility_type_display|t }} · {{ hospital|place }}{% if km is not None and loc %} · <strong class="text-dark">{% if approx %}~{% endif %}{{ km|floatformat:1|num }} {% t "km" %}</strong> {% t "from" %} {{ loc.label }}{% endif %}</p>
 </div>
 <div class="container">
   <div class="row g-4">
@@ -20,6 +20,7 @@
         <div class="small-label mb-1">{% t "Specialists" %}</div>
         <div class="d-flex flex-wrap gap-1">{% for s in hospital.specialties.all %}<span class="tag">{{ s|loc:'name' }}</span>{% endfor %}</div>
         {% if hospital.source %}<p class="small text-secondary mt-3 mb-0">{% t "Source" %}: {{ hospital.source }}</p>{% endif %}
+        {% if hospital.is_demo %}<p class="small text-secondary mt-2 mb-0">{% t "Sample entry: please confirm the phone number and services before you travel." %}</p>{% endif %}
       </div>
     </div>
     <div class="col-lg-7">

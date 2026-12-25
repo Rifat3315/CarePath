@@ -4,7 +4,7 @@
 {% block content %}
 <div class="page-banner" style="{% photo_bg 'healthy-plate' %}"><div class="container">
   <h1>{% t "Food for you" %}</h1>
-  <p>{% if hp and hp.consent %}{% t "Foods that suit the conditions in your health profile, then popular healthy items." %}{% else %}{% t "Popular healthy items. Add your conditions to your health profile to see foods that suit them." %}{% endif %} {% t "Medicine is never suggested." %}</p>
+  <p>{% if hp and hp.consent %}{% t "Ranked by what you bought, what similar customers bought and the conditions in your health profile." %}{% else %}{% t "Popular healthy items. Add your conditions to your health profile to see foods that suit them." %}{% endif %} {% t "Medicine is never suggested." %}</p>
 </div></div>
 <div class="container">
   {% if user.is_authenticated and not hp.consent %}

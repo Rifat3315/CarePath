@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load ui %}
+{% load static ui %}
 {% block title %}{% t "Checkout" %}{% endblock %}
 {% block content %}
 <div class="container page-head"><h1>{% t "Checkout" %}</h1></div>
@@ -10,7 +10,37 @@
       <div class="card-x pad">
         <h2 class="h5 mb-3">{% t "Delivery details" %}</h2>
         {% include "partials/_form_fields.html" %}
-        <p class="small text-secondary mb-0">{% t "Online payment uses SSLCommerz test (sandbox) mode. No real money is taken." %}</p>
+        <div class="pay-info" data-method="cod">
+          <p class="small text-secondary mb-0">{% t "Pay in cash when your order arrives." %}</p>
+        </div>
+        <div class="pay-info" data-method="aamarpay" hidden>
+          <img src="{% static 'img/payments/aamarpay.png' %}" alt="aamarPay" class="pay-logo">
+          <div class="pay-wallets mt-2">
+            <img src="{% static 'img/payments/card.png' %}" alt="Card"><img src="{% static 'img/payments/bkash.png' %}" alt="bKash"><img src="{% static 'img/payments/nagad.png' %}" alt="Nagad">
+          </div>
+          <p class="small text-secondary mt-2 mb-0">{% t "After you place the order, you go to the secure aamarPay page to pay by card, bKash, Nagad or Rocket." %}
+            {% t "Test mode: no real money is taken." %}</p>
+        </div>
+        <div class="pay-info" data-method="bkash" hidden>
+          <div class="pay-wallets"><img src="{% static 'img/payments/bkash.png' %}" alt="bKash"></div>
+          <p class="small text-secondary mt-2 mb-0">{% t "After you place the order, you go to the bKash page and pay with your bKash number, OTP and PIN." %}
+            {% t "Test mode: no real money is taken." %}</p>
+        </div>
+        <div class="pay-info" data-method="demo" hidden>
+          <div class="pay-wallets">
+            <img src="{% static 'img/payments/card.png' %}" alt="Card"><img src="{% static 'img/payments/bkash.png' %}" alt="bKash"><img src="{% static 'img/payments/nagad.png' %}" alt="Nagad">
+          </div>
+          <p class="small text-secondary mt-2 mb-0">{% t "After you place the order, you enter your card or mobile banking details on the next page." %}
+            {% t "Demo payment: no real money is taken." %}</p>
+        </div>
+        <div class="pay-info" data-method="sslcommerz" hidden>
+          <img src="{% static 'img/payments/sslcommerz.png' %}" alt="SSLCommerz" class="pay-logo">
+          <div class="pay-wallets mt-2">
+            <img src="{% static 'img/payments/card.png' %}" alt="Card"><img src="{% static 'img/payments/bkash.png' %}" alt="bKash"><img src="{% static 'img/payments/nagad.png' %}" alt="Nagad">
+          </div>
+          <p class="small text-secondary mt-2 mb-0">{% t "After you place the order, you go to the secure SSLCommerz page to pay by card, bKash, Nagad or Rocket." %}
+            {% t "Online payment uses SSLCommerz test (sandbox) mode. No real money is taken." %}</p>
+        </div>
       </div>
     </div>
     <div class="col-lg-5">

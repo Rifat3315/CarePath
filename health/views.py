@@ -9,6 +9,7 @@ from recommender.engine import diet_support_for_conditions
 from recommender.models import RecommendationEvent
 from recommender.tracking import log_impressions
 
+from .body_areas import grouped
 from .models import Condition, Symptom, SymptomCheck, Urgency
 from .knowledge_bn import DISCLAIMER_BN
 from .triage import DISCLAIMER, match_free_text, run_triage
@@ -26,7 +27,8 @@ def checker(request):
         slugs = list(dict.fromkeys(chosen + match_free_text(free_text)))
         if not slugs:
             messages.warning(request, tr("Choose at least one symptom or describe how you feel."))
-            return render(request, "health/checker.html", {"symptoms": symptoms, "popular": popular, "free_text": free_text})
+            return render(request, "health/checker.html", {"symptoms": symptoms, "popular": popular, "areas": grouped(symptoms),
+                                                           "free_text": free_text})
         result = run_triage(slugs)
         check = SymptomCheck.objects.create(
             user=request.user if request.user.is_authenticated else None,
@@ -39,7 +41,9 @@ def checker(request):
         request.session.setdefault("my_checks", []).append(check.pk)
         request.session.modified = True
         return redirect(check)
-    return render(request, "health/checker.html", {"symptoms": symptoms, "popular": popular})
+    # ?s=fever&s=cough (from the home page) ticks those symptoms already
+    return render(request, "health/checker.html", {"symptoms": symptoms, "popular": popular, "areas": grouped(symptoms),
+                                                   "preselected": request.GET.getlist("s")})
 
 
 def result(request, pk):

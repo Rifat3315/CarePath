@@ -71,7 +71,7 @@ def t(text, **values):
     """{% t "Find a hospital" %}  or  {% t "{n} products" n=count %}"""
     out = i18n.tr(text)
     if values:
-        out = out.format(**{k: i18n.digits(v) if isinstance(v, int) else v for k, v in values.items()})
+        out = out.format(**{k: i18n.digits(f"{v:,}") if isinstance(v, int) else v for k, v in values.items()})
     return out
 
 
@@ -135,3 +135,9 @@ def category_photo(slug):
 @register.filter
 def product_photo(product):
     return _photos.product_photo_key(product)
+
+
+@register.filter
+def place(hospital):
+    """'Mirpur, Dhaka' / 'Sadar, Bogura' in the chosen language."""
+    return ", ".join(i18n.area(p) for p in hospital.place())

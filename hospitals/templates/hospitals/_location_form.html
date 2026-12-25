@@ -1,16 +1,23 @@
 {% load ui %}
-{# Location picker: an area in Dhaka, or the browser's GPS location #}
-<form method="post" action="{% url 'hospitals:set_location' %}" class="row g-2 align-items-end">
+{# Location picker: district (grouped by division), Dhaka area, or the browser's GPS location #}
+<form method="post" action="{% url 'hospitals:set_location' %}" class="row g-2 align-items-end location-form">
   {% csrf_token %}
   <input type="hidden" name="next" value="{{ request.get_full_path }}">
   <input type="hidden" name="lat"><input type="hidden" name="lng">
-  <div class="col-sm-8">
-    <label class="form-label small fw-semibold" for="area-{{ forloop.counter|default:'0' }}">{% t "Your area in Dhaka" %}</label>
-    <select name="area" class="form-select" id="area-{{ forloop.counter|default:'0' }}">
+  <div class="col-sm-5">
+    <label class="form-label small fw-semibold">{% t "Your district" %}
+    <select name="district" class="form-select mt-1" data-district>
+      <option value="">{% t "Choose your district" %}</option>
+      {% for div, names in districts_by_division.items %}<optgroup label="{{ div|area }}">{% for d in names %}<option value="{{ d }}" {% if loc and loc.district == d %}selected{% endif %}>{{ d|area }}</option>{% endfor %}</optgroup>{% endfor %}
+    </select></label>
+  </div>
+  <div class="col-sm-4" data-dhaka-only-wrap>
+    <label class="form-label small fw-semibold">{% t "Area in Dhaka" %}
+    <select name="area" class="form-select mt-1">
       <option value="">{% t "Choose your area" %}</option>
       {% for a in dhaka_areas %}<option value="{{ a }}" {% if loc and loc.area == a %}selected{% endif %}>{{ a|area }}</option>{% endfor %}
-    </select>
+    </select></label>
   </div>
-  <div class="col-sm-4 d-grid"><button class="btn btn-brand" type="submit">{% t "Save" %}</button></div>
+  <div class="col-sm-3 d-grid"><button class="btn btn-brand" type="submit">{% t "Save" %}</button></div>
   <div class="col-12"><button type="button" class="btn btn-link btn-sm p-0" onclick="shareLocation(this.form, this)">{% t "Use my current location" %}</button></div>
 </form>
