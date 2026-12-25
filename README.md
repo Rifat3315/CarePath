@@ -1,18 +1,17 @@
-# CarePath — AI-Assisted Health Portal with Diet Recommendation and Doctor Referral System
+# CarePath
 
-Practicum project (BCSE, IUBAT) · Python · Django · MySQL · HTMX · scikit-learn · free LLM API · **Total cost: 0 BDT**
+CarePath is a health web app for people in Dhaka. You enter your symptoms, and it tells you how urgent they look, which type of doctor to see, and which hospitals are nearby. It also suggests foods that suit your condition. It does not recommend any medicine.
 
 CarePath helps a person anywhere in **Bangladesh** decide **how urgent their symptoms are** and **which specialist
 to see**, shows the **nearest hospitals** with that specialist (own district → division → country, with distance),
 and suggests **foods that support recovery** with a machine-learning recommender, filtered by their allergies and
 long-term conditions. **It never recommends medicine.**
 
-It is a rebuild of the earlier PHP project *"Online Health Shopping Portal with Product Recommendation System"*,
-redesigned after faculty feedback that recommending medicine encourages self-medication.
+Built with Python, Django, MySQL, HTMX and scikit-learn.
 
----
+## Screenshots
 
-## Features
+<!-- Add 2 or 3 screenshots here: symptom result, nearest hospitals, chatbot -->
 
 | Module | What it does | How it works |
 |---|---|---|
@@ -26,21 +25,25 @@ redesigned after faculty feedback that recommending medicine encourages self-med
 | **Language switch** | **English / বাংলা** buttons in the navbar change the whole site | Django `set_language` + `LocaleMiddleware`; our texts in `core/translations_bn.py`, database Bangla in `*_bn` fields |
 | **Admin** | Django admin + order actions + a staff dashboard (sales, orders, symptom checks, safety log) | Chart.js |
 
----
+- **Symptom checker:** takes symptoms in English, Bangla or Banglish and shows urgency, specialist and possible conditions. Serious symptoms such as chest pain always show as an emergency, whatever the model predicts.
+- **Nearest hospitals:** shows the 3 closest hospitals for the specialist you need, based on your area or GPS.
+- **Food suggestions:** filtered by allergies, long-term conditions and vegetarian preference.
+- **Chatbot:** answers questions about food, specialists, hospitals and orders. It refuses questions about medicine or doses.
+- **Shop:** healthy food and health devices, with cash on delivery and SSLCommerz test payment.
+- **Staff dashboard:** orders, sales and symptom checks.
 
-## Quick start (Windows, Git Bash)
+## How to run (Windows, Git Bash)
 
-> Requirements: Python 3.11+ and XAMPP (MySQL).
+You need Python 3.11 or newer. XAMPP is only needed if you want MySQL.
 
 ```bash
-cd /c/Users/HP/Projects/ai-health-portal
+git clone https://github.com/Rifat3315/CarePath.git
+cd CarePath
 python -m venv .venv
 source .venv/Scripts/activate
-grep -v -i -E "mysqlclient|gunicorn" requirements.txt > requirements-windows.txt
+grep -viE "mysqlclient|gunicorn" requirements.txt > requirements-windows.txt
 pip install -r requirements-windows.txt pymysql
-
-# MySQL: XAMPP → Start MySQL; phpMyAdmin → new database "health_portal" (utf8mb4_unicode_ci)
-# .env: DB_ENGINE=mysql   (or leave it empty to use SQLite, no XAMPP needed)
+cp .env.example .env
 
 python manage.py migrate
 python manage.py seed_demo        # products, hospitals in 64 districts, demo users and orders
@@ -48,18 +51,29 @@ python manage.py train_triage     # trains the symptom-checker model
 python manage.py runserver
 ```
 
-Open http://127.0.0.1:8000 — or double-click `setup_windows.bat` once and `run.bat` after that.
+Then open http://127.0.0.1:8000.
 
-| Login | Email | Password |
+- **Database:** leave `DB_ENGINE` empty in `.env` to use SQLite. For MySQL, create a database named `health_portal` and set `DB_ENGINE=mysql`.
+- **Demo login:** `seed_demo` prints the local demo accounts in the terminal. Change those passwords before putting the site online.
+- **Chatbot:** works without a key using the site's own content. For better answers, add `GEMINI_API_KEY` or `GROQ_API_KEY` to `.env`.
+- **Online payment:** add SSLCommerz sandbox keys to `.env`. No real money is used.
+
+Run the tests with `python manage.py test`.
+
+## The symptom model
+
+I compared four models and chose Naive Bayes. It did best when some symptoms were missing, which is how people usually describe a problem.
+
+| Model | F1, all symptoms given | F1, 40% of symptoms missing |
 |---|---|---|
-| Admin (dashboard + admin panel) | `admin@carepath.local` | `Admin@12345` |
-| Demo customer (has orders + diabetes profile) | `nusrat.diabetes0@demo.carepath.local` | `Demo@12345` |
+| Naive Bayes | 0.959 | 0.758 |
+| Logistic Regression | 0.956 | 0.738 |
+| Random Forest | 0.943 | 0.702 |
+| Gradient Boosting | 0.942 | 0.702 |
 
-### Free AI chatbot
+The training data is synthetic (7,200 records, 110 symptoms, 36 condition groups), so results with real patients would probably be lower.
 
-Get a free key from https://aistudio.google.com/apikey (or https://console.groq.com/keys), put it in `.env` as
-`GEMINI_API_KEY=...` (or `GROQ_API_KEY=...`) and restart. Without a key the assistant answers from portal content.
-Only the question and portal text are sent, never the user's name, email, phone or address.
+## Limitations
 
 ### Online payment (aamarPay sandbox)
 
@@ -84,7 +98,7 @@ Demo payment test details: card `4242 4242 4242 4242` (any future date, any 3 di
 
 SSLCommerz code is still in `orders/sslcommerz.py` and can be switched on with `SSLCOMMERZ_ENABLED=True`.
 
-### XAMPP note
+## Author
 
 XAMPP ships MariaDB 10.4; Django 5.2 normally asks for 10.5+, so `core/apps.py` accepts 10.4 for local use.
 
